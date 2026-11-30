@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robledo Tax and Accounting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  professional services firm: calm, light, easy on the eye
+   IDEA   a firm's multi-page site: charcoal top bar, gold pill on the active page, breadcrumb, photo-style banner with the page title over it
+   PICTURE an illustrated RTAS office: window, shelves of binders, monitor with a chart, files on the desk
+   COLOUR  light grey ground, white cards, charcoal #272a33 bar and footer, RTAS gold #c8a05a for active and action, navy #1e1a3b headings
+   TYPE    Manrope throughout, 800 for titles
+   LAYOUT  each page: breadcrumb, banner with title bottom-left, then white content cards; phone stacks to one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#15161b);--card:light-dark(#ffffff,#1f2128);--ink:light-dark(#1f2230,#ececf1);--head:light-dark(#1e1a3b,#ffffff);--soft:light-dark(#575c68,#a9afbc);--line:light-dark(#e3e2dc,#2e3039);--bar:#272a33;--gold:#c8a05a;--pill:#d6b06a;--goldink:light-dark(#86621f,#dcb978);--tint:light-dark(#faf6ee,#262219)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{position:sticky;top:0;z-index:30;background:var(--bar);color:#fff}
+.bar{display:flex;align-items:center;gap:20px;min-height:84px;max-width:1340px;margin:0 auto;padding-inline:max(3vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:50px}
+.brand b{font-weight:800;font-size:19px;line-height:1.1;display:block}
+.brand i{display:block;font-style:normal;font-size:12.5px;color:#c9c6bd}
+nav{display:flex;align-items:center;gap:4px}
+nav>a,.dd>button{color:#fff;text-decoration:none;font:700 15.5px Manrope,sans-serif;padding:12px 18px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:46px;position:relative}
+nav>a:hover,.dd>button:hover{background:rgba(255,255,255,.08)}
+nav>a.on,.dd>button.on{background:var(--pill);color:#221a0c}
+nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:4px;background:var(--pill)}
+.dd{position:relative}
+.dd svg{width:12px;height:12px}
+.menu{position:absolute;top:calc(100% + 12px);left:0;width:300px;background:var(--card);color:var(--ink);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:8px;display:none}
+.dd.open .menu{display:block}
+.menu a{display:block;padding:11px 14px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px}
+.menu a:hover,.menu a:focus-visible{background:var(--tint);outline:none}
+.burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;cursor:pointer}
+.burger span{display:block;height:2px;width:26px;background:#fff;margin:6px auto}
+@media(max-width:960px){
+.burger{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bar);flex-direction:column;align-items:stretch;padding:8px 16px 18px;gap:2px;max-height:calc(100svh - 84px);overflow:auto}
+nav.open{display:flex}
+nav>a,.dd>button{width:100%;justify-content:flex-start;border-radius:8px}
+nav>a.on::after,.dd>button.on::after{display:none}
+.menu{position:static;width:auto;display:block;background:none;box-shadow:none;color:#ddd;padding:0 0 6px 14px}
+.menu a{font-weight:500;padding:9px 12px}
+.menu a:hover{background:rgba(255,255,255,.06)}
+.brand i{display:none}
+.brand b{font-size:16px}
+}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding-block:22px;font-size:15px;color:var(--soft)}
+.crumbs a{color:var(--goldink);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs svg{width:12px;height:12px;flex:none}
+.hero{position:relative;height:clamp(320px,40vw,470px);overflow:hidden;border-radius:4px;background:#d9d2c4}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,22,28,.86) 0%,rgba(22,22,28,.62) 42%,rgba(22,22,28,.08) 78%),linear-gradient(180deg,rgba(22,22,28,0) 45%,rgba(22,22,28,.55) 100%)}
+.hero .txt{position:absolute;left:clamp(20px,3.5vw,44px);right:20px;bottom:clamp(20px,3vw,36px);color:#fff}
+.hero h1{color:#fff;font-size:clamp(32px,4.8vw,56px);max-width:16em}
+.hero p{color:#ecebe6;max-width:40em;margin:12px 0 0;font-size:clamp(15px,1.4vw,17px)}
+.quick{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px}
+.quick a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;min-height:40px}
+.quick a:hover{color:var(--pill)}
+.quick svg{width:20px;height:20px}
+.sec{padding-block:clamp(36px,5vw,64px)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sechead p{color:var(--soft);max-width:38em;margin:10px 0 0}
+.more{color:var(--goldink);font-weight:700;text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card .ic{width:48px;height:48px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.card .ic svg{width:26px;height:26px}
+.card p{color:var(--soft);margin:0;font-size:15px}
+.card .more{margin-top:auto;padding-top:6px;font-size:15px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats div{padding:30px 24px;text-align:center;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:clamp(48px,6vw,72px);font-weight:800;line-height:1;color:var(--head);letter-spacing:-.03em}
+.stats span{display:block;font-weight:700;margin-top:8px}
+.stats small{display:block;color:var(--soft);font-size:14px}
+@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}.stats div{border-left:0;border-top:1px solid var(--line)}.stats div:first-child{border-top:0}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,34px)}
+.panel.gold{background:var(--tint);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--pill);color:#221a0c;text-decoration:none;font:700 15.5px Manrope,sans-serif;border:1px solid var(--pill);cursor:pointer}
+.btn:hover{background:#e2be7c}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--gold)}
+.btn:focus-visible,nav a:focus-visible,.dd>button:focus-visible,input:focus,select:focus,textarea:focus,.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pill);color:#221a0c;font-weight:800;margin-bottom:12px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.svcgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.svcgrid .panel h2{font-size:clamp(24px,2.8vw,30px);margin:6px 0 14px}
+.svcgrid .panel h3{margin:24px 0 10px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--tint);border:1.5px solid var(--gold)}
+.ticks li::after{content:"";position:absolute;left:6px;top:9px;width:5px;height:8px;border:solid var(--goldink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.side{position:sticky;top:104px;display:grid;gap:20px}
+.svcgrid .side h3{margin-top:0}
+.side a.lnk{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.side a.lnk:hover{color:var(--goldink)}
+.side a.lnk.cur{color:var(--goldink)}
+.note{font-size:14px;color:var(--soft);margin:0}
+@media(max-width:640px){.hero{height:auto;min-height:440px;display:flex;align-items:flex-end}.hero .txt{position:relative;left:auto;right:auto;bottom:auto;padding:190px 20px 22px}.hero .shade{background:linear-gradient(180deg,rgba(22,22,28,.05) 0%,rgba(22,22,28,.6) 38%,rgba(22,22,28,.9) 100%)}}
+@media(max-width:860px){.svcgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:24px;align-items:start}
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.photo b{display:block;margin-top:14px;font-size:18px;color:var(--head)}
+.photo span{color:var(--soft);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.facts div{border-top:3px solid var(--gold);padding-top:10px;font-size:15px;color:var(--soft)}
+.facts strong{display:block;color:var(--ink)}
+.time{list-style:none;margin:0;padding:0}
+.time li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.time b{color:var(--head)}
+.time span{color:var(--soft)}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:340px}.facts{grid-template-columns:minmax(0,1fr)}.time li{grid-template-columns:minmax(0,1fr);gap:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
+.cbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cin{background:var(--tint);padding:clamp(20px,3vw,30px);display:grid;gap:16px;align-content:start}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:600 14.5px Manrope,sans-serif;min-height:42px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;padding:4px 8px}
+.seg button.on{background:var(--bar);color:#fff}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:6px;width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+.money{position:relative}
+.money span{position:absolute;left:14px;bottom:13px;color:var(--soft);font-weight:500}
+.money input{padding-left:30px;text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--soft);margin-top:-8px}
+.hide{display:none!important}
+.cout{padding:clamp(20px,3vw,30px);display:grid;gap:18px;align-content:start}
+.verdict{background:var(--bar);color:#fff;padding:20px 22px;border-radius:6px}
+.verdict small{display:block;color:var(--pill);font-size:14px;font-weight:600}
+.verdict b{display:block;font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:4px 0;letter-spacing:-.02em}
+.verdict span{color:#d9d8d2;font-size:15px}
+.opts{display:grid;gap:14px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.opt h4{margin:0;font-size:15.5px;font-weight:700}
+.opt .tot{font-weight:800;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--head)}
+.opt .meter{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.opt .meter i{display:block;height:100%;background:color-mix(in srgb,var(--soft) 60%,var(--line))}
+.opt.best .meter i{background:var(--gold)}
+.opt.best h4::after{content:" · lowest";color:var(--goldink);font-weight:600}
+.opt.na{opacity:.55}
+.opt .br{grid-column:1/-1;font-size:13.5px;color:var(--soft)}
+.tip{font-size:15px;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0}
+.fine{font-size:13.5px;color:var(--soft);margin:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.rules div{font-size:15px;color:var(--soft)}
+.rules b{display:block;color:var(--ink)}
+@media(max-width:860px){.cbox{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.ways li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:center}
+.ways .ic{width:46px;height:46px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.ways .ic svg{width:22px;height:22px}
+.ways small{display:block;color:var(--soft);font-size:13.5px}
+.ways a,.ways strong{font-weight:700;text-decoration:none;font-size:16.5px;overflow-wrap:anywhere}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.done{display:none;border:1px solid var(--gold);background:var(--tint);padding:16px;border-radius:6px;font-size:15px}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;font:14px/1.5 Manrope,sans-serif;background:var(--card);padding:12px;border-radius:6px;margin:10px 0}
+@media(max-width:800px){.contact{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--bar);color:#c9c8c2;margin-top:clamp(40px,6vw,72px);font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px;padding-block:48px 28px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:var(--pill)}
+.slogan{color:var(--pill);font-weight:700;font-size:14px;margin-top:10px}
+.legal{border-top:1px solid #3a3d47;padding-block:18px;font-size:13.5px;color:#9b9a94}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+[data-page]{display:none}
+[data-page].show{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){[data-page].show{animation:none}a.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home"><img src="logo-light.png" alt="RTAS monogram"><span><b>Robledo Tax and Accounting Services</b><i>Client-focused services, compliance made simple</i></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="nav">
+      <a href="#home" data-nav="home">Home</a>
+      <div class="dd" id="dd"><button type="button" id="ddBtn" data-nav="services" aria-expanded="false">Services <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu" id="ddMenu"></div></div>
+      <a href="#about" data-nav="about">About us</a>
+      <a href="#calculator" data-nav="calculator">Tax calculator</a>
+      <a href="#contact" data-nav="contact">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section data-page="home">
+  <div class="crumbs"><span>Home</span></div>
+  <div class="hero" data-scene>
+    <div class="txt"><h1>Go legit. File taxes. Stay compliant.</h1><p>BIR and SEC compliance, books of accounts, financial statements and audit for Philippine businesses and individual taxpayers, led by a CPA with 15+ years in Big 4 and international practice.</p><div class="quick" data-quick></div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead"><div><h2>Our services</h2><p>Pick one service or combine them into a monthly retainer. Every engagement starts with a review of your Certificate of Registration.</p></div><a class="more" href="#services">All services →</a></div>
+    <div class="cards" id="homeCards"></div>
+  </div>
+
+  <div class="stats">
+    <div><b>15+</b><span>Years of experience</span><small>Audit, tax and reporting since 2010</small></div>
+    <div><b>3</b><span>Big 4 firms</span><small>PwC Philippines, EY Philippines, Deloitte Qatar</small></div>
+    <div><b>90%</b><span>CPA board rating</span><small>Licensure examination, 2010</small></div>
+  </div>
+
+  <div class="sec split">
+    <div class="panel gold">
+      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">8% or graduated rates?</h2>
+      <p>Self-employed, professional, or employed with a side business? Compare the 8% option against graduated rates with OSD or itemized deductions in a minute.</p>
+      <div class="btns"><a class="btn" href="#calculator">Try the tax calculator</a></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Big 4 discipline, plain language</h2>
+      <p>Louie Martin H. Robledo, CPA, founded RTAS to bring the rigor of external audit and tax work to small and growing businesses, written up in a way owners can act on.</p>
+      <div class="btns"><a class="btn line" href="#about">About RTAS</a></div>
+    </div>
+  </div>
+
+  <div class="sechead"><div><h2>How we work</h2></div></div>
+  <ol class="steps">
+    <li><b>Discovery call</b><span>We go through your COR, SEC or DTI papers and how the business actually runs.</span></li>
+    <li><b>Proposal and engagement letter</b><span>A written scope with fixed fees, what is included and what is not.</span></li>
+    <li><b>Organized document flow</b><span>A monthly checklist of what to send, plus Excel worksheets if you keep your own records.</span></li>
+    <li><b>Filed, reconciled, explained</b><span>Returns filed on time, with copies and a short note on what is due next.</span></li>
+  </ol>
+</section>
+
+<section data-page="services">
+  <div class="crumbs" data-crumbs="Services"></div>
+  <div class="hero" data-scene><div class="txt"><h1>Services</h1><p>Tax, accounting, audit and regulatory support, from first registration to annual audit.</p><div class="quick" data-quick></div></div></div>
+  <div class="sec"><div class="cards" id="allCards"></div></div>
+</section>
+
+<section data-page="service">
+  <div class="crumbs" id="svcCrumbs"></div>
+  <div class="hero" data-scene><div class="txt"><h1 id="svcTitle"></h1><p id="svcLead"></p><div class="quick" data-quick></div></div></div>
+  <div class="sec svcgrid">
+    <article class="panel" id="svcBody"></article>
+    <aside class="side">
+      <div class="panel gold"><h3 style="margin-bottom:8px">Talk to us about this</h3><p class="note" style="margin-bottom:14px">Send your COR or a short note on what you need, and we will reply with a scope and fixed fee.</p><div class="btns"><a class="btn" href="#contact">Book a consultation</a></div></div>
+      <div class="panel"><h3 style="margin-bottom:6px">Other services</h3><div id="svcOthers"></div></div>
+    </aside>
+  </div>
+</section>
+
+<section data-page="about">
+  <div class="crumbs" data-crumbs="About us"></div>
+  <div class="hero" data-scene><div class="txt"><h1>About us</h1><p>An accounting, tax and compliance practice built on 15+ years of Big 4, international and US-firm experience.</p><div class="quick" data-quick></div></div></div>
+  <div class="sec about">
+    <figure class="photo" style="margin:0"><img src="louie.jpg" alt="Louie Martin H. Robledo, CPA" width="640" height="640"><b>Louie Martin H. Robledo, CPA</b><span>Founder, Robledo Tax and Accounting Services</span></figure>
+    <div class="panel">
+      <h2 style="margin-bottom:14px">Big 4 discipline, explained in plain language</h2>
+      <p>RTAS is an accounting, tax and compliance practice founded by Louie Martin H. Robledo, CPA. It gives business owners the technical rigor Louie applied for years in external audit and tax, written up in a way management can act on.</p>
+      <p>His work has covered audits under IFRS and US GAAP, tax return preparation and review, and VAT compliance across manufacturing, trading, services, construction and logistics, with deep exposure to PEZA-registered manufacturers, mainly Japanese subsidiaries in electronics and semiconductors.</p>
+      <div class="facts">
+        <div><strong>Certified Public Accountant</strong>Passed the 2010 CPA board with a 90% rating</div>
+        <div><strong>BS Accountancy</strong>Polytechnic University of the Philippines, full scholar of the Bigay-Pagmamahal Scholars Organization</div>
+        <div><strong>VAT experience</strong>Output and input VAT, zero-rated and exempt sales, SLSP and return reconciliations</div>
+        <div><strong>Teaching</strong>Former part-time professor of accounting, PUP Manila</div>
+      </div>
+      <h3 style="margin:22px 0 4px">Experience</h3>
+      <ul class="time">
+        <li><b>2026 to present</b><span>Financial Controller at the regional headquarters of a global renewable energy company</span></li>
+        <li><b>Audit Senior Manager</b><span>PwC Philippines</span></li>
+        <li><b>Audit Manager and Tax Associate</b><span>EY Philippines (SGV)</span></li>
+        <li><b>Audit Senior</b><span>Deloitte Qatar</span></li>
+        <li><b>Audit Manager</b><span>US-based CPA firms</span></li>
+      </ul>
+      <h3 style="margin:22px 0 10px">Who we work with</h3>
+      <div class="chips"><span>Sole proprietors</span><span>One Person Corporations</span><span>Small and medium corporations</span><span>PEZA-registered companies</span><span>Self-employed professionals</span><span>Homeowners' associations</span><span>Cafés and food businesses</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-page="calculator">
+  <div class="crumbs" data-crumbs="Tax calculator"></div>
+  <div class="hero" data-scene><div class="txt"><h1>8% or graduated rates: which costs you less?</h1><p>For non-VAT self-employed individuals, professionals and mixed-income earners. Sample figures are pre-filled; replace them with your own.</p></div></div>
+  <div class="sec">
+    <div class="cbox">
+      <div class="cin">
+        <div><label style="margin-bottom:6px">You are</label><div class="seg" role="group" aria-label="Taxpayer type"><button type="button" id="tSelf" class="on" aria-pressed="true">Self-employed only</button><button type="button" id="tMixed" aria-pressed="false">Employee + business</button></div></div>
+        <label for="cGross" class="money">Annual gross sales or receipts<input id="cGross" inputmode="numeric" value="1,200,000"><span>₱</span></label>
+        <label for="cComp" class="money hide" id="compRow">Taxable salary for the year<input id="cComp" inputmode="numeric" value="480,000"><span>₱</span></label>
+        <p class="hint hide" id="compHint">After SSS, PhilHealth and Pag-IBIG, and excluding up to ₱90,000 of 13th month and other benefits. Your BIR Form 2316 shows this figure.</p>
+        <label for="cCos" class="money">Cost of sales, if you sell goods<input id="cCos" inputmode="numeric" value="0"><span>₱</span></label>
+        <label for="cExp" class="money">Operating expenses with receipts<input id="cExp" inputmode="numeric" value="300,000"><span>₱</span></label>
+        <p class="hint">Rent, utilities, salaries, supplies and other business expenses supported by invoices. Used only for the itemized option.</p>
+      </div>
+      <div class="cout" aria-live="polite"><div class="verdict" id="verdict"></div><div class="opts" id="opts"></div><p class="tip" id="tip"></p></div>
+    </div>
+    <div class="rules">
+      <div><b>When to choose</b>Elect the 8% option on your first-quarter 1701Q or 2551Q, or when you register with the BIR. Once chosen, it applies for the whole year.</div>
+      <div><b>Who can use 8%</b>Non-VAT individuals whose gross sales or receipts and other non-operating income do not exceed ₱3,000,000. Corporations, partners and VAT-registered taxpayers cannot.</div>
+      <div><b>What this estimate leaves out</b>Creditable withholding (2307s), other non-operating income, losses and special industry rules. Use it as a guide, then let RTAS confirm before you elect.</div>
+    </div>
+  </div>
+</section>
+
+<section data-page="contact">
+  <div class="crumbs" data-crumbs="Contact us"></div>
+  <div class="hero" data-scene><div class="txt"><h1>Contact us</h1><p>Tell us what you need and send a photo of your Certificate of Registration if you have one.</p></div></div>
+  <div class="sec contact">
+    <div class="panel">
+      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:18px">Get in touch</h2>
+      <ul class="ways">
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="#c8a05a" stroke-width="2"/></svg></span><div><small>Email</small><a href="mailto:louie@rtas.ph">louie@rtas.ph</a></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#c8a05a"/></svg></span><div><small>Mobile and Viber</small><a href="tel:+639954185506">0995 418 5506</a></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z" fill="#c8a05a"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg></span><div><small>Office</small><strong>General Trias, Cavite</strong><small>Remote and online engagements</small></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="#c8a05a"/></svg></span><div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Robledo Tax and Accounting Services</a></div></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <form id="form" novalidate>
+        <div class="row"><label for="fName">Full name<input id="fName" autocomplete="name"></label><label for="fBiz">Business name<input id="fBiz" autocomplete="organization"></label></div>
+        <div class="row"><label for="fEmail">Email<input id="fEmail" type="email" autocomplete="email"></label><label for="fMobile">Mobile<input id="fMobile" type="tel" autocomplete="tel"></label></div>
+        <label for="fSvc">Service needed<select id="fSvc"></select></label>
+        <label for="fMsg">How can we help?<textarea id="fMsg" placeholder="e.g. I registered as a sole proprietor last month and don't know which returns to file."></textarea></label>
+        <div class="btns"><button class="btn" type="submit">Prepare my inquiry</button></div>
+        <p class="note">Your details are used only to respond to your inquiry, in line with the Data Privacy Act of 2012.</p>
+        <div class="done" id="done" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div></div>
+      <div><b>Services</b><div id="footSvc"></div></div>
+      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#contact">Contact us</a></div>
+      <div><b>Connect</b><a href="mailto:louie@rtas.ph">louie@rtas.ph</a><a href="tel:+639954185506">0995 418 5506</a><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="legal">© 2026 Robledo Tax and Accounting Services · General Trias, Cavite, Philippines</div>
+  </div>
+</footer>
+
+<script>
+{
+const G='#c8a05a';
+const IC={
+ tax:`<path d="M6 3h9l4 4v14H6z" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M9 13l2.5 2.5L16 11" fill="none" stroke="${G}" stroke-width="2"/>`,
+ books:`<path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M6 9h3M6 12h3M15 9h3M15 12h3" stroke="${G}" stroke-width="1.6"/>`,
+ fs:`<path d="M4 20V4M4 20h16" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M8 17v-5M12 17V8M16 17v-7" stroke="${G}" stroke-width="2.6"/>`,
+ audit:`<circle cx="10" cy="10" r="6" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M14.5 14.5L20 20" stroke="${G}" stroke-width="2.4"/>`,
+ reg:`<path d="M4 20V9l8-5 8 5v11z" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M10 20v-6h4v6" fill="none" stroke="${G}" stroke-width="1.8"/>`,
+ adv:`<path d="M3 5h13v9H8l-4 3v-3H3z" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M18 9h3v8h-2v3l-3-3h-5" fill="none" stroke="${G}" stroke-width="1.8"/>`
+};
+const S=[
+ {id:'bir-tax-filing',ic:'tax',t:'BIR Tax Filing and Compliance',s:'Monthly, quarterly and annual returns filed on time, based on the tax types in your COR.',
+  o:['RTAS prepares and files your regular BIR returns based on the tax types registered in your Certificate of Registration. We work remotely: you send your sales, purchases and payroll data each month, we compute, file and send you the returns with payment details.','Retainers are priced per taxpayer. A sole proprietor and the corporation they own are separate taxpayers with separate filings.'],
+  inc:['Income tax: 1701Q and 1701 for individuals, 1702Q and 1702 for corporations','VAT and percentage tax: 2550Q, 2551Q and the Summary List of Sales and Purchases','Expanded withholding: 0619E, 1601EQ, QAP and 2307 certificates','Withholding on compensation: 1601C, 1604C and 2316','Annual information returns: 1604E','Filing calendar and reminders so nothing is missed'],
+  who:'Sole proprietors, professionals, OPCs and corporations that want a CPA handling their filings every month.',
+  x:'Bookkeeping, payroll computation and BIR audit representation are quoted separately unless included in your engagement letter.'},
+ {id:'bookkeeping',ic:'books',t:'Bookkeeping and Books of Accounts',s:'BIR-compliant books kept from your sales, purchases and expenses, ready for filing and audit.',
+  o:['Good books make every return easier and every BIR letter less stressful. RTAS keeps your books of accounts from your source documents, or sets you up to keep them yourself with Excel worksheets built for BIR requirements.'],
+  inc:['General journal, cash receipts and disbursements, general ledger','Excel-based books of accounts and monthly summaries','Bank reconciliations','Bookkeeping coaching session for you or your staff','Catch-up and clean-up of prior periods'],
+  who:'Small businesses without an in-house bookkeeper, and owners who want to keep their own books correctly.',
+  x:'Reconstruction of missing records is scoped and quoted after we see what is available.'},
+ {id:'financial-statements',ic:'fs',t:'Financial Statement Preparation',s:'Financial statements under PFRS, PFRS for SMEs or PFRS for Small Entities, ready for the SEC and BIR.',
+  o:['RTAS prepares annual financial statements with notes, schedules and the supporting documents the SEC and BIR expect, and reconciles them to the returns you have filed during the year.'],
+  inc:['Statement of financial position, income statement, changes in equity and cash flows','Notes to financial statements under the applicable framework','Statement of management\'s responsibility and SEC cover sheet','Reconciliation of books to tax returns','Coordination with your external auditor'],
+  who:'Corporations, OPCs and partnerships filing annual reports with the SEC, and individuals required to attach financial statements to their ITR.',
+  x:'Where an audit is required, the audit itself is a separate engagement.'},
+ {id:'audit-and-assurance',ic:'audit',t:'Audit and Assurance',s:'Independent audits and special engagements led by a former Big 4 audit senior manager.',
+  o:['RTAS performs audits and related engagements with the planning, risk assessment and documentation standards of a Big 4 firm, sized for small and medium entities.'],
+  inc:['Annual financial statement audits','Agreed-upon procedures, such as reviews of cash and bank movements','Independent review of accounting, tax and audit matters','Audits of homeowners\' associations and non-stock entities','Audit support for other CPA firms'],
+  who:'Corporations, associations and firms that need an independent CPA, or management that wants an objective look at specific accounts.',
+  x:'Each engagement starts with a proposal and engagement letter that set out scope, timeline and fees.'},
+ {id:'business-registration',ic:'reg',t:'Business Registration and Corporate Set Up',s:'Registered correctly from day one, or updated when things change.',
+  o:['Most compliance problems start at registration: the wrong line of business, a missing tax type, an old address. RTAS handles new registrations and the updates that come later.'],
+  inc:['DTI, SEC, BIR and LGU registration','OPC and corporation set up','COR updates: address, line of business, VAT to non-VAT','Authority to print and invoice set up','Branch closure and business closure with the BIR'],
+  who:'New business owners, and existing businesses whose registration no longer matches how they operate.',
+  x:'Approval of registration changes rests with the BIR, SEC or LGU office concerned.'},
+ {id:'advisory-and-training',ic:'adv',t:'Advisory, Training and Consultation',s:'A CPA to call when a transaction, notice or rule needs a second look.',
+  o:['For owners and finance teams who handle their own work but want a CPA on call, RTAS offers consultation retainers, one-off advisory and practical trainings.'],
+  inc:['Accounting and tax consultation retainers','VAT and PEZA compliance advisory','Payroll, banking and government remittance support','Trainings on financial statements and practical tax compliance','Free webinars on VAT, percentage tax and EWT, announced on Facebook'],
+  who:'Business owners, accounting staff and PEZA-registered companies that want a reliable second opinion.',
+  x:'Representation in BIR audits or disputes is scoped separately.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=s=>`<a class="card" href="#${s.id}"><span class="ic"><svg viewBox="0 0 24 24">${IC[s.ic]}</svg></span><h3>${s.t}</h3><p>${s.s}</p><span class="more">Learn more →</span></a>`;
+document.getElementById('homeCards').innerHTML=S.map(card).join('');
+document.getElementById('allCards').innerHTML=S.map(card).join('');
+document.getElementById('ddMenu').innerHTML='<a href="#services">All services</a>'+S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
+document.getElementById('footSvc').innerHTML=S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
+document.getElementById('fSvc').innerHTML=['Not sure yet',...S.map(s=>s.t)].map(x=>`<option>${x}</option>`).join('');
+
+const chev='<svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const crumbs=(...p)=>p.map((x,i)=>i<p.length-1?`<a href="${x[1]}">${x[0]}</a>${chev}`:`<span>${x[0]}</span>`).join('');
+document.querySelectorAll('[data-crumbs]').forEach(c=>c.innerHTML=crumbs(['Home','#home'],[c.dataset.crumbs]));
+const quick=`<a href="#contact"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>E-mail us</a><a href="tel:+639954185506"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Call 0995 418 5506</a>`;
+document.querySelectorAll('[data-quick]').forEach(q=>q.innerHTML=quick);
+
+const scene=`<svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe6dc"/><stop offset="1" stop-color="#d6cebf"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dce9f0"/><stop offset="1" stop-color="#f3f1ea"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7652"/><stop offset="1" stop-color="#7e5e40"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eeede8"/></linearGradient>
+<g id="bind"><rect width="30" height="108" rx="2"/><rect x="7" y="16" width="16" height="22" rx="1" fill="#fff" opacity=".85"/><circle cx="15" cy="88" r="5" fill="#fff" opacity=".5"/></g>
+<g id="leaf"><ellipse rx="10" ry="30" fill="#5d8a66"/><path d="M0 -28V28" stroke="#4a7454" stroke-width="2"/></g></defs>
+<rect width="1200" height="520" fill="url(#wall)"/>
+<rect x="60" y="40" width="380" height="290" fill="#f8f6f1"/><rect x="74" y="54" width="352" height="262" fill="url(#sky)"/>
+<g fill="#b7c6cf"><rect x="90" y="190" width="46" height="126"/><rect x="142" y="150" width="58" height="166"/><rect x="206" y="210" width="40" height="106"/><rect x="252" y="120" width="64" height="196"/><rect x="322" y="180" width="44" height="136"/><rect x="372" y="160" width="40" height="156"/></g>
+<g fill="#cfdbe2"><rect x="262" y="134" width="8" height="10"/><rect x="280" y="134" width="8" height="10"/><rect x="298" y="134" width="8" height="10"/><rect x="262" y="156" width="8" height="10"/><rect x="280" y="156" width="8" height="10"/><rect x="152" y="166" width="8" height="10"/><rect x="170" y="166" width="8" height="10"/></g>
+<path d="M250 54V316M74 185H426" stroke="#f8f6f1" stroke-width="10"/>
+<rect x="56" y="326" width="388" height="12" fill="#e9e4da"/>
+<g><rect x="760" y="196" width="390" height="12" fill="#a78058"/><rect x="760" y="208" width="390" height="6" fill="#86643f"/>
+<use href="#bind" x="780" y="88" fill="#2a234f"/><use href="#bind" x="814" y="88" fill="#2a234f"/><use href="#bind" x="848" y="88" fill="#c8a05a"/><use href="#bind" x="882" y="88" fill="#3a3d47"/><use href="#bind" x="916" y="88" fill="#2a234f"/><use href="#bind" x="950" y="88" fill="#d9d2c4"/>
+<g transform="rotate(14 1010 196)"><use href="#bind" x="990" y="88" fill="#c8a05a"/></g>
+<rect x="1060" y="150" width="70" height="46" rx="4" fill="#3a3d47"/><rect x="1068" y="140" width="54" height="12" rx="3" fill="#545864"/></g>
+<rect x="0" y="372" width="1200" height="148" fill="#c9c0af"/>
+<rect x="0" y="372" width="1200" height="22" fill="url(#desk)"/><rect x="0" y="372" width="1200" height="3" fill="#b38e66"/><rect x="0" y="394" width="1200" height="126" fill="#6f5338"/>
+<ellipse cx="680" cy="378" rx="210" ry="8" fill="#000" opacity=".16"/>
+<rect x="664" y="320" width="32" height="54" fill="#30323a"/><rect x="620" y="366" width="120" height="8" rx="3" fill="#24262d"/>
+<rect x="510" y="150" width="340" height="196" rx="8" fill="#24262d"/><rect x="522" y="162" width="316" height="172" rx="3" fill="url(#scr)"/>
+<rect x="540" y="178" width="120" height="10" rx="5" fill="#2a234f"/><rect x="540" y="196" width="80" height="7" rx="3" fill="#cfcabd"/>
+<g fill="#2a234f"><rect x="560" y="268" width="26" height="50"/><rect x="600" y="248" width="26" height="70"/><rect x="640" y="258" width="26" height="60"/><rect x="680" y="228" width="26" height="90"/></g><rect x="720" y="210" width="26" height="108" fill="#c8a05a"/>
+<path d="M546 318H820" stroke="#cfcabd" stroke-width="2"/><path d="M766 300l18-26 16 10 18-30" fill="none" stroke="#c8a05a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="580" y="380" width="200" height="14" rx="4" fill="#e3e1db"/><rect x="800" y="382" width="34" height="12" rx="6" fill="#e3e1db"/>
+<g transform="rotate(-4 340 360)"><rect x="268" y="344" width="170" height="30" rx="2" fill="#f4f1ea"/><rect x="262" y="330" width="170" height="16" rx="2" fill="#e8e3d8"/><rect x="258" y="318" width="176" height="14" rx="2" fill="#2a234f"/><rect x="380" y="312" width="40" height="10" rx="2" fill="#c8a05a"/></g>
+<rect x="930" y="322" width="44" height="52" rx="6" fill="#c8a05a"/><path d="M974 334c18 0 18 26 0 26" fill="none" stroke="#c8a05a" stroke-width="7"/><rect x="930" y="322" width="44" height="8" rx="3" fill="#e2c07f"/>
+<g transform="translate(1020 342) rotate(6)"><rect width="70" height="34" rx="4" fill="#3a3d47"/><rect x="8" y="6" width="54" height="8" rx="2" fill="#a9c0a4"/><g fill="#6a6e7a"><rect x="8" y="19" width="10" height="9" rx="2"/><rect x="22" y="19" width="10" height="9" rx="2"/><rect x="36" y="19" width="10" height="9" rx="2"/><rect x="50" y="19" width="12" height="9" rx="2" fill="#c8a05a"/></g></g>
+<g transform="translate(150 300)"><use href="#leaf" transform="rotate(-30) translate(0 -22)"/><use href="#leaf" transform="rotate(-8) translate(0 -34)"/><use href="#leaf" transform="rotate(20) translate(0 -26)"/><use href="#leaf" transform="rotate(42) translate(0 -14) scale(.8)"/><use href="#leaf" transform="rotate(-52) translate(0 -8) scale(.75)"/></g>
+<path d="M120 318h60l-8 56h-44z" fill="#3a3d47"/><path d="M120 318h60l-2 12h-56z" fill="#545864"/>
+</svg><div class="shade"></div>`;
+document.querySelectorAll('[data-scene]').forEach(h=>h.insertAdjacentHTML('afterbegin',scene));
+
+const pages=[...document.querySelectorAll('[data-page]')];
+const navs=[...document.querySelectorAll('[data-nav]')];
+const nav=document.getElementById('nav'),burger=document.getElementById('burger'),dd=document.getElementById('dd'),ddBtn=document.getElementById('ddBtn');
+const closeMenus=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false');dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')};
+const route=()=>{
+  const h=(location.hash||'#home').slice(1);
+  const svc=S.find(s=>s.id===h);
+  const name=svc?'service':(pages.some(p=>p.dataset.page===h)&&h!=='service'?h:'home');
+  pages.forEach(p=>p.classList.toggle('show',p.dataset.page===name));
+  const top=svc||name==='services'?'services':name;
+  navs.forEach(n=>n.classList.toggle('on',n.dataset.nav===top));
+  if(svc){
+    document.getElementById('svcCrumbs').innerHTML=crumbs(['Home','#home'],['Services','#services'],[svc.t]);
+    document.getElementById('svcTitle').textContent=svc.t;
+    document.getElementById('svcLead').textContent=svc.s;
+    document.getElementById('svcBody').innerHTML=`<h2>Overview</h2>${svc.o.map(p=>`<p>${p}</p>`).join('')}<h3>What is included</h3><ul class="ticks">${svc.inc.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Who it is for</h3><p>${svc.who}</p><p class="note">${svc.x}</p>`;
+    document.getElementById('svcOthers').innerHTML=S.map(s=>`<a class="lnk${s===svc?' cur':''}" href="#${s.id}">${s.t}</a>`).join('');
+    document.getElementById('fSvc').value=svc.t;
+  }
+  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator',contact:'Contact us'})[name]+' · RTAS');
+  closeMenus();
+  window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',route);
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+ddBtn.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)&&window.innerWidth>960){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+nav.addEventListener('click',e=>{if(e.target.closest('a')&&e.target.closest('a').getAttribute('href')===location.hash)route()});
+
+const num=id=>{const x=parseFloat(document.getElementById(id).value.replace(/[^0-9.]/g,''));return isFinite(x)&&x>0?x:0};
+const peso=n=>'₱'+Math.round(n).toLocaleString('en-PH');
+const grad=t=>t<=250000?0:t<=400000?(t-250000)*.15:t<=800000?22500+(t-400000)*.2:t<=2000000?102500+(t-800000)*.25:t<=8000000?402500+(t-2000000)*.3:2202500+(t-8000000)*.35;
+let mixed=false;
+const calc=(g,cos,ex,comp)=>{
+  const nv=g<=3000000,pt=nv?g*.03:0,gi=Math.max(0,g-cos),base=mixed?comp:0,compTax=mixed?grad(comp):0;
+  return {eight:nv?{it:compTax+Math.max(0,g-(mixed?0:250000))*.08,pt:0}:null,osd:{it:grad(base+gi*.6),pt},itm:{it:grad(base+Math.max(0,gi-ex-pt)),pt},compTax};
+};
+const render=()=>{
+  const g=num('cGross'),cos=Math.min(num('cCos'),g),ex=num('cExp'),comp=num('cComp'),r=calc(g,cos,ex,comp);
+  const rows=[
+    {k:'eight',n:'8% income tax option',d:r.eight?(mixed?`8% of gross receipts (no ₱250,000 deduction for mixed-income earners) plus tax on salary ${peso(r.compTax)}`:'8% of gross over ₱250,000. No percentage tax.'):'Not available: gross sales exceed ₱3,000,000, so VAT registration applies.'},
+    {k:'osd',n:'Graduated rates with 40% OSD',d:g>3000000?`Income tax ${peso(r.osd.it)}. Above ₱3,000,000 you register for 12% VAT (not shown).`:`Income tax ${peso(r.osd.it)} on ${mixed?'salary plus ':''}60% of gross income, plus 3% percentage tax ${peso(r.osd.pt)}`},
+    {k:'itm',n:'Graduated rates, itemized',d:g>3000000?`Income tax ${peso(r.itm.it)} after your expenses. VAT not shown.`:`Income tax ${peso(r.itm.it)} after expenses and percentage tax, plus 3% percentage tax ${peso(r.itm.pt)}`}
+  ].map(o=>({...o,tot:r[o.k]?r[o.k].it+r[o.k].pt:null}));
+  const valid=rows.filter(o=>o.tot!==null),best=valid.reduce((a,b)=>b.tot<a.tot?b:a),worst=Math.max(...valid.map(o=>o.tot),1);
+  const others=valid.filter(o=>o!==best).map(o=>o.tot),save=others.length?Math.min(...others)-best.tot:0;
+  document.getElementById('opts').innerHTML=rows.map(o=>`<div class="opt${o===best&&g>0?' best':''}${o.tot===null?' na':''}"><h4>${o.n}</h4><div class="tot">${o.tot===null?'n/a':peso(o.tot)}</div><div class="meter"><i style="width:${o.tot===null?0:Math.max(1,o.tot/worst*100)}%"></i></div><div class="br">${o.d}${o.tot!==null&&g>0?` · ${(o.tot/(g+(mixed?comp:0))*100).toFixed(1)}% of total income`:''}</div></div>`).join('');
+  const v=document.getElementById('verdict'),tipEl=document.getElementById('tip');
+  if(!g){v.innerHTML='<small>Enter your gross sales</small><b>Start with your annual gross</b><span>The comparison updates as you type.</span>';tipEl.textContent='';return}
+  v.innerHTML=`<small>Lowest estimated annual tax</small><b>${best.n}</b><span>${peso(best.tot)} in total, ${save>0?peso(save)+' less than the next best option':'the same as another option'}.</span>`;
+  let tip;
+  if(r.eight&&g>250000){let lo=0,hi=g;for(let i=0;i<40;i++){const m=(lo+hi)/2,t=calc(g,cos,m,comp);(t.itm.it+t.itm.pt<r.eight.it)?hi=m:lo=m}const t=calc(g,cos,hi,comp);tip=(t.itm.it+t.itm.pt<r.eight.it&&hi<g-cos)?`Itemized deductions beat 8% only if your supported expenses are above about ${peso(hi)} a year.`:'With these figures, no level of expenses makes graduated rates cheaper than 8%.'}
+  else if(!r.eight)tip='Above ₱3,000,000 the 8% option is not allowed, so the choice is between OSD and itemized deductions.';
+  else tip=mixed?'With business income this small, compare the 3% percentage tax against the 8% tax on your full gross before electing.':'Up to ₱250,000 of gross, the 8% option means no income tax and no percentage tax.';
+  tipEl.textContent=tip;
+};
+['cGross','cCos','cExp','cComp'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',render);el.addEventListener('blur',()=>{const x=num(id);el.value=x?Math.round(x).toLocaleString('en-PH'):'0'})});
+const setT=m=>{mixed=m;['tSelf','tMixed'].forEach((id,i)=>{const b=document.getElementById(id),on=i===1?m:!m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.getElementById('compRow').classList.toggle('hide',!m);document.getElementById('compHint').classList.toggle('hide',!m);render()};
+document.getElementById('tSelf').addEventListener('click',()=>setT(false));
+document.getElementById('tMixed').addEventListener('click',()=>setT(true));
+render();
+
+const form=document.getElementById('form'),done=document.getElementById('done');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('fName')||!v('fEmail')){done.className='done show';done.textContent='Please add your name and email so we can reply.';return}
+  const body=`Name: ${v('fName')}\nBusiness: ${v('fBiz')||'-'}\nEmail: ${v('fEmail')}\nMobile: ${v('fMobile')||'-'}\nService: ${v('fSvc')}\n\n${v('fMsg')}`;
+  const href='mailto:louie@rtas.ph?subject='+encodeURIComponent('Consultation request: '+v('fSvc'))+'&body='+encodeURIComponent(body);
+  done.className='done show';
+  done.innerHTML=`<b>Your inquiry is ready.</b> Send it to louie@rtas.ph by email, or copy it into Viber or Messenger.<pre>${esc(body)}</pre><div class="btns"><a class="btn" href="${esc(href)}">Open in email</a><button type="button" class="btn line" id="copy">Copy message</button></div>`;
+  document.getElementById('copy').addEventListener('click',ev=>{navigator.clipboard.writeText(body).then(()=>{ev.target.textContent='Copied'},()=>{ev.target.textContent='Select the text above to copy'})});
+});
+route();
+}
+</script>
+</body>
+</html>
