@@ -125,7 +125,10 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .note{font-size:14px;color:var(--soft);margin:0}
 @media(max-width:640px){.hero{height:auto;min-height:440px;display:flex;align-items:flex-end}.hero .txt{position:relative;left:auto;right:auto;bottom:auto;padding:190px 20px 22px}.hero .shade{background:linear-gradient(180deg,rgba(22,22,28,.05) 0%,rgba(22,22,28,.6) 38%,rgba(22,22,28,.9) 100%)}}
 @media(max-width:860px){.svcgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
-.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:24px;align-items:start}
+.person{display:flex;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.person img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold)}
+.person b{display:block;font-size:18px;color:var(--head)}
+.person span{color:var(--soft);font-size:15px}
 .photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 .photo b{display:block;margin-top:14px;font-size:18px;color:var(--head)}
 .photo span{color:var(--soft);font-size:15px}
@@ -136,7 +139,7 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .time li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .time b{color:var(--head)}
 .time span{color:var(--soft)}
-@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:340px}.facts{grid-template-columns:minmax(0,1fr)}.time li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:800px){.facts{grid-template-columns:minmax(0,1fr)}.time li{grid-template-columns:minmax(0,1fr);gap:0}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
 .cbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -204,7 +207,7 @@ footer a:hover{color:var(--pill)}
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="#home"><img src="logo-light.png" alt="RTAS monogram"><span><b>Robledo Tax and Accounting Services</b><i>Client-focused services, compliance made simple</i></span></a>
+    <a class="brand" href="#home"><img src="logo-light.png" alt="RTAS monogram"><span><b>Robledo Tax and Accounting Services</b><i>Client-focused service. Compliance made simple.</i></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav id="nav">
       <a href="#home" data-nav="home">Home</a>
@@ -231,8 +234,8 @@ footer a:hover{color:var(--pill)}
 
   <div class="stats">
     <div><b>15+</b><span>Years of experience</span><small>Audit, tax and reporting since 2010</small></div>
+    <div><b>45+</b><span>Client engagements</span><small>Tax filing, registration, audit and advisory</small></div>
     <div><b>3</b><span>Big 4 firms</span><small>PwC Philippines, EY Philippines, Deloitte Qatar</small></div>
-    <div><b>90%</b><span>CPA board rating</span><small>Licensure examination, 2010</small></div>
   </div>
 
   <div class="sec split">
@@ -278,14 +281,14 @@ footer a:hover{color:var(--pill)}
 <section data-page="about">
   <div class="crumbs" data-crumbs="About us"></div>
   <div class="hero" data-scene><div class="txt"><h1>About us</h1><p>An accounting, tax and compliance practice built on 15+ years of Big 4, international and US-firm experience.</p><div class="quick" data-quick></div></div></div>
-  <div class="sec about">
-    <figure class="photo" style="margin:0"><img src="louie.jpg" alt="Louie Martin H. Robledo, CPA" width="640" height="640"><b>Louie Martin H. Robledo, CPA</b><span>Founder, Robledo Tax and Accounting Services</span></figure>
+  <div class="sec">
     <div class="panel">
+      <div class="person"><img src="louie.jpg" alt="Louie Martin H. Robledo, CPA" width="96" height="96"><div><b>Louie Martin H. Robledo, CPA</b><span>Founder, Robledo Tax and Accounting Services</span></div></div>
       <h2 style="margin-bottom:14px">Big 4 discipline, explained in plain language</h2>
       <p>RTAS is an accounting, tax and compliance practice founded by Louie Martin H. Robledo, CPA. It gives business owners the technical rigor Louie applied for years in external audit and tax, written up in a way management can act on.</p>
       <p>His work has covered audits under IFRS and US GAAP, tax return preparation and review, and VAT compliance across manufacturing, trading, services, construction and logistics, with deep exposure to PEZA-registered manufacturers, mainly Japanese subsidiaries in electronics and semiconductors.</p>
       <div class="facts">
-        <div><strong>Certified Public Accountant</strong>Passed the 2010 CPA board with a 90% rating</div>
+        <div><strong>Certified Public Accountant</strong>Licensed since 2010</div>
         <div><strong>BS Accountancy</strong>Polytechnic University of the Philippines, full scholar of the Bigay-Pagmamahal Scholars Organization</div>
         <div><strong>VAT experience</strong>Output and input VAT, zero-rated and exempt sales, SLSP and return reconciliations</div>
         <div><strong>Teaching</strong>Former part-time professor of accounting, PUP Manila</div>
