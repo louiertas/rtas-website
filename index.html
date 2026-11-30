@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bar);color:#fff}
 .brand b{font-weight:800;font-size:19px;line-height:1.1;display:block}
 .brand i{display:block;font-style:normal;font-size:12.5px;color:#c9c6bd}
 nav{display:flex;align-items:center;gap:4px}
-nav>a,.dd>button{color:#fff;text-decoration:none;font:700 15.5px Manrope,sans-serif;padding:12px 18px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:46px;position:relative}
+nav>a,.dd>button{color:#fff;text-decoration:none;font:700 15px Manrope,sans-serif;padding:12px 15px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:46px;position:relative}
 nav>a:hover,.dd>button:hover{background:rgba(255,255,255,.08)}
 nav>a.on,.dd>button.on{background:var(--pill);color:#221a0c}
 nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:4px;background:var(--pill)}
@@ -46,7 +46,7 @@ nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0
 .menu a:hover,.menu a:focus-visible{background:var(--tint);outline:none}
 .burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;cursor:pointer}
 .burger span{display:block;height:2px;width:26px;background:#fff;margin:6px auto}
-@media(max-width:960px){
+@media(max-width:1120px){
 .burger{display:block}
 nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bar);flex-direction:column;align-items:stretch;padding:8px 16px 18px;gap:2px;max-height:calc(100svh - 84px);overflow:auto}
 nav.open{display:flex}
@@ -198,6 +198,46 @@ footer a:hover{color:var(--pill)}
 .legal{border-top:1px solid #3a3d47;padding-block:18px;font-size:13.5px;color:#9b9a94}
 @media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.tcbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset button{font:600 14.5px Manrope,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chipset button.on{background:var(--bar);color:#fff;border-color:var(--bar)}
+.chipset button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.agencies{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px}
+.agencies label{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.agencies input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.nx{background:var(--bar);color:#fff;border-radius:6px;padding:18px 20px;display:grid;gap:4px}
+.nx small{color:var(--pill);font-weight:700;font-size:13.5px}
+.nx b{font-size:17px;line-height:1.3}
+.nx span{color:#cfcdc6;font-size:14px}
+@media(max-width:800px){.next{grid-template-columns:minmax(0,1fr)}}
+.mjump{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.mjump a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.mjump a:hover{border-color:var(--gold)}
+.month{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:18px;overflow:hidden}
+.month h3{padding:16px 22px;background:var(--tint);border-bottom:1px solid var(--line);font-size:20px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.month h3 span{font-size:14px;font-weight:600;color:var(--soft)}
+.dl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;padding:14px 22px;border-bottom:1px solid var(--line);align-items:start}
+.dl:last-child{border-bottom:0}
+.dl.past{opacity:.5}
+.day{text-align:center;line-height:1.05}
+.day b{display:block;font-size:26px;font-weight:800;color:var(--head)}
+.day i{font-style:normal;font-size:12.5px;color:var(--soft);font-weight:600}
+.dl h4{margin:0;font-size:15.5px;font-weight:700}
+.dl p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.dl .mv{color:var(--goldink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tags span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.tags .ag{background:var(--tint);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+@media(max-width:600px){.dl{grid-template-columns:52px minmax(0,1fr)}.tags{grid-column:2;justify-content:flex-start}.month h3{padding:14px 16px}.dl{padding:12px 16px}}
+.empty{padding:22px;color:var(--soft)}
+.upcoming{display:grid;gap:10px}
+.up{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.up:last-child{border-bottom:0}
+.up .day b{font-size:22px}
+.up b.t{font-size:15px;font-weight:700;display:block}
+.up span{font-size:13.5px;color:var(--soft)}
 [data-page]{display:none}
 [data-page].show{display:block;animation:fade .35s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -214,6 +254,7 @@ footer a:hover{color:var(--pill)}
       <div class="dd" id="dd"><button type="button" id="ddBtn" data-nav="services" aria-expanded="false">Services <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu" id="ddMenu"></div></div>
       <a href="#about" data-nav="about">About us</a>
       <a href="#calculator" data-nav="calculator">Tax calculator</a>
+      <a href="#tax-calendar" data-nav="tax-calendar">Tax calendar</a>
       <a href="#contact" data-nav="contact">Contact us</a>
     </nav>
   </div>
@@ -245,9 +286,21 @@ footer a:hover{color:var(--pill)}
       <div class="btns"><a class="btn" href="#calculator">Try the tax calculator</a></div>
     </div>
     <div class="panel">
+      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:8px">Upcoming deadlines</h2>
+      <div class="upcoming" id="homeUp"></div>
+      <div class="btns" style="margin-top:14px"><a class="btn line" href="#tax-calendar">Full tax calendar</a></div>
+    </div>
+  </div>
+  <div class="sec split" style="padding-top:0">
+    <div class="panel">
       <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Big 4 discipline, plain language</h2>
       <p>Louie Martin H. Robledo, CPA, founded RTAS to bring the rigor of external audit and tax work to small and growing businesses, written up in a way owners can act on.</p>
       <div class="btns"><a class="btn line" href="#about">About RTAS</a></div>
+    </div>
+    <div class="panel gold">
+      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Not sure what you need to file?</h2>
+      <p>Send us your Certificate of Registration. We'll list every return you're registered for and when each one is due.</p>
+      <div class="btns"><a class="btn" href="#contact">Book a consultation</a></div>
     </div>
   </div>
 
@@ -331,6 +384,38 @@ footer a:hover{color:var(--pill)}
   </div>
 </section>
 
+<section data-page="tax-calendar">
+  <div class="crumbs" data-crumbs="Tax calendar"></div>
+  <div class="hero" data-scene><div class="txt"><h1>Tax calendar, Dec 2026 to Dec 2027</h1><p>BIR, SEC, LGU, SSS, PhilHealth and Pag-IBIG deadlines for calendar-year taxpayers. Dates already moved to the next working day when the regular due date falls on a weekend or holiday.</p></div></div>
+  <div class="sec">
+    <div class="sechead" style="margin-bottom:14px"><div><h2 style="font-size:clamp(24px,2.8vw,30px)">Coming up next</h2></div></div>
+    <div class="next" id="tcNext"></div>
+    <div class="tcbar">
+      <div class="chipset" role="group" aria-label="Show deadlines for" id="tcWho">
+        <button type="button" data-w="all" class="on">Everyone</button>
+        <button type="button" data-w="ind">Self-employed and professionals</button>
+        <button type="button" data-w="corp">Corporations and OPCs</button>
+        <button type="button" data-w="emp">Employers</button>
+      </div>
+      <div class="agencies" id="tcAg">
+        <label><input type="checkbox" value="BIR" checked>BIR</label>
+        <label><input type="checkbox" value="SEC" checked>SEC</label>
+        <label><input type="checkbox" value="LGU" checked>LGU</label>
+        <label><input type="checkbox" value="SSS" checked>SSS</label>
+        <label><input type="checkbox" value="PhilHealth" checked>PhilHealth</label>
+        <label><input type="checkbox" value="Pag-IBIG" checked>Pag-IBIG</label>
+      </div>
+    </div>
+    <div class="mjump" id="tcJump" role="navigation" aria-label="Jump to month"></div>
+    <div id="tcList"></div>
+    <div class="rules">
+      <div><b>How dates are set</b>Regular due dates come from the National Internal Revenue Code and BIR regulations, the Local Government Code, and SSS, PhilHealth and Pag-IBIG rules. Holidays follow Proclamation No. 1427 for 2027. Eid'l Fitr and Eid'l Adha are not yet proclaimed and may move a date.</div>
+      <div><b>eFPS filers</b>The dates shown are for eBIRForms and manual filers. eFPS filers of 1601-C and 0619-E file from the 11th to the 15th depending on their group, and pay on the 15th.</div>
+      <div><b>Check for extensions</b>The BIR and SEC sometimes extend deadlines through circulars, as they did for the 2025 annual ITR. This calendar was last reviewed on 30 November 2026. When in doubt, ask RTAS.</div>
+    </div>
+  </div>
+</section>
+
 <section data-page="contact">
   <div class="crumbs" data-crumbs="Contact us"></div>
   <div class="hero" data-scene><div class="txt"><h1>Contact us</h1><p>Tell us what you need and send a photo of your Certificate of Registration if you have one.</p></div></div>
@@ -365,7 +450,7 @@ footer a:hover{color:var(--pill)}
     <div class="fgrid">
       <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div></div>
       <div><b>Services</b><div id="footSvc"></div></div>
-      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#contact">Contact us</a></div>
+      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#tax-calendar">Tax calendar</a><a href="#contact">Contact us</a></div>
       <div><b>Connect</b><a href="mailto:louie@rtas.ph">louie@rtas.ph</a><a href="tel:+639954185506">0995 418 5506</a><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="legal">© 2026 Robledo Tax and Accounting Services · General Trias, Cavite, Philippines</div>
@@ -482,7 +567,7 @@ const route=()=>{
     document.getElementById('svcOthers').innerHTML=S.map(s=>`<a class="lnk${s===svc?' cur':''}" href="#${s.id}">${s.t}</a>`).join('');
     document.getElementById('fSvc').value=svc.t;
   }
-  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator',contact:'Contact us'})[name]+' · RTAS');
+  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',contact:'Contact us'})[name]+' · RTAS');
   closeMenus();
   window.scrollTo(0,0);
 };
@@ -525,6 +610,81 @@ const setT=m=>{mixed=m;['tSelf','tMixed'].forEach((id,i)=>{const b=document.getE
 document.getElementById('tSelf').addEventListener('click',()=>setT(false));
 document.getElementById('tMixed').addEventListener('click',()=>setT(true));
 render();
+
+const HOL={'2026-11-30':'Bonifacio Day','2026-12-08':'Immaculate Conception','2026-12-24':'Christmas Eve','2026-12-25':'Christmas Day','2026-12-30':'Rizal Day','2026-12-31':'Last day of the year','2027-01-01':"New Year's Day",'2027-02-06':'Chinese New Year','2027-03-25':'Maundy Thursday','2027-03-26':'Good Friday','2027-03-27':'Black Saturday','2027-04-09':'Araw ng Kagitingan','2027-05-01':'Labor Day','2027-06-12':'Independence Day','2027-08-21':'Ninoy Aquino Day','2027-08-30':'National Heroes Day','2027-11-01':"All Saints' Day",'2027-11-02':"All Souls' Day",'2027-11-30':'Bonifacio Day','2027-12-08':'Immaculate Conception','2027-12-24':'Christmas Eve','2027-12-25':'Christmas Day','2027-12-30':'Rizal Day','2027-12-31':'Last day of the year'};
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const D=(y,m,d)=>new Date(y,m-1,d);
+const lastDay=(y,m)=>new Date(y,m,0).getDate();
+const off=d=>d.getDay()===0||d.getDay()===6||HOL[iso(d)];
+const adj=(d,back)=>{const o=new Date(d);while(off(o))o.setDate(o.getDate()+(back?-1:1));return o};
+const per=(y,m)=>`${MN[m-1]} ${y}`;
+const qn=m=>({3:'1st',6:'2nd',9:'3rd',12:'4th'})[m];
+const TC=[];
+const add=(date,o,back)=>{const a=adj(date,back);TC.push({...o,date:a,orig:iso(a)!==iso(date)?date:null})};
+for(let y=2026,m=9;y<2027||m<=11;m===12?(y++,m=1):m++){
+  const ny=m===12?y+1:y,nm=m===12?1:m+1;
+  add(m===12?D(ny,1,15):D(ny,nm,10),{t:'Withholding tax on compensation',f:'1601-C',p:per(y,m)+' payroll',w:['emp'],a:'BIR'});
+  if(m%3) add(D(ny,nm,10),{t:'Expanded withholding tax remittance',f:'0619-E',p:per(y,m),w:['wa'],a:'BIR',n:'Also 0619-F if you withhold final taxes.'});
+  add(D(ny,nm,lastDay(ny,nm)),{t:'SSS contributions and loan payments',f:'',p:per(y,m),w:['emp'],a:'SSS',n:'Self-employed and voluntary members follow the same deadline.'});
+  add(D(ny,nm,15),{t:'PhilHealth contributions',f:'',p:per(y,m),w:['emp'],a:'PhilHealth',n:'PEN ending 0 to 4: 11th to 15th. PEN ending 5 to 9: 16th to 20th.'});
+  add(D(ny,nm,14),{t:'Pag-IBIG contributions',f:'',p:per(y,m),w:['emp'],a:'Pag-IBIG',n:'By first letter of employer name: A to D 10th to 14th (shown), E to L 15th to 19th, M to Q 20th to 24th, R to Z 25th to month-end.'},true);
+  if(m%3===0){
+    const q=`${qn(m)} quarter ${y}`;
+    add(D(ny,nm,lastDay(ny,nm)),{t:'Quarterly expanded withholding return and QAP',f:'1601-EQ',p:q,w:['wa'],a:'BIR',n:'Attach the Quarterly Alphalist of Payees. Also 1601-FQ for final taxes.'});
+    add(D(ny,nm,20),{t:'Give 2307 certificates to your suppliers',f:'2307',p:q,w:['wa'],a:'BIR'});
+    add(D(ny,nm,25),{t:'Quarterly VAT return and SLSP',f:'2550Q',p:q,w:['ind','corp'],a:'BIR',n:'VAT-registered taxpayers only.'});
+    add(D(ny,nm,25),{t:'Quarterly percentage tax return',f:'2551Q',p:q,w:['ind','corp'],a:'BIR',n:'Non-VAT taxpayers. Not required if you chose the 8% income tax option.'});
+    if(m!==12){
+      const e=D(y,m,lastDay(y,m));e.setDate(e.getDate()+60);
+      add(e,{t:'Quarterly income tax return and SAWT',f:'1702Q',p:q,w:['corp'],a:'BIR'});
+      add(D(y,{3:5,6:8,9:11}[m],15),{t:'Quarterly income tax return',f:'1701Q',p:q,w:['ind'],a:'BIR',n:'Self-employed individuals and professionals, including mixed-income earners.'});
+    }
+  }
+}
+[[D(2027,1,15),{t:'Submit bound loose-leaf books of accounts',f:'',p:'calendar year 2026',w:['ind','corp'],a:'BIR',n:'Only if your books are registered as loose-leaf.'}],
+ [D(2027,1,20),{t:"Renew mayor's permit and pay local business tax",f:'',p:'the 2027 business permit',w:['ind','corp'],a:'LGU',n:'Pay in full, or the first quarterly installment.'}],
+ [D(2027,1,30),{t:'Submit inventory list',f:'',p:'calendar year 2026',w:['ind','corp'],a:'BIR',n:'For businesses that carry inventory.'}],
+ [D(2027,1,31),{t:'Annual return of tax withheld on compensation, with alphalist',f:'1604-C',p:'calendar year 2026',w:['emp'],a:'BIR'}],
+ [D(2027,1,31),{t:'Give 2316 certificates to employees',f:'2316',p:'calendar year 2026',w:['emp'],a:'BIR'}],
+ [D(2027,2,28),{t:'Submit 2316 duplicates of employees under substituted filing',f:'2316',p:'calendar year 2026',w:['emp'],a:'BIR'}],
+ [D(2027,3,1),{t:'Annual information return of expanded withholding, with alphalist',f:'1604-E',p:'calendar year 2026',w:['wa'],a:'BIR'}],
+ [D(2027,4,15),{t:'Annual income tax return, individuals',f:'1700 / 1701 / 1701A',p:'calendar year 2026',w:['ind'],a:'BIR',n:'Attach financial statements where required.'}],
+ [D(2027,4,15),{t:'Annual income tax return, corporations',f:'1702-RT / EX / MX',p:'calendar year 2026',w:['corp'],a:'BIR',n:'Attach the audited or certified financial statements.'}],
+ [D(2027,4,20),{t:'Local business tax, 2nd installment',f:'',p:'2027',w:['ind','corp'],a:'LGU',n:'If you pay quarterly.'}],
+ [D(2027,7,20),{t:'Local business tax, 3rd installment',f:'',p:'2027',w:['ind','corp'],a:'LGU',n:'If you pay quarterly.'}],
+ [D(2027,10,15),{t:'Second installment of annual income tax',f:'1701',p:'calendar year 2026',w:['ind'],a:'BIR',n:'Only if you chose to pay in two installments.'}],
+ [D(2027,10,20),{t:'Local business tax, 4th installment',f:'',p:'2027',w:['ind','corp'],a:'LGU',n:'If you pay quarterly.'}]
+].forEach(([d,o])=>add(d,o));
+const START=D(2026,12,1),END=D(2027,12,31);
+const items=TC.filter(x=>x.date>=START&&x.date<=END).sort((a,b)=>a.date-b.date||a.a.localeCompare(b.a));
+const tba={t:'Annual financial statements and GIS',f:'SEC eFAST',p:'calendar year 2026',w:['corp'],a:'SEC',n:'The SEC announces the 2027 schedule early in the year. In 2026 the deadline was 29 May, later extended to 15 June. The GIS is due 30 days after your annual meeting.'};
+let who='all';const ags=new Set(['BIR','SEC','LGU','SSS','PhilHealth','Pag-IBIG']);
+const whoOK=x=>who==='all'||x.w.includes(who)||((who==='emp'||who==='corp')&&x.w.includes('wa'));
+const show=x=>whoOK(x)&&ags.has(x.a);
+const tagT={ind:'Self-employed',corp:'Corporations',emp:'Employers',wa:'Withholding agents'};
+const today=new Date();today.setHours(0,0,0,0);
+const fmt=d=>`${WD[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}`;
+const row=x=>`<div class="dl${x.date<today?' past':''}"><div class="day"><b>${x.date.getDate()}</b><i>${WD[x.date.getDay()]}</i></div><div><h4>${x.t}${x.f?` (${x.f})`:''}</h4><p>For ${x.p}.${x.n?' '+x.n:''}${x.orig?` <span class="mv">Moved from ${fmt(x.orig)}${HOL[iso(x.orig)]?', '+HOL[iso(x.orig)]:''}.</span>`:''}</p></div><div class="tags"><span class="ag">${x.a}</span>${[...new Set(x.w)].map(w=>`<span>${tagT[w]}</span>`).join('')}</div></div>`;
+const renderTC=()=>{
+  const vis=items.filter(show);
+  const months=[];for(let y=2026,m=12;y<2028&&!(y===2028);m===12?(y++,m=1):m++){if(y===2028)break;months.push([y,m]);if(y===2027&&m===12)break}
+  document.getElementById('tcJump').innerHTML=months.map(([y,m])=>`<a href="#tax-calendar" data-m="m${y}-${m}">${MN[m-1].slice(0,3)} ${String(y).slice(2)}</a>`).join('');
+  document.getElementById('tcList').innerHTML=months.map(([y,m])=>{
+    const rows=vis.filter(x=>x.date.getFullYear()===y&&x.date.getMonth()+1===m);
+    const extra=(y===2027&&m===5&&show(tba))?`<div class="dl"><div class="day"><b>TBA</b><i>SEC</i></div><div><h4>${tba.t} (${tba.f})</h4><p>For ${tba.p}. ${tba.n}</p></div><div class="tags"><span class="ag">SEC</span><span>Corporations</span></div></div>`:'';
+    return `<section class="month" id="m${y}-${m}"><h3>${MN[m-1]} ${y}<span>${rows.length+(extra?1:0)} deadline${rows.length+(extra?1:0)===1?'':'s'}</span></h3>${rows.map(row).join('')}${extra}${!rows.length&&!extra?'<div class="empty">No deadlines for this selection.</div>':''}</section>`;
+  }).join('');
+  const up=vis.filter(x=>x.date>=today);
+  document.getElementById('tcNext').innerHTML=up.slice(0,3).map(x=>`<div class="nx"><small>${fmt(x.date)} ${x.date.getFullYear()} · ${x.a}</small><b>${x.t}${x.f?` (${x.f})`:''}</b><span>For ${x.p}</span></div>`).join('')||'<div class="empty">No upcoming deadlines for this selection.</div>';
+};
+const homeUp=items.filter(x=>x.date>=today&&x.a==='BIR').slice(0,4);
+document.getElementById('homeUp').innerHTML=homeUp.map(x=>`<div class="up"><div class="day"><b>${x.date.getDate()}</b><i>${MN[x.date.getMonth()].slice(0,3)}</i></div><div><b class="t">${x.t}${x.f?` (${x.f})`:''}</b><span>For ${x.p}</span></div></div>`).join('');
+document.getElementById('tcWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));renderTC()});
+document.getElementById('tcAg').addEventListener('change',e=>{e.target.checked?ags.add(e.target.value):ags.delete(e.target.value);renderTC()});
+document.getElementById('tcJump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.m)?.scrollIntoView({behavior:'smooth',block:'start'})});
+renderTC();
 
 const form=document.getElementById('form'),done=document.getElementById('done');
 form.addEventListener('submit',e=>{
