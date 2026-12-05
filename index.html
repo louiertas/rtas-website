@@ -251,6 +251,38 @@ footer a:hover{color:var(--pill)}
 .up .day b{font-size:22px}
 .up b.t{font-size:15px;font-weight:700;display:block}
 .up span{font-size:13.5px;color:var(--soft)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qprog{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:q}
+.qprog li{counter-increment:q;font-size:13.5px;font-weight:700;color:var(--soft);padding-top:10px;border-top:4px solid var(--line)}
+.qprog li::before{content:counter(q) ". "}
+.qprog li.on{color:var(--ink);border-color:var(--gold)}
+#qForm fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+#qForm legend,#qPlanBox legend,#qVatBox legend{font-weight:800;font-size:18px;color:var(--head);padding:0;margin:4px 0 4px}
+.opts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts2,.opts3{grid-template-columns:minmax(0,1fr)}}
+.opts2 label,.opts3 label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;background:var(--card);font-size:15px;color:var(--ink);font-weight:400}
+.opts2 label:has(input:checked),.opts3 label:has(input:checked){border-color:var(--gold);background:var(--tint)}
+.opts2 input,.opts3 input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--gold);flex:none}
+.opts2 b,.opts3 b{display:block;font-size:15px}
+.opts2 i,.opts3 i{display:block;font-style:normal;font-size:13.5px;color:var(--soft)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
+:root[data-theme=dark] .err{color:#ff8a80}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);font-size:14.5px}
+.consent input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--gold);flex:none}
+.est{margin-bottom:20px}
+.est h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:4px}
+.est table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}
+.est td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.est td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:16px}
+.est tr.tot td{font-weight:800;border-bottom:0;color:var(--head);font-size:16.5px}
+.big2{background:var(--bar);color:#fff;border-radius:6px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:12px 0 6px}
+.big2 small{color:var(--pill);font-weight:700;font-size:13.5px;display:block}
+.big2 b{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.big2 span{color:#cfcdc6;font-size:13.5px;display:block}
+#tsBox{min-height:0}
 [data-page]{display:none}
 [data-page].show{display:block;animation:fade .35s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -266,8 +298,8 @@ footer a:hover{color:var(--pill)}
       <a href="#home" data-nav="home">Home</a>
       <div class="dd" id="dd"><button type="button" id="ddBtn" data-nav="services" aria-expanded="false">Services <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu" id="ddMenu"></div></div>
       <a href="#about" data-nav="about">About us</a>
-      <a href="#calculator" data-nav="calculator">Tax calculator</a>
-      <a href="#tax-calendar" data-nav="tax-calendar">Tax calendar</a>
+      <div class="dd"><button type="button" data-nav="tools" aria-expanded="false">Tools <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu"><a href="#quote">Get a quote</a><a href="#calculator">Tax calculator: 8% or graduated</a><a href="#tax-calendar">Tax calendar</a></div></div>
+      <a href="#quote" data-nav="quote">Get a quote</a>
       <a href="#contact" data-nav="contact">Contact us</a>
       <a class="bookbtn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a>
     </nav>
@@ -314,7 +346,7 @@ footer a:hover{color:var(--pill)}
     <div class="panel gold">
       <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Not sure what you need to file?</h2>
       <p>Send us your Certificate of Registration. We'll list every return you're registered for and when each one is due.</p>
-      <div class="btns"><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free consultation</a></div>
+      <div class="btns"><a class="btn line" href="#quote">Get a fee estimate</a><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free consultation</a></div>
     </div>
   </div>
 
@@ -431,6 +463,96 @@ footer a:hover{color:var(--pill)}
   </div>
 </section>
 
+<section data-page="quote">
+  <div class="crumbs" data-crumbs="Get a quote"></div>
+  <div class="hero" data-scene><div class="txt"><h1>Get a fee estimate in two minutes</h1><p>Answer a few questions about your business. You'll see an estimated fee range right away, then you can request a formal proposal or book a call.</p></div></div>
+  <div class="sec qgrid">
+    <div>
+      <ol class="qprog" id="qProg"><li class="on">About you</li><li>Size</li><li>Services</li><li>Estimate</li></ol>
+      <form id="qForm" class="panel" novalidate>
+        <fieldset data-step="1">
+          <legend>Which describes you best?</legend>
+          <div class="opts2" id="qType">
+            <label><input type="radio" name="type" value="freelancer" checked><span><b>Freelancer or professional</b><i>Self-employed, e.g. consultant, creator, doctor, lawyer</i></span></label>
+            <label><input type="radio" name="type" value="sole"><span><b>Sole proprietor</b><i>DTI-registered business such as a store, café or service</i></span></label>
+            <label><input type="radio" name="type" value="mixed"><span><b>Employee with a business</b><i>You have a salary and a side business (mixed income)</i></span></label>
+            <label><input type="radio" name="type" value="opc"><span><b>One Person Corporation</b><i>SEC-registered OPC</i></span></label>
+            <label><input type="radio" name="type" value="corp"><span><b>Corporation or partnership</b><i>SEC-registered, two or more owners</i></span></label>
+            <label><input type="radio" name="type" value="new"><span><b>Not yet registered</b><i>You're starting a business and need to register</i></span></label>
+          </div>
+          <div id="qPlanBox" class="hide">
+            <legend>What will you register?</legend>
+            <div class="opts3">
+              <label><input type="radio" name="plan" value="sole" checked><span><b>Sole proprietorship</b><i>DTI, BIR and LGU</i></span></label>
+              <label><input type="radio" name="plan" value="opc"><span><b>One Person Corporation</b><i>SEC, BIR and LGU</i></span></label>
+              <label><input type="radio" name="plan" value="corp"><span><b>Corporation</b><i>SEC, BIR and LGU</i></span></label>
+            </div>
+          </div>
+          <div id="qVatBox">
+            <legend>How are you registered for business tax?</legend>
+            <div class="opts3">
+              <label><input type="radio" name="vat" value="nonvat" checked><span><b>Non-VAT</b><i>You file 2551Q percentage tax</i></span></label>
+              <label id="qEight"><input type="radio" name="vat" value="eight"><span><b>Non-VAT, 8% option</b><i>You chose the 8% income tax rate</i></span></label>
+              <label><input type="radio" name="vat" value="vat"><span><b>VAT-registered</b><i>You file 2550Q VAT returns</i></span></label>
+            </div>
+            <p class="note">Not sure? Your Certificate of Registration (BIR Form 2303) lists your tax types. You can also upload it later.</p>
+          </div>
+        </fieldset>
+        <fieldset data-step="2" class="hide">
+          <legend>How big is your business?</legend>
+          <div class="row">
+            <label for="qVol">Invoices and receipts per month<select id="qVol"><option value="0">Up to 30</option><option value="1">31 to 100</option><option value="2">101 to 300</option><option value="3">More than 300</option></select></label>
+            <label for="qStaff">Employees on payroll<select id="qStaff"><option value="0">None</option><option value="1">1 to 5</option><option value="2">6 to 10</option><option value="3">More than 10</option></select></label>
+          </div>
+          <label for="qBr" style="max-width:280px">Registered locations, including head office<input id="qBr" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+          <p class="note">Count both sales and purchase documents. A rough number is fine.</p>
+        </fieldset>
+        <fieldset data-step="3" class="hide">
+          <legend>Which services do you need?</legend>
+          <div class="opts2 checks" id="qSvc"></div>
+          <label for="qYears" id="qYearsBox" class="hide" style="max-width:280px">How many past years need review or catch-up?<input id="qYears" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+          <p class="err" id="qErr" role="alert"></p>
+        </fieldset>
+        <div class="qnav"><button type="button" class="btn line" id="qBack">Back</button><button type="button" class="btn" id="qNext">Next</button></div>
+      </form>
+      <div id="qResult" class="hide"></div>
+      <form id="qReq" class="panel hide" novalidate>
+        <h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:6px">Request a formal proposal</h2>
+        <p class="note" style="margin-bottom:6px">We'll review your answers and send a proposal to your email. Uploading your COR helps us quote exactly.</p>
+        <div class="row"><label for="rName">Full name<input id="rName" name="name" autocomplete="name" required></label><label for="rBiz">Business name<input id="rBiz" name="business" autocomplete="organization"></label></div>
+        <div class="row"><label for="rEmail">Email<input id="rEmail" name="email" type="email" autocomplete="email" required></label><label for="rMobile">Mobile<input id="rMobile" name="mobile" type="tel" autocomplete="tel"></label></div>
+        <label for="rCor">Certificate of Registration (optional, PDF, JPG or PNG up to 3 MB)<input id="rCor" name="cor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+        <label for="rMsg">Anything else we should know?<textarea id="rMsg" name="message" placeholder="e.g. We're behind on our 2025 quarterly filings."></textarea></label>
+        <label class="consent"><input type="checkbox" id="rOk" name="consent" value="yes"><span>I agree that RTAS may use the information and file I submit to prepare a proposal, as described in the <a href="#privacy">privacy notice</a>.</span></label>
+        <div id="tsBox"></div>
+        <p class="err" id="rErr" role="alert"></p>
+        <div class="btns"><button class="btn" type="submit" id="rSend">Send my request</button></div>
+      </form>
+      <div id="qDone" class="panel gold hide" role="status"></div>
+    </div>
+    <aside class="side">
+      <div class="panel"><h3 style="margin-bottom:8px">How the estimate works</h3><ul class="ticks" style="font-size:15px"><li>Ranges are based on RTAS's standard fees for businesses like yours.</li><li>Your final fee depends on the actual volume of documents and is confirmed in a formal proposal.</li><li>Government fees, taxes and penalties are not included.</li><li>Nothing is sent to us until you request a proposal.</li></ul></div>
+      <div class="panel gold"><h3 style="margin-bottom:8px">Rather talk first?</h3><p class="note" style="margin-bottom:12px">Book a free 30-minute online consultation.</p><a class="btn" data-book>Book a meeting</a></div>
+    </aside>
+  </div>
+</section>
+
+<section data-page="privacy">
+  <div class="crumbs" data-crumbs="Privacy notice"></div>
+  <div class="sec" style="max-width:820px">
+    <div class="panel">
+      <h1 style="font-size:clamp(30px,4vw,40px);margin-bottom:14px">Privacy notice</h1>
+      <p>Robledo Tax and Accounting Services (RTAS) respects your privacy and handles personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
+      <h3>What we collect</h3><p>When you request a proposal, contact us or book a meeting, we collect the details you give us: your name, business name, email, mobile number, your answers to our quote questions, your message, and your Certificate of Registration if you choose to upload it.</p>
+      <h3>Why we collect it</h3><p>Only to respond to you, prepare a proposal, and provide the services you engage us for. We do not sell your data or use it for unrelated marketing.</p>
+      <h3>How it is handled</h3><p>Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
+      <h3>How long we keep it</h3><p>If you engage RTAS, your information becomes part of your client records and is kept for as long as the law requires. If you do not engage us, we delete your request and any uploaded file within six months.</p>
+      <h3>Your rights</h3><p>You may ask to access, correct or delete your personal data, or withdraw your consent, at any time by emailing louie@rtas.ph.</p>
+      <p class="note">Last updated: December 2026</p>
+    </div>
+  </div>
+</section>
+
 <section data-page="contact">
   <div class="crumbs" data-crumbs="Contact us"></div>
   <div class="hero" data-scene><div class="txt"><h1>Contact us</h1><p>Tell us what you need and send a photo of your Certificate of Registration if you have one.</p></div></div>
@@ -466,7 +588,7 @@ footer a:hover{color:var(--pill)}
     <div class="fgrid">
       <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div><a class="birbox" href="#about" style="padding:10px 12px"><img src="bir-badge.png" alt="BIR Registration Seal Badge 2026 of Robledo Tax and Accounting Services, with QR code for verification" width="900" height="321" loading="lazy"></a><span class="birnote">BIR Registered. Scan the QR code to verify, or tap for a larger badge.</span></div>
       <div><b>Services</b><div id="footSvc"></div></div>
-      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#tax-calendar">Tax calendar</a><a href="#contact">Contact us</a></div>
+      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#tax-calendar">Tax calendar</a><a href="#quote">Get a quote</a><a href="#contact">Contact us</a><a href="#privacy">Privacy notice</a></div>
       <div><b>Connect</b><a href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a><a href="mailto:louie@rtas.ph">louie@rtas.ph</a><a href="tel:+639954185506">0995 418 5506</a><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="legal">© 2026 Robledo Tax and Accounting Services · General Trias, Cavite, Philippines</div>
@@ -566,14 +688,15 @@ document.querySelectorAll('[data-scene]').forEach(h=>h.insertAdjacentHTML('after
 
 const pages=[...document.querySelectorAll('[data-page]')];
 const navs=[...document.querySelectorAll('[data-nav]')];
-const nav=document.getElementById('nav'),burger=document.getElementById('burger'),dd=document.getElementById('dd'),ddBtn=document.getElementById('ddBtn');
-const closeMenus=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false');dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')};
+const nav=document.getElementById('nav'),burger=document.getElementById('burger'),dds=[...document.querySelectorAll('.dd')];
+const closeDD=()=>dds.forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')});
+const closeMenus=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false');closeDD()};
 const route=()=>{
   const h=(location.hash||'#home').slice(1);
   const svc=S.find(s=>s.id===h);
   const name=svc?'service':(pages.some(p=>p.dataset.page===h)&&h!=='service'?h:'home');
   pages.forEach(p=>p.classList.toggle('show',p.dataset.page===name));
-  const top=svc||name==='services'?'services':name;
+  const top=svc||name==='services'?'services':(name==='calculator'||name==='tax-calendar')?'tools':name;
   navs.forEach(n=>n.classList.toggle('on',n.dataset.nav===top));
   if(svc){
     document.getElementById('svcCrumbs').innerHTML=crumbs(['Home','#home'],['Services','#services'],[svc.t]);
@@ -583,14 +706,14 @@ const route=()=>{
     document.getElementById('svcOthers').innerHTML=S.map(s=>`<a class="lnk${s===svc?' cur':''}" href="#${s.id}">${s.t}</a>`).join('');
     document.getElementById('fSvc').value=svc.t;
   }
-  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',contact:'Contact us'})[name]+' · RTAS');
+  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',quote:'Get a quote',privacy:'Privacy notice',contact:'Contact us'})[name]+' · RTAS');
   closeMenus();
   window.scrollTo(0,0);
 };
 window.addEventListener('hashchange',route);
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-ddBtn.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',o)});
-document.addEventListener('click',e=>{if(!dd.contains(e.target)&&window.innerWidth>960){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')}});
+dds.forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',e=>{if(!dds.some(d=>d.contains(e.target))&&window.innerWidth>1210)closeDD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 nav.addEventListener('click',e=>{if(e.target.closest('a')&&e.target.closest('a').getAttribute('href')===location.hash)route()});
 
@@ -701,6 +824,100 @@ document.getElementById('tcWho').addEventListener('click',e=>{const b=e.target.c
 document.getElementById('tcAg').addEventListener('change',e=>{e.target.checked?ags.add(e.target.value):ags.delete(e.target.value);renderTC()});
 document.getElementById('tcJump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.m)?.scrollIntoView({behavior:'smooth',block:'start'})});
 renderTC();
+
+const QUOTE_API='';
+const TS_KEY='';
+const BOOK='https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard';
+document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOK;a.target='_blank';a.rel='noopener'});
+const QS=[['filing','Monthly and quarterly BIR tax filing','Returns based on your COR',1],['books','Bookkeeping','Books of accounts kept for you',1],['payroll','Payroll and remittances','Payroll, 1601-C, SSS, PhilHealth, Pag-IBIG',1],['annual','Annual FS and income tax return','Financial statements and annual ITR',1],['audit','Audit of financial statements','For corporations and associations',2],['update','COR update','Address, line of business or VAT status',1],['closure','Business or branch closure','Retirement or closure with the BIR',1],['catchup','Review or catch-up','Unfiled or doubtful past years',1],['register','New business registration','DTI or SEC, BIR and LGU',0],['training','Training or coaching','One-on-one or for your staff',0],['consult','Consultation retainer','A CPA on call every month',1]];
+const qF=document.getElementById('qForm'),qSvc=document.getElementById('qSvc'),qErr=document.getElementById('qErr');
+let qStep=1;
+const qVal=n=>(qF.querySelector(`input[name=${n}]:checked`)||{}).value;
+const qAns=()=>({type:qVal('type'),plan:qVal('plan'),vat:qVal('vat'),volume:+document.getElementById('qVol').value,staff:+document.getElementById('qStaff').value,branches:+document.getElementById('qBr').value||1,years:+document.getElementById('qYears').value||1,services:[...qSvc.querySelectorAll('input:checked')].map(i=>i.value)});
+const qRenderSvc=()=>{
+  const t=qVal('type'),isNew=t==='new',ent=t==='opc'||t==='corp',keep=new Set([...qSvc.querySelectorAll('input:checked')].map(i=>i.value));
+  const list=QS.filter(x=>isNew?x[3]===0:(x[3]!==2||ent));
+  if(!keep.size)keep.add(isNew?'register':'filing');
+  qSvc.innerHTML=list.map(x=>`<label><input type="checkbox" value="${x[0]}"${keep.has(x[0])?' checked':''}><span><b>${x[1]}</b><i>${x[2]}</i></span></label>`).join('');
+  document.getElementById('qYearsBox').classList.toggle('hide',!keep.has('catchup')||isNew);
+};
+const qShowType=()=>{
+  const t=qVal('type'),isNew=t==='new',ent=t==='opc'||t==='corp';
+  document.getElementById('qPlanBox').classList.toggle('hide',!isNew);
+  document.getElementById('qVatBox').classList.toggle('hide',isNew);
+  document.getElementById('qEight').classList.toggle('hide',ent);
+  if(ent&&qVal('vat')==='eight')qF.querySelector('input[name=vat][value=nonvat]').checked=true;
+  qSvc.innerHTML='';qRenderSvc();
+};
+const qGo=n=>{
+  const isNew=qVal('type')==='new';
+  if(n===2&&isNew)n=qStep<2?3:1;
+  qStep=n;
+  qF.querySelectorAll('fieldset').forEach(f=>f.classList.toggle('hide',+f.dataset.step!==n));
+  document.getElementById('qBack').style.visibility=n===1?'hidden':'visible';
+  document.getElementById('qNext').textContent=n===3?'See my estimate':'Next';
+  [...document.getElementById('qProg').children].forEach((li,i)=>li.classList.toggle('on',i<n));
+  qErr.textContent='';
+};
+qF.addEventListener('change',e=>{if(e.target.name==='type')qShowType();if(e.target.value==='catchup')document.getElementById('qYearsBox').classList.toggle('hide',!e.target.checked)});
+document.getElementById('qBack').addEventListener('click',()=>qGo(qStep-1));
+const pesoR=(a,b)=>a===b?peso(a):`${peso(a)} to ${peso(b)}`;
+let qLast=null;
+const qShowEst=e=>{
+  const tbl=(l,t,lab)=>l.length?`<table><tbody>${l.map(x=>`<tr><td>${esc(x.label)}</td><td>${pesoR(x.low,x.high)}</td></tr>`).join('')}<tr class="tot"><td>${lab}</td><td>${pesoR(t.low,t.high)}</td></tr></tbody></table>`:'';
+  const big=[e.monthly.length?`<div><small>Estimated monthly fee</small><b>${pesoR(e.monthlyTotal.low,e.monthlyTotal.high)}</b><span>per month</span></div>`:'',e.once.length?`<div><small>One-time or annual fees</small><b>${pesoR(e.onceTotal.low,e.onceTotal.high)}</b><span>billed per engagement</span></div>`:''].join('');
+  const r=document.getElementById('qResult');
+  r.innerHTML=`<div class="panel est"><h2>Your estimated fees</h2><p class="note">${esc(e.profile.type)} · ${esc(e.profile.vat)}</p>${big?`<div class="big2">${big}</div>`:''}
+  ${e.monthly.length?`<h3 style="margin-top:16px">Monthly</h3>${tbl(e.monthly,e.monthlyTotal,'Total per month')}`:''}
+  ${e.once.length?`<h3>One-time or annual</h3>${tbl(e.once,e.onceTotal,'Total')}`:''}
+  ${e.custom.length?`<p class="tip">These need a custom quote because of size or scope: ${e.custom.map(esc).join(', ')}.</p>`:''}
+  ${e.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('')}
+  <p class="note" style="margin-top:12px">This is an estimate based on your answers. The final fee is confirmed in our formal proposal after we see your COR and documents. Government fees, taxes and penalties are not included.</p>
+  <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="qWant">Request a formal proposal</button><a class="btn line" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><button type="button" class="btn line" id="qEdit">Change my answers</button></div></div>`;
+  r.classList.remove('hide');qF.classList.add('hide');
+  [...document.getElementById('qProg').children].forEach(li=>li.classList.add('on'));
+  document.getElementById('qEdit').addEventListener('click',()=>{r.classList.add('hide');document.getElementById('qReq').classList.add('hide');qF.classList.remove('hide');qGo(3)});
+  document.getElementById('qWant').addEventListener('click',()=>{const f=document.getElementById('qReq');f.classList.remove('hide');qLoadTS();f.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('rName').focus({preventScroll:true})});
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+};
+document.getElementById('qNext').addEventListener('click',async()=>{
+  if(qStep<3){qGo(qStep+1);return}
+  const a=qAns();
+  if(!a.services.length){qErr.textContent='Please choose at least one service.';return}
+  if(!QUOTE_API){qErr.textContent='The estimator is being set up. Please book a meeting or email louie@rtas.ph for now.';return}
+  const b=document.getElementById('qNext');b.disabled=true;b.textContent='Computing...';
+  try{const r=await fetch(QUOTE_API+'/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');qLast=a;qShowEst(j)}
+  catch(err){qErr.textContent='Sorry, we could not compute your estimate right now. Please try again, or book a meeting instead.'}
+  finally{b.disabled=false;b.textContent='See my estimate'}
+});
+let tsLoaded=false,tsId=null;
+const qLoadTS=()=>{
+  if(!TS_KEY||tsLoaded)return;tsLoaded=true;
+  window.onTsLoad=()=>{tsId=window.turnstile.render('#tsBox',{sitekey:TS_KEY})};
+  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad';sc.async=true;document.head.appendChild(sc);
+};
+document.getElementById('qReq').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.currentTarget,er=document.getElementById('rErr'),v=id=>document.getElementById(id).value.trim();
+  er.textContent='';
+  if(!v('rName')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rEmail'))){er.textContent='Please enter your name and a valid email.';return}
+  if(!document.getElementById('rOk').checked){er.textContent='Please tick the privacy consent box.';return}
+  const file=document.getElementById('rCor').files[0];
+  if(file&&file.size>3*1024*1024){er.textContent='Your COR file is larger than 3 MB. Please upload a smaller PDF or photo.';return}
+  const fd=new FormData(f);fd.set('answers',JSON.stringify(qLast||qAns()));fd.set('consent','yes');
+  if(!file)fd.delete('cor');
+  const b=document.getElementById('rSend');b.disabled=true;b.textContent='Sending...';
+  try{
+    const r=await fetch(QUOTE_API+'/request',{method:'POST',body:fd});const j=await r.json();
+    if(!r.ok)throw new Error(j.error||'Error');
+    f.classList.add('hide');
+    const d=document.getElementById('qDone');d.classList.remove('hide');
+    d.innerHTML=`<h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:8px">Thank you, we received your request</h2><p>Your reference number is <b>${esc(j.ref)}</b>. We sent a copy of your estimate to ${esc(v('rEmail'))}. Expect a formal proposal by email.</p><div class="btns"><a class="btn" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><a class="btn line" href="#home">Back to home</a></div>`;
+    d.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){er.textContent=err.message&&err.message!=='Error'?err.message:'Sorry, your request could not be sent. Please email louie@rtas.ph.';if(window.turnstile&&tsId!==null)window.turnstile.reset(tsId)}
+  finally{b.disabled=false;b.textContent='Send my request'}
+});
+qShowType();qGo(1);
 
 const form=document.getElementById('form'),done=document.getElementById('done');
 form.addEventListener('submit',e=>{
