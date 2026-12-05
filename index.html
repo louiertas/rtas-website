@@ -825,8 +825,8 @@ document.getElementById('tcAg').addEventListener('change',e=>{e.target.checked?a
 document.getElementById('tcJump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.m)?.scrollIntoView({behavior:'smooth',block:'start'})});
 renderTC();
 
-const QUOTE_API='';
-const TS_KEY='';
+const QUOTE_API='https://rtas-quote.louie-3f6.workers.dev';
+const TS_KEY='0x4AAAAAAGhL2_jlwZxnGbO8';
 const BOOK='https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard';
 document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOK;a.target='_blank';a.rel='noopener'});
 const QS=[['filing','Monthly and quarterly BIR tax filing','Returns based on your COR',1],['books','Bookkeeping','Books of accounts kept for you',1],['payroll','Payroll and remittances','Payroll, 1601-C, SSS, PhilHealth, Pag-IBIG',1],['annual','Annual FS and income tax return','Financial statements and annual ITR',1],['audit','Audit of financial statements','For corporations and associations',2],['update','COR update','Address, line of business or VAT status',1],['closure','Business or branch closure','Retirement or closure with the BIR',1],['catchup','Review or catch-up','Unfiled or doubtful past years',1],['register','New business registration','DTI or SEC, BIR and LGU',0],['training','Training or coaching','One-on-one or for your staff',0],['consult','Consultation retainer','A CPA on call every month',1]];
