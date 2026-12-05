@@ -277,6 +277,7 @@ footer a:hover{color:var(--pill)}
 .est table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}
 .est td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .est td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:16px}
+.est tr.dsc td{color:var(--goldink);font-weight:700}
 .est tr.tot td{font-weight:800;border-bottom:0;color:var(--head);font-size:16.5px}
 .big2{background:var(--bar);color:#fff;border-radius:6px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:12px 0 6px}
 .big2 small{color:var(--pill);font-weight:700;font-size:13.5px;display:block}
@@ -511,6 +512,7 @@ footer a:hover{color:var(--pill)}
           <legend>Which services do you need?</legend>
           <div class="opts2 checks" id="qSvc"></div>
           <label for="qYears" id="qYearsBox" class="hide" style="max-width:280px">How many past years need review or catch-up?<input id="qYears" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+          <label for="qPromo" style="max-width:280px">Promo code (optional)<input id="qPromo" autocomplete="off" maxlength="30" style="text-transform:uppercase"></label>
           <p class="err" id="qErr" role="alert"></p>
         </fieldset>
         <div class="qnav"><button type="button" class="btn line" id="qBack">Back</button><button type="button" class="btn" id="qNext">Next</button></div>
@@ -833,7 +835,7 @@ const QS=[['filing','Monthly and quarterly BIR tax filing','Returns based on you
 const qF=document.getElementById('qForm'),qSvc=document.getElementById('qSvc'),qErr=document.getElementById('qErr');
 let qStep=1;
 const qVal=n=>(qF.querySelector(`input[name=${n}]:checked`)||{}).value;
-const qAns=()=>({type:qVal('type'),plan:qVal('plan'),vat:qVal('vat'),volume:+document.getElementById('qVol').value,staff:+document.getElementById('qStaff').value,branches:+document.getElementById('qBr').value||1,years:+document.getElementById('qYears').value||1,services:[...qSvc.querySelectorAll('input:checked')].map(i=>i.value)});
+const qAns=()=>({type:qVal('type'),plan:qVal('plan'),vat:qVal('vat'),volume:+document.getElementById('qVol').value,staff:+document.getElementById('qStaff').value,branches:+document.getElementById('qBr').value||1,years:+document.getElementById('qYears').value||1,promo:document.getElementById('qPromo').value.trim(),services:[...qSvc.querySelectorAll('input:checked')].map(i=>i.value)});
 const qRenderSvc=()=>{
   const t=qVal('type'),isNew=t==='new',ent=t==='opc'||t==='corp',keep=new Set([...qSvc.querySelectorAll('input:checked')].map(i=>i.value));
   const list=QS.filter(x=>isNew?x[3]===0:(x[3]!==2||ent));
@@ -863,14 +865,15 @@ qF.addEventListener('change',e=>{if(e.target.name==='type')qShowType();if(e.targ
 document.getElementById('qBack').addEventListener('click',()=>qGo(qStep-1));
 const pesoR=(a,b)=>a===b?peso(a):`${peso(a)} to ${peso(b)}`;
 let qLast=null;
+const disc=(e,scope)=>(e.discounts||[]).filter(d=>d.appliesTo===scope||d.appliesTo==='all').map(d=>`<tr class="dsc"><td>${esc(d.label)}</td><td>${d.percent?'−'+d.percent+'%':'−'+peso(d.amount)}</td></tr>`).join('');
 const qShowEst=e=>{
-  const tbl=(l,t,lab)=>l.length?`<table><tbody>${l.map(x=>`<tr><td>${esc(x.label)}</td><td>${pesoR(x.low,x.high)}</td></tr>`).join('')}<tr class="tot"><td>${lab}</td><td>${pesoR(t.low,t.high)}</td></tr></tbody></table>`:'';
+  const tbl=(l,t,lab,scope,b)=>{if(!l.length)return'';const ds=disc(e,scope);return `<table><tbody>${l.map(x=>`<tr><td>${esc(x.label)}</td><td>${pesoR(x.low,x.high)}</td></tr>`).join('')}${ds?`<tr><td>Subtotal</td><td>${pesoR(b.low,b.high)}</td></tr>${ds}`:''}<tr class="tot"><td>${lab}</td><td>${pesoR(t.low,t.high)}</td></tr></tbody></table>`};
   const big=[e.monthly.length?`<div><small>Estimated monthly fee</small><b>${pesoR(e.monthlyTotal.low,e.monthlyTotal.high)}</b><span>per month</span></div>`:'',e.once.length?`<div><small>One-time or annual fees</small><b>${pesoR(e.onceTotal.low,e.onceTotal.high)}</b><span>billed per engagement</span></div>`:''].join('');
   const r=document.getElementById('qResult');
   r.innerHTML=`<div class="panel est"><h2>Your estimated fees</h2><p class="note">${esc(e.profile.type)} · ${esc(e.profile.vat)}</p>${big?`<div class="big2">${big}</div>`:''}
-  ${e.monthly.length?`<h3 style="margin-top:16px">Monthly</h3>${tbl(e.monthly,e.monthlyTotal,'Total per month')}`:''}
-  ${e.once.length?`<h3>One-time or annual</h3>${tbl(e.once,e.onceTotal,'Total')}`:''}
-  ${e.custom.length?`<p class="tip">These need a custom quote because of size or scope: ${e.custom.map(esc).join(', ')}.</p>`:''}
+  ${e.monthly.length?`<h3 style="margin-top:16px">Monthly</h3>${tbl(e.monthly,e.monthlyTotal,'Total per month','monthly',e.monthlyBefore||e.monthlyTotal)}`:''}
+  ${e.once.length?`<h3>One-time or annual</h3>${tbl(e.once,e.onceTotal,'Total','once',e.onceBefore||e.onceTotal)}`:''}
+  ${(e.discounts||[]).length?`<p class="tip">Discount applied: ${e.discounts.map(d=>esc(d.label)).join(', ')}.</p>`:''}${e.promo&&!e.promo.valid?`<p class="err">The promo code ${esc(e.promo.code)} is not valid or has expired.</p>`:''}${e.custom.length?`<p class="tip">These need a custom quote because of size or scope: ${e.custom.map(esc).join(', ')}.</p>`:''}
   ${e.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('')}
   <p class="note" style="margin-top:12px">This is an estimate based on your answers. The final fee is confirmed in our formal proposal after we see your COR and documents. Government fees, taxes and penalties are not included.</p>
   <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="qWant">Request a formal proposal</button><a class="btn line" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><button type="button" class="btn line" id="qEdit">Change my answers</button></div></div>`;
