@@ -267,6 +267,13 @@ footer a:hover{color:var(--pill)}
 .opts2 input,.opts3 input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--gold);flex:none}
 .opts2 b,.opts3 b{display:block;font-size:15px}
 .opts2 i,.opts3 i{display:block;font-style:normal;font-size:13.5px;color:var(--soft)}
+.drop{position:relative;display:flex;gap:14px;align-items:center;border:2px dashed var(--gold);border-radius:8px;padding:22px 18px;cursor:pointer;background:var(--tint);color:var(--ink);font-weight:400}
+.drop:hover,.drop:focus-within{background:var(--card)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop svg{width:34px;height:34px;color:var(--goldink);flex:none}
+.drop b{display:block;font-size:16px;word-break:break-all}.drop i{display:block;font-style:normal;font-size:13.5px;color:var(--soft)}
+.ts{margin-top:12px}.status{font-size:15px;font-weight:600;color:var(--goldink);margin:10px 0 0;min-height:0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--goldink);text-decoration:underline;cursor:pointer;min-height:0;text-align:left}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
 :root[data-theme=dark] .err{color:#ff8a80}
@@ -466,16 +473,26 @@ footer a:hover{color:var(--pill)}
 
 <section data-page="quote">
   <div class="crumbs" data-crumbs="Get a quote"></div>
-  <div class="hero" data-scene><div class="txt"><h1>Get a fee estimate in two minutes</h1><p>Answer a few questions about your business. You'll see an estimated fee range right away, then you can request a formal proposal or book a call.</p></div></div>
+  <div class="hero" data-scene><div class="txt"><h1>Get a fee estimate in about a minute</h1><p>Upload your Certificate of Registration (BIR Form 2303). We'll pick out the tax returns you file and show an estimated fee range right away. Then request a formal proposal or book a call.</p></div></div>
   <div class="sec qgrid">
     <div>
-      <ol class="qprog" id="qProg"><li class="on">About you</li><li>Size</li><li>Services</li><li>Estimate</li></ol>
+      <ol class="qprog" id="qProg"><li class="on">Your COR</li><li>Your taxes</li><li>Services</li><li>Estimate</li></ol>
       <form id="qForm" class="panel" novalidate>
         <fieldset data-step="1">
+          <legend>Start with your Certificate of Registration</legend>
+          <p class="note" style="margin-bottom:12px">Upload your COR as a PDF or a clear photo, up to 10 MB. We only read the tax types listed on it.</p>
+          <label class="drop" for="qCor"><input id="qCor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b id="qCorName">Choose your COR file</b><i>PDF, JPG or PNG</i></span></label>
+          <div id="tsCor" class="ts"></div>
+          <p class="status" id="qCorMsg" role="status"></p>
+          <div id="qCorFail" class="hide"><p class="err" id="qCorErr" role="alert"></p><div class="btns" style="margin-top:10px"><button type="button" class="btn line" id="qCorManual">Continue and tick my taxes</button></div></div>
+          <p class="note" style="margin-top:16px"><button type="button" class="linkbtn" id="qNoCor">No COR yet, or rather answer a few questions instead?</button></p>
+        </fieldset>
+        <fieldset data-step="2" class="hide">
+          <p class="tip hide" id="qReadTip" style="margin-bottom:16px"></p>
           <legend>Which describes you best?</legend>
           <div class="opts2" id="qType">
-            <label><input type="radio" name="type" value="freelancer" checked><span><b>Freelancer or professional</b><i>Self-employed, e.g. consultant, creator, doctor, lawyer</i></span></label>
-            <label><input type="radio" name="type" value="sole"><span><b>Sole proprietor</b><i>DTI-registered business such as a store, café or service</i></span></label>
+            <label><input type="radio" name="type" value="freelancer"><span><b>Freelancer or professional</b><i>Self-employed, e.g. consultant, creator, doctor, lawyer</i></span></label>
+            <label><input type="radio" name="type" value="sole" checked><span><b>Sole proprietor</b><i>DTI-registered business such as a store, café or service</i></span></label>
             <label><input type="radio" name="type" value="mixed"><span><b>Employee with a business</b><i>You have a salary and a side business (mixed income)</i></span></label>
             <label><input type="radio" name="type" value="opc"><span><b>One Person Corporation</b><i>SEC-registered OPC</i></span></label>
             <label><input type="radio" name="type" value="corp"><span><b>Corporation or partnership</b><i>SEC-registered, two or more owners</i></span></label>
@@ -489,51 +506,41 @@ footer a:hover{color:var(--pill)}
               <label><input type="radio" name="plan" value="corp"><span><b>Corporation</b><i>SEC, BIR and LGU</i></span></label>
             </div>
           </div>
-          <div id="qVatBox">
-            <legend>How are you registered for business tax?</legend>
-            <div class="opts3">
-              <label><input type="radio" name="vat" value="nonvat" checked><span><b>Non-VAT</b><i>You file 2551Q percentage tax</i></span></label>
-              <label id="qEight"><input type="radio" name="vat" value="eight"><span><b>Non-VAT, 8% option</b><i>You chose the 8% income tax rate</i></span></label>
-              <label><input type="radio" name="vat" value="vat"><span><b>VAT-registered</b><i>You file 2550Q VAT returns</i></span></label>
-            </div>
-            <p class="note">Not sure? Your Certificate of Registration (BIR Form 2303) lists your tax types. You can also upload it later.</p>
+          <div id="qFormsBox">
+            <legend>Which tax returns do you file?</legend>
+            <div class="opts2 checks" id="qForms"></div>
+            <label for="qVol" style="max-width:360px;margin-top:14px">Invoices and receipts per month, sales and purchases<select id="qVol"><option value="0">Up to 30</option><option value="1">31 to 100</option><option value="2">101 to 300</option><option value="3">More than 300</option></select></label>
           </div>
-        </fieldset>
-        <fieldset data-step="2" class="hide">
-          <legend>How big is your business?</legend>
-          <div class="row">
-            <label for="qVol">Invoices and receipts per month<select id="qVol"><option value="0">Up to 30</option><option value="1">31 to 100</option><option value="2">101 to 300</option><option value="3">More than 300</option></select></label>
-            <label for="qStaff">Employees on payroll<select id="qStaff"><option value="0">None</option><option value="1">1 to 5</option><option value="2">6 to 10</option><option value="3">More than 10</option></select></label>
-          </div>
-          <label for="qBr" style="max-width:280px">Registered locations, including head office<input id="qBr" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
-          <p class="note">Count both sales and purchase documents. A rough number is fine.</p>
+          <p class="err" id="qErr2" role="alert"></p>
         </fieldset>
         <fieldset data-step="3" class="hide">
           <legend>Which services do you need?</legend>
           <div class="opts2 checks" id="qSvc"></div>
+          <label for="qStaff" id="qStaffBox" class="hide" style="max-width:280px">Employees on payroll<select id="qStaff"><option value="1">1 to 5</option><option value="2">6 to 10</option><option value="3">More than 10</option></select></label>
           <label for="qYears" id="qYearsBox" class="hide" style="max-width:280px">How many past years need review or catch-up?<input id="qYears" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
           <label for="qPromo" style="max-width:280px">Promo code (optional)<input id="qPromo" autocomplete="off" maxlength="30" style="text-transform:uppercase"></label>
           <p class="err" id="qErr" role="alert"></p>
         </fieldset>
-        <div class="qnav"><button type="button" class="btn line" id="qBack">Back</button><button type="button" class="btn" id="qNext">Next</button></div>
+        <div class="qnav" id="qNav"><button type="button" class="btn line" id="qBack">Back</button><button type="button" class="btn" id="qNext">Next</button></div>
       </form>
       <div id="qResult" class="hide"></div>
       <form id="qReq" class="panel hide" novalidate>
         <h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:6px">Request a formal proposal</h2>
-        <p class="note" style="margin-bottom:6px">We'll review your answers and send a proposal to your email. Uploading your COR helps us quote exactly.</p>
+        <p class="note" style="margin-bottom:6px">We'll review your answers and send a proposal to your email.</p>
         <div class="row"><label for="rName">Full name<input id="rName" name="name" autocomplete="name" required></label><label for="rBiz">Business name<input id="rBiz" name="business" autocomplete="organization"></label></div>
         <div class="row"><label for="rEmail">Email<input id="rEmail" name="email" type="email" autocomplete="email" required></label><label for="rMobile">Mobile<input id="rMobile" name="mobile" type="tel" autocomplete="tel"></label></div>
-        <label for="rCor">Certificate of Registration (optional, PDF, JPG or PNG up to 3 MB)<input id="rCor" name="cor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+        <p class="tip hide" id="rCorOn"></p>
+        <label for="rCor" id="rCorBox">Certificate of Registration (optional, PDF, JPG or PNG up to 10 MB)<input id="rCor" name="cor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
         <label for="rMsg">Anything else we should know?<textarea id="rMsg" name="message" placeholder="e.g. We're behind on our 2025 quarterly filings."></textarea></label>
         <label class="consent"><input type="checkbox" id="rOk" name="consent" value="yes"><span>I agree that RTAS may use the information and file I submit to prepare a proposal, as described in the <a href="#privacy">privacy notice</a>.</span></label>
-        <div id="tsBox"></div>
+        <div id="tsBox" class="ts"></div>
         <p class="err" id="rErr" role="alert"></p>
         <div class="btns"><button class="btn" type="submit" id="rSend">Send my request</button></div>
       </form>
       <div id="qDone" class="panel gold hide" role="status"></div>
     </div>
     <aside class="side">
-      <div class="panel"><h3 style="margin-bottom:8px">How the estimate works</h3><ul class="ticks" style="font-size:15px"><li>Ranges are based on RTAS's standard fees for businesses like yours.</li><li>Your final fee depends on the actual volume of documents and is confirmed in a formal proposal.</li><li>Government fees, taxes and penalties are not included.</li><li>Nothing is sent to us until you request a proposal.</li></ul></div>
+      <div class="panel"><h3 style="margin-bottom:8px">How the estimate works</h3><ul class="ticks" style="font-size:15px"><li>Fees follow the tax returns you file. Quarterly-only filers are billed per quarter.</li><li>Ranges depend on your volume of transactions and are confirmed in a formal proposal.</li><li>Government fees, taxes and penalties are not included.</li><li>Your COR is read by AI only to find your tax types. It is not saved, and it reaches us only if you request a proposal.</li></ul></div>
       <div class="panel gold"><h3 style="margin-bottom:8px">Rather talk first?</h3><p class="note" style="margin-bottom:12px">Book a free 30-minute online consultation.</p><a class="btn" data-book>Book a meeting</a></div>
     </aside>
   </div>
@@ -547,7 +554,7 @@ footer a:hover{color:var(--pill)}
       <p>Robledo Tax and Accounting Services (RTAS) respects your privacy and handles personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
       <h3>What we collect</h3><p>When you request a proposal, contact us or book a meeting, we collect the details you give us: your name, business name, email, mobile number, your answers to our quote questions, your message, and your Certificate of Registration if you choose to upload it.</p>
       <h3>Why we collect it</h3><p>Only to respond to you, prepare a proposal, and provide the services you engage us for. We do not sell your data or use it for unrelated marketing.</p>
-      <h3>How it is handled</h3><p>Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
+      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for an estimate, it is sent securely to Anthropic's Claude AI service only to identify the tax types listed on it. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
       <h3>How long we keep it</h3><p>If you engage RTAS, your information becomes part of your client records and is kept for as long as the law requires. If you do not engage us, we delete your request and any uploaded file within six months.</p>
       <h3>Your rights</h3><p>You may ask to access, correct or delete your personal data, or withdraw your consent, at any time by emailing louie@rtas.ph.</p>
       <p class="note">Last updated: December 2026</p>
@@ -831,93 +838,145 @@ const QUOTE_API='https://rtas-quote.louie-3f6.workers.dev';
 const TS_KEY='0x4AAAAAAGhL2_jlwZxnGbO8';
 const BOOK='https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard';
 document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOK;a.target='_blank';a.rel='noopener'});
-const QS=[['filing','Monthly and quarterly BIR tax filing','Returns based on your COR',1],['books','Bookkeeping','Books of accounts kept for you',1],['payroll','Payroll and remittances','Payroll, 1601-C, SSS, PhilHealth, Pag-IBIG',1],['annual','Annual FS and income tax return','Financial statements and annual ITR',1],['audit','Audit of financial statements','For corporations and associations',2],['update','COR update','Address, line of business or VAT status',1],['closure','Business or branch closure','Retirement or closure with the BIR',1],['catchup','Review or catch-up','Unfiled or doubtful past years',1],['register','New business registration','DTI or SEC, BIR and LGU',0],['training','Training or coaching','One-on-one or for your staff',0],['consult','Consultation retainer','A CPA on call every month',1]];
-const qF=document.getElementById('qForm'),qSvc=document.getElementById('qSvc'),qErr=document.getElementById('qErr');
-let qStep=1;
+const QS=[['filing','Tax filing','The tax returns you ticked',1],['books','Bookkeeping','Books of accounts kept for you',1],['payroll','Payroll and statutory contributions','Payroll, SSS, PhilHealth, Pag-IBIG, 1601C, 1604C and 2316',1],['fs','Annual financial statements','Prepared for your annual income tax return',1],['audit','Audit of financial statements','When the BIR or SEC requires audited statements',1],['catchup','Review or catch-up','Unfiled or doubtful past years',1],['update','COR update','Address, line of business or VAT status',1],['closure','Business or branch closure','Retirement or closure with the BIR',1],['register','New business registration','DTI or SEC, BIR and LGU',0],['training','Private one-on-one coaching','Tax compliance coaching, per session',2]];
+const QF=ent=>[['ITQ',ent?'1702Q quarterly income tax':'1701Q quarterly income tax','Every quarter'],['2551Q','2551Q percentage tax','Every quarter, if you are non-VAT'],['2550Q','2550Q VAT return','Every quarter, with the SLSP'],['0619E','0619E / 1601EQ expanded withholding','Monthly, when you withhold tax from suppliers or rent'],['1601C','1601C withholding on compensation','Monthly, when you have employees'],['0619F','0619F / 1601FQ final withholding','Monthly, e.g. on dividends or payments to non-residents']];
+const qF=document.getElementById('qForm'),qSvc=document.getElementById('qSvc'),qFm=document.getElementById('qForms'),qErr=document.getElementById('qErr');
+let qStep=1,qCorFile=null,qCorRead=false,qOther=[],qReadFor=null,corWid=null,reqWid=null,tsP=null;
+const $=id=>document.getElementById(id);
 const qVal=n=>(qF.querySelector(`input[name=${n}]:checked`)||{}).value;
-const qAns=()=>({type:qVal('type'),plan:qVal('plan'),vat:qVal('vat'),volume:+document.getElementById('qVol').value,staff:+document.getElementById('qStaff').value,branches:+document.getElementById('qBr').value||1,years:+document.getElementById('qYears').value||1,promo:document.getElementById('qPromo').value.trim(),services:[...qSvc.querySelectorAll('input:checked')].map(i=>i.value)});
-const qRenderSvc=()=>{
-  const t=qVal('type'),isNew=t==='new',ent=t==='opc'||t==='corp',keep=new Set([...qSvc.querySelectorAll('input:checked')].map(i=>i.value));
-  const list=QS.filter(x=>isNew?x[3]===0:(x[3]!==2||ent));
-  if(!keep.size)keep.add(isNew?'register':'filing');
-  qSvc.innerHTML=list.map(x=>`<label><input type="checkbox" value="${x[0]}"${keep.has(x[0])?' checked':''}><span><b>${x[1]}</b><i>${x[2]}</i></span></label>`).join('');
-  document.getElementById('qYearsBox').classList.toggle('hide',!keep.has('catchup')||isNew);
+const qChecked=el=>[...el.querySelectorAll('input:checked')].map(i=>i.value);
+const qAns=()=>({type:qVal('type'),plan:qVal('plan'),forms:qChecked(qFm),volume:+$('qVol').value,staff:+$('qStaff').value,years:+$('qYears').value||1,promo:$('qPromo').value.trim(),services:qChecked(qSvc),other:qOther,corRead:qCorRead});
+const qRenderForms=(sel)=>{
+  const t=qVal('type'),ent=t==='opc'||t==='corp',keep=new Set(sel||qChecked(qFm));
+  qFm.innerHTML=QF(ent).map(x=>`<label><input type="checkbox" value="${x[0]}"${keep.has(x[0])?' checked':''}><span><b>${x[1]}</b><i>${x[2]}</i></span></label>`).join('');
 };
+const qRenderSvc=()=>{
+  const t=qVal('type'),isNew=t==='new',keep=new Set(qChecked(qSvc));
+  const list=QS.filter(x=>isNew?x[3]!==1:x[3]!==0);
+  if(!keep.size)keep.add(isNew?'register':'filing');
+  if(qChecked(qFm).includes('1601C')&&!qSvc.dataset.seen)keep.add('payroll');
+  qSvc.innerHTML=list.map(x=>`<label><input type="checkbox" value="${x[0]}"${keep.has(x[0])?' checked':''}><span><b>${x[1]}</b><i>${x[2]}</i></span></label>`).join('');
+  qSvc.dataset.seen='1';qToggles();
+};
+const qToggles=()=>{const s=new Set(qChecked(qSvc)),isNew=qVal('type')==='new';$('qYearsBox').classList.toggle('hide',!s.has('catchup')||isNew);$('qStaffBox').classList.toggle('hide',!s.has('payroll')||isNew)};
 const qShowType=()=>{
-  const t=qVal('type'),isNew=t==='new',ent=t==='opc'||t==='corp';
-  document.getElementById('qPlanBox').classList.toggle('hide',!isNew);
-  document.getElementById('qVatBox').classList.toggle('hide',isNew);
-  document.getElementById('qEight').classList.toggle('hide',ent);
-  if(ent&&qVal('vat')==='eight')qF.querySelector('input[name=vat][value=nonvat]').checked=true;
-  qSvc.innerHTML='';qRenderSvc();
+  const isNew=qVal('type')==='new';
+  $('qPlanBox').classList.toggle('hide',!isNew);$('qFormsBox').classList.toggle('hide',isNew);
+  qRenderForms();qSvc.innerHTML='';delete qSvc.dataset.seen;
 };
 const qGo=n=>{
-  const isNew=qVal('type')==='new';
-  if(n===2&&isNew)n=qStep<2?3:1;
   qStep=n;
   qF.querySelectorAll('fieldset').forEach(f=>f.classList.toggle('hide',+f.dataset.step!==n));
-  document.getElementById('qBack').style.visibility=n===1?'hidden':'visible';
-  document.getElementById('qNext').textContent=n===3?'See my estimate':'Next';
-  [...document.getElementById('qProg').children].forEach((li,i)=>li.classList.toggle('on',i<n));
-  qErr.textContent='';
+  $('qNav').classList.toggle('hide',n===1);
+  $('qNext').textContent=n===3?'See my estimate':'Next';
+  if(n===3&&!qSvc.innerHTML)qRenderSvc();
+  [...$('qProg').children].forEach((li,i)=>li.classList.toggle('on',i<n));
+  qErr.textContent='';$('qErr2').textContent='';
 };
-qF.addEventListener('change',e=>{if(e.target.name==='type')qShowType();if(e.target.value==='catchup')document.getElementById('qYearsBox').classList.toggle('hide',!e.target.checked)});
-document.getElementById('qBack').addEventListener('click',()=>qGo(qStep-1));
+qF.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='type')qShowType();
+  if(t.closest('#qForms')&&t.checked){if(t.value==='2550Q')qFm.querySelector('[value="2551Q"]').checked=false;if(t.value==='2551Q')qFm.querySelector('[value="2550Q"]').checked=false}
+  if(t.closest('#qSvc'))qToggles();
+});
+$('qBack').addEventListener('click',()=>qGo(qStep-1));
+// Turnstile
+const tsLoad=()=>tsP||(tsP=new Promise((res,rej)=>{window.onTsLoad=()=>res(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad';sc.async=true;sc.onerror=rej;document.head.appendChild(sc)}));
+// COR reading
+const corMsg=m=>{$('qCorMsg').textContent=m};
+const corFail=m=>{corMsg('');$('qCorErr').textContent=m;$('qCorFail').classList.remove('hide')};
+const qManual=()=>{qCorRead=false;qOther=[];$('qReadTip').classList.add('hide');qGo(2)};
+$('qNoCor').addEventListener('click',()=>{qCorFile=null;qManual()});
+$('qCorManual').addEventListener('click',qManual);
+const qShrink=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=u});
+$('qCor').addEventListener('change',async e=>{
+  let f=e.target.files[0];$('qCorFail').classList.add('hide');
+  if(!f)return;
+  if(!/^(application\/pdf|image\/(jpeg|png))$/.test(f.type)){corFail('Please upload your COR as a PDF, JPG or PNG.');return}
+  if(f.type!=='application/pdf'&&f.size>2.5*1024*1024)f=await qShrink(f);
+  if(f.size>10*1024*1024){corFail('This file is larger than 10 MB. Please upload a smaller PDF or photo.');return}
+  qCorFile=f;qReadFor=null;$('qCorName').textContent=f.name;corMsg('Checking that you are not a robot...');
+  try{
+    const ts=await tsLoad();
+    if(corWid===null)corWid=ts.render('#tsCor',{sitekey:TS_KEY,callback:tok=>qReadCor(tok),'error-callback':()=>corFail('The security check could not load. Please refresh the page, or continue and tick your taxes.')});
+    else ts.reset(corWid);
+  }catch(err){corFail('The security check could not load. You can continue and tick your taxes instead.')}
+});
+async function qReadCor(tok){
+  const f=qCorFile;if(!f||qReadFor===f)return;qReadFor=f;
+  corMsg('Reading your COR... this takes a few seconds.');
+  const fd=new FormData();fd.append('cor',f);fd.append('cf-turnstile-response',tok);
+  try{
+    const r=await fetch(QUOTE_API+'/read-cor',{method:'POST',body:fd});const j=await r.json();
+    if(!r.ok||!j.ok){
+      const m=j.error&&!/^reader-/.test(j.error)?j.error:j.isCor===false?'This doesn\'t look like a BIR Certificate of Registration (Form 2303).':'We couldn\'t read the tax types on this file.';
+      corFail(m+' You can try a clearer copy, or continue and tick your taxes.');return;
+    }
+    if(j.type)qF.querySelector(`input[name=type][value=${j.type}]`).checked=true;
+    qShowType();qRenderForms(j.forms);
+    qCorRead=true;qOther=j.other||[];
+    const tip=$('qReadTip');
+    tip.innerHTML=`<b>We read your COR.</b> We ticked the tax returns we found. Please check them, and pick the option that describes you best.${qOther.length?` Also on your COR: ${qOther.map(esc).join(', ')}. We'll quote these separately.`:''}`;
+    tip.classList.remove('hide');corMsg('');qGo(2);
+  }catch(err){corFail('We couldn\'t read your COR right now.')}
+}
+// estimate
 const pesoR=(a,b)=>a===b?peso(a):`${peso(a)} to ${peso(b)}`;
 let qLast=null;
 const disc=(e,scope)=>(e.discounts||[]).filter(d=>d.appliesTo===scope||d.appliesTo==='all').map(d=>`<tr class="dsc"><td>${esc(d.label)}</td><td>${d.percent?'−'+d.percent+'%':'−'+peso(d.amount)}</td></tr>`).join('');
 const qShowEst=e=>{
-  const tbl=(l,t,lab,scope,b)=>{if(!l.length)return'';const ds=disc(e,scope);return `<table><tbody>${l.map(x=>`<tr><td>${esc(x.label)}</td><td>${pesoR(x.low,x.high)}</td></tr>`).join('')}${ds?`<tr><td>Subtotal</td><td>${pesoR(b.low,b.high)}</td></tr>${ds}`:''}<tr class="tot"><td>${lab}</td><td>${pesoR(t.low,t.high)}</td></tr></tbody></table>`};
-  const big=[e.monthly.length?`<div><small>Estimated monthly fee</small><b>${pesoR(e.monthlyTotal.low,e.monthlyTotal.high)}</b><span>per month</span></div>`:'',e.once.length?`<div><small>One-time or annual fees</small><b>${pesoR(e.onceTotal.low,e.onceTotal.high)}</b><span>billed per engagement</span></div>`:''].join('');
-  const r=document.getElementById('qResult');
-  r.innerHTML=`<div class="panel est"><h2>Your estimated fees</h2><p class="note">${esc(e.profile.type)} · ${esc(e.profile.vat)}</p>${big?`<div class="big2">${big}</div>`:''}
-  ${e.monthly.length?`<h3 style="margin-top:16px">Monthly</h3>${tbl(e.monthly,e.monthlyTotal,'Total per month','monthly',e.monthlyBefore||e.monthlyTotal)}`:''}
-  ${e.once.length?`<h3>One-time or annual</h3>${tbl(e.once,e.onceTotal,'Total','once',e.onceBefore||e.onceTotal)}`:''}
-  ${(e.discounts||[]).length?`<p class="tip">Discount applied: ${e.discounts.map(d=>esc(d.label)).join(', ')}.</p>`:''}${e.promo&&!e.promo.valid?`<p class="err">The promo code ${esc(e.promo.code)} is not valid or has expired.</p>`:''}${e.custom.length?`<p class="tip">These need a custom quote because of size or scope: ${e.custom.map(esc).join(', ')}.</p>`:''}
+  const per=e.period==='quarter'?'quarter':'month';
+  const tbl=(s,lab)=>{const l=e[s];if(!l.length)return'';const t=e.total[s],b=e.before[s],ds=disc(e,s);return `<table><tbody>${l.map(x=>`<tr><td>${esc(x.label)}</td><td>${pesoR(x.low,x.high)}</td></tr>`).join('')}${ds?`<tr><td>Subtotal</td><td>${pesoR(b.low,b.high)}</td></tr>${ds}`:''}<tr class="tot"><td>${lab}</td><td>${pesoR(t.low,t.high)}</td></tr></tbody></table>`};
+  const tile=(s,small,unit)=>e[s].length?`<div><small>${small}</small><b>${pesoR(e.total[s].low,e.total[s].high)}</b><span>${unit}</span></div>`:'';
+  const big=[tile('recurring',per==='quarter'?'Per quarter':'Per month',per==='quarter'?'billed every quarter':'billed monthly'),tile('yearly','Yearly','annual returns and statements'),tile('once','One-time','billed per engagement')].join('');
+  const r=$('qResult');
+  r.innerHTML=`<div class="panel est"><h2>Your estimated fees</h2><p class="note">${esc(e.profile.type)} · ${esc(e.profile.vat)}${e.profile.forms.length?' · '+e.profile.forms.map(esc).join(', '):''}</p>${big?`<div class="big2">${big}</div>`:''}
+  ${e.recurring.length?`<h3 style="margin-top:16px">${per==='quarter'?'Every quarter':'Every month'}</h3>${tbl('recurring','Total per '+per)}`:''}
+  ${e.yearly.length?`<h3>Every year</h3>${tbl('yearly','Total per year')}`:''}
+  ${e.once.length?`<h3>One-time</h3>${tbl('once','Total')}`:''}
+  ${(e.discounts||[]).length?`<p class="tip">Discount applied: ${e.discounts.map(d=>esc(d.label)).join(', ')}.</p>`:''}${e.promo&&!e.promo.valid?`<p class="err">The promo code ${esc(e.promo.code)} was not applied. ${esc(e.promo.reason||'It is not valid or has expired.')}</p>`:''}${e.custom.length?`<p class="tip">We'll quote these after a quick look at your records: ${e.custom.map(esc).join('; ')}.</p>`:''}
   ${e.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('')}
-  <p class="note" style="margin-top:12px">This is an estimate based on your answers. The final fee is confirmed in our formal proposal after we see your COR and documents. Government fees, taxes and penalties are not included.</p>
+  <p class="note" style="margin-top:12px">This is an estimate based on your answers. The final fee is confirmed in our formal proposal after we see your documents. Government fees, taxes and penalties are not included.</p>
   <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="qWant">Request a formal proposal</button><a class="btn line" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><button type="button" class="btn line" id="qEdit">Change my answers</button></div></div>`;
   r.classList.remove('hide');qF.classList.add('hide');
-  [...document.getElementById('qProg').children].forEach(li=>li.classList.add('on'));
-  document.getElementById('qEdit').addEventListener('click',()=>{r.classList.add('hide');document.getElementById('qReq').classList.add('hide');qF.classList.remove('hide');qGo(3)});
-  document.getElementById('qWant').addEventListener('click',()=>{const f=document.getElementById('qReq');f.classList.remove('hide');qLoadTS();f.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('rName').focus({preventScroll:true})});
+  [...$('qProg').children].forEach(li=>li.classList.add('on'));
+  $('qEdit').addEventListener('click',()=>{r.classList.add('hide');$('qReq').classList.add('hide');qF.classList.remove('hide');qGo(3)});
+  $('qWant').addEventListener('click',()=>{const f=$('qReq');f.classList.remove('hide');qReqCor();qLoadTS();f.scrollIntoView({behavior:'smooth',block:'start'});$('rName').focus({preventScroll:true})});
   r.scrollIntoView({behavior:'smooth',block:'start'});
 };
-document.getElementById('qNext').addEventListener('click',async()=>{
-  if(qStep<3){qGo(qStep+1);return}
+$('qNext').addEventListener('click',async()=>{
+  if(qStep===2){
+    if(qVal('type')!=='new'&&!qChecked(qFm).length){$('qErr2').textContent='Please tick at least one tax return. Not sure? Upload your COR or book a meeting.';return}
+    qGo(3);return;
+  }
   const a=qAns();
   if(!a.services.length){qErr.textContent='Please choose at least one service.';return}
-  if(!QUOTE_API){qErr.textContent='The estimator is being set up. Please book a meeting or email louie@rtas.ph for now.';return}
-  const b=document.getElementById('qNext');b.disabled=true;b.textContent='Computing...';
+  const b=$('qNext');b.disabled=true;b.textContent='Computing...';
   try{const r=await fetch(QUOTE_API+'/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');qLast=a;qShowEst(j)}
   catch(err){qErr.textContent='Sorry, we could not compute your estimate right now. Please try again, or book a meeting instead.'}
   finally{b.disabled=false;b.textContent='See my estimate'}
 });
-let tsLoaded=false,tsId=null;
-const qLoadTS=()=>{
-  if(!TS_KEY||tsLoaded)return;tsLoaded=true;
-  window.onTsLoad=()=>{tsId=window.turnstile.render('#tsBox',{sitekey:TS_KEY})};
-  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad';sc.async=true;document.head.appendChild(sc);
-};
-document.getElementById('qReq').addEventListener('submit',async e=>{
+const qReqCor=()=>{const on=!!qCorFile;$('rCorBox').classList.toggle('hide',on);const t=$('rCorOn');t.classList.toggle('hide',!on);if(on)t.innerHTML=`Your COR <b>${esc(qCorFile.name)}</b> will be attached to your request.`};
+const qLoadTS=async()=>{if(!TS_KEY||reqWid!==null)return;try{const ts=await tsLoad();if(reqWid===null)reqWid=ts.render('#tsBox',{sitekey:TS_KEY})}catch(err){}};
+$('qReq').addEventListener('submit',async e=>{
   e.preventDefault();
-  const f=e.currentTarget,er=document.getElementById('rErr'),v=id=>document.getElementById(id).value.trim();
+  const f=e.currentTarget,er=$('rErr'),v=id=>$(id).value.trim();
   er.textContent='';
   if(!v('rName')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rEmail'))){er.textContent='Please enter your name and a valid email.';return}
-  if(!document.getElementById('rOk').checked){er.textContent='Please tick the privacy consent box.';return}
-  const file=document.getElementById('rCor').files[0];
-  if(file&&file.size>3*1024*1024){er.textContent='Your COR file is larger than 3 MB. Please upload a smaller PDF or photo.';return}
+  if(!$('rOk').checked){er.textContent='Please tick the privacy consent box.';return}
+  const file=qCorFile||$('rCor').files[0];
+  if(file&&file.size>10*1024*1024){er.textContent='Your COR file is larger than 10 MB. Please upload a smaller PDF or photo.';return}
   const fd=new FormData(f);fd.set('answers',JSON.stringify(qLast||qAns()));fd.set('consent','yes');
-  if(!file)fd.delete('cor');
-  const b=document.getElementById('rSend');b.disabled=true;b.textContent='Sending...';
+  if(file)fd.set('cor',file);else fd.delete('cor');
+  const b=$('rSend');b.disabled=true;b.textContent='Sending...';
   try{
     const r=await fetch(QUOTE_API+'/request',{method:'POST',body:fd});const j=await r.json();
     if(!r.ok)throw new Error(j.error||'Error');
     f.classList.add('hide');
-    const d=document.getElementById('qDone');d.classList.remove('hide');
+    const d=$('qDone');d.classList.remove('hide');
     d.innerHTML=`<h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:8px">Thank you, we received your request</h2><p>Your reference number is <b>${esc(j.ref)}</b>. We sent a copy of your estimate to ${esc(v('rEmail'))}. Expect a formal proposal by email.</p><div class="btns"><a class="btn" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><a class="btn line" href="#home">Back to home</a></div>`;
     d.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(err){er.textContent=err.message&&err.message!=='Error'?err.message:'Sorry, your request could not be sent. Please email louie@rtas.ph.';if(window.turnstile&&tsId!==null)window.turnstile.reset(tsId)}
+  }catch(err){er.textContent=err.message&&err.message!=='Error'?err.message:'Sorry, your request could not be sent. Please email louie@rtas.ph.';if(window.turnstile&&reqWid!==null)window.turnstile.reset(reqWid)}
   finally{b.disabled=false;b.textContent='Send my request'}
 });
 qShowType();qGo(1);
