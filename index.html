@@ -67,6 +67,9 @@ nav>a.on::after,.dd>button.on::after{display:none}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,22,28,.86) 0%,rgba(22,22,28,.62) 42%,rgba(22,22,28,.08) 78%),linear-gradient(180deg,rgba(22,22,28,0) 45%,rgba(22,22,28,.55) 100%)}
 .hero .txt{position:absolute;left:clamp(20px,3.5vw,44px);right:20px;bottom:clamp(20px,3vw,36px);color:#fff}
 .hero h1{color:#fff;font-size:clamp(32px,4.8vw,56px);max-width:16em}
+.hero h1.big{font-size:clamp(40px,6.2vw,78px);letter-spacing:-.035em;line-height:1.02;max-width:12em}
+.hero h1.big span{display:block}
+.hero h1.big em{display:block;font-style:normal;color:#e2c07f;background:linear-gradient(90deg,#f1d79c,#d6b06a 45%,#c8a05a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:#ecebe6;max-width:40em;margin:12px 0 0;font-size:clamp(15px,1.4vw,17px)}
 .quick{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px}
 .quick a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;min-height:40px}
@@ -265,7 +268,7 @@ footer a:hover{color:var(--pill)}
 <section data-page="home">
   <div class="crumbs"><span>Home</span></div>
   <div class="hero" data-scene>
-    <div class="txt"><h1>Go legit. File taxes. Stay compliant.</h1><p>BIR and SEC compliance, books of accounts, financial statements and audit for Philippine businesses and individual taxpayers, led by a CPA with 15+ years in Big 4 and international practice.</p><div class="quick" data-quick></div></div>
+    <div class="txt"><h1 class="big"><span>Go legit. File taxes.</span> <em>Stay compliant.</em></h1><p>BIR and SEC compliance, books of accounts, financial statements and audit for Philippine businesses and individual taxpayers, led by a CPA with 15+ years in Big 4 and international practice.</p><div class="quick" data-quick></div></div>
   </div>
 
   <div class="sec">
