@@ -34,10 +34,12 @@ header{position:sticky;top:0;z-index:30;background:var(--bar);color:#fff}
 .brand b{font-weight:800;font-size:19px;line-height:1.1;display:block}
 .brand i{display:block;font-style:normal;font-size:12.5px;color:#c9c6bd}
 nav{display:flex;align-items:center;gap:4px}
-nav>a,.dd>button{color:#fff;text-decoration:none;font:700 15px Manrope,sans-serif;padding:12px 15px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:46px;position:relative}
+nav>a,.dd>button{white-space:nowrap;color:#fff;text-decoration:none;font:700 15px Manrope,sans-serif;padding:12px 14px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:46px;position:relative}
 nav>a:hover,.dd>button:hover{background:rgba(255,255,255,.08)}
 nav>a.on,.dd>button.on{background:var(--pill);color:#221a0c}
 nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:4px;background:var(--pill)}
+.bookbtn{border:1.5px solid var(--pill)!important;color:var(--pill)!important;margin-left:6px}
+.bookbtn:hover{background:var(--pill)!important;color:#221a0c!important}
 .dd{position:relative}
 .dd svg{width:12px;height:12px}
 .menu{position:absolute;top:calc(100% + 12px);left:0;width:300px;background:var(--card);color:var(--ink);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:8px;display:none}
@@ -46,8 +48,10 @@ nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0
 .menu a:hover,.menu a:focus-visible{background:var(--tint);outline:none}
 .burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;cursor:pointer}
 .burger span{display:block;height:2px;width:26px;background:#fff;margin:6px auto}
-@media(max-width:1120px){
+@media(max-width:1360px){.brand i{display:none}.brand b{font-size:17px}}
+@media(max-width:1210px){
 .burger{display:block}
+.bookbtn{margin:8px 0 0!important;justify-content:center!important}
 nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bar);flex-direction:column;align-items:stretch;padding:8px 16px 18px;gap:2px;max-height:calc(100svh - 84px);overflow:auto}
 nav.open{display:flex}
 nav>a,.dd>button{width:100%;justify-content:flex-start;border-radius:8px}
@@ -259,6 +263,7 @@ footer a:hover{color:var(--pill)}
       <a href="#calculator" data-nav="calculator">Tax calculator</a>
       <a href="#tax-calendar" data-nav="tax-calendar">Tax calendar</a>
       <a href="#contact" data-nav="contact">Contact us</a>
+      <a class="bookbtn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a>
     </nav>
   </div>
 </header>
@@ -303,7 +308,7 @@ footer a:hover{color:var(--pill)}
     <div class="panel gold">
       <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Not sure what you need to file?</h2>
       <p>Send us your Certificate of Registration. We'll list every return you're registered for and when each one is due.</p>
-      <div class="btns"><a class="btn" href="#contact">Book a consultation</a></div>
+      <div class="btns"><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free consultation</a></div>
     </div>
   </div>
 
@@ -328,7 +333,7 @@ footer a:hover{color:var(--pill)}
   <div class="sec svcgrid">
     <article class="panel" id="svcBody"></article>
     <aside class="side">
-      <div class="panel gold"><h3 style="margin-bottom:8px">Talk to us about this</h3><p class="note" style="margin-bottom:14px">Send your COR or a short note on what you need, and we will reply with a scope and fixed fee.</p><div class="btns"><a class="btn" href="#contact">Book a consultation</a></div></div>
+      <div class="panel gold"><h3 style="margin-bottom:8px">Talk to us about this</h3><p class="note" style="margin-bottom:14px">Send your COR or a short note on what you need, and we will reply with a scope and fixed fee.</p><div class="btns"><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free consultation</a></div></div>
       <div class="panel"><h3 style="margin-bottom:6px">Other services</h3><div id="svcOthers"></div></div>
     </aside>
   </div>
@@ -424,6 +429,7 @@ footer a:hover{color:var(--pill)}
   <div class="hero" data-scene><div class="txt"><h1>Contact us</h1><p>Tell us what you need and send a photo of your Certificate of Registration if you have one.</p></div></div>
   <div class="sec contact">
     <div class="panel">
+      <div class="panel gold" style="margin-bottom:22px;padding:20px"><b style="display:block;font-size:17px;margin-bottom:4px">Prefer to talk?</b><p class="note" style="margin-bottom:12px">Book a free 30-minute online consultation. Pick a time that suits you and you'll get a Teams link by email.</p><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a></div>
       <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:18px">Get in touch</h2>
       <ul class="ways">
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="#c8a05a" stroke-width="2"/></svg></span><div><small>Email</small><a href="mailto:louie@rtas.ph">louie@rtas.ph</a></div></li>
@@ -454,7 +460,7 @@ footer a:hover{color:var(--pill)}
       <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div></div>
       <div><b>Services</b><div id="footSvc"></div></div>
       <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#tax-calendar">Tax calendar</a><a href="#contact">Contact us</a></div>
-      <div><b>Connect</b><a href="mailto:louie@rtas.ph">louie@rtas.ph</a><a href="tel:+639954185506">0995 418 5506</a><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Facebook</a></div>
+      <div><b>Connect</b><a href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a><a href="mailto:louie@rtas.ph">louie@rtas.ph</a><a href="tel:+639954185506">0995 418 5506</a><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="legal">© 2026 Robledo Tax and Accounting Services · General Trias, Cavite, Philippines</div>
   </div>
@@ -514,7 +520,7 @@ document.getElementById('fSvc').innerHTML=['Not sure yet',...S.map(s=>s.t)].map(
 const chev='<svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const crumbs=(...p)=>p.map((x,i)=>i<p.length-1?`<a href="${x[1]}">${x[0]}</a>${chev}`:`<span>${x[0]}</span>`).join('');
 document.querySelectorAll('[data-crumbs]').forEach(c=>c.innerHTML=crumbs(['Home','#home'],[c.dataset.crumbs]));
-const quick=`<a href="#contact"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>E-mail us</a><a href="tel:+639954185506"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Call 0995 418 5506</a>`;
+const quick=`<a href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8"/></svg>Book a meeting</a><a href="#contact"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>E-mail us</a><a href="tel:+639954185506"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Call 0995 418 5506</a>`;
 document.querySelectorAll('[data-quick]').forEach(q=>q.innerHTML=quick);
 
 const scene=`<svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
