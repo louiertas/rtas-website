@@ -345,6 +345,12 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 .subrow{display:flex;flex-wrap:wrap;gap:8px}.subrow input{flex:1 1 180px;margin:0}.subrow .btn{flex:none}
 .subform .consent{margin-top:10px;font-size:14px}.subform .err,.subform .tip{margin-top:8px}
 .hint{display:block;font-size:12.5px;color:var(--soft);font-weight:400;margin-top:4px}
+.indgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.indgrid>div{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--card)}
+.indgrid h4{font-size:15px;color:var(--goldink);margin:0 0 8px}
+.indgrid ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px}
+@media(max-width:900px){.indgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.indgrid{grid-template-columns:minmax(0,1fr)}}
+.time li span strong{color:var(--ink)}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
 :root[data-theme=dark] .err{color:#ff8a80}
@@ -427,7 +433,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
   <div class="stats">
     <div><b>15+</b><span>Years of experience</span><small>Audit, tax and reporting since 2010</small></div>
     <div><b>45+</b><span>Client engagements</span><small>Tax filing, registration, audit and advisory</small></div>
-    <div><b>3</b><span>Big 4 firms</span><small>PwC Philippines, EY Philippines, Deloitte Qatar</small></div>
+    <div><b>20+</b><span>Industries</span><small>Manufacturing, energy, construction, property, logistics, services and more</small></div>
   </div>
 
   <div class="sec split">
@@ -484,30 +490,36 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 
 <section data-page="about">
   <div class="crumbs" data-crumbs="About us"></div>
-  <div class="hero" data-scene><div class="txt"><h1>About us</h1><p>An accounting, tax and compliance practice built on 15+ years of Big 4, international and US-firm experience.</p><div class="quick" data-quick></div></div></div>
+  <div class="hero" data-scene><div class="txt"><h1>About us</h1><p>An accounting, tax and compliance practice built on 15+ years of Big 4, international and US-firm experience across 24 industries.</p><div class="quick" data-quick></div></div></div>
   <div class="sec">
     <div class="panel">
       <div class="person"><img src="louie.jpg" alt="Louie Martin H. Robledo, CPA" width="96" height="96"><div><b>Louie Martin H. Robledo, CPA</b><span>Founder, Robledo Tax and Accounting Services</span></div></div>
       <h2 style="margin-bottom:14px">Big 4 discipline, explained in plain language</h2>
       <p>RTAS is an accounting, tax and compliance practice founded by Louie Martin H. Robledo, CPA. It gives business owners the technical rigor Louie applied for years in external audit and tax, written up in a way management can act on.</p>
-      <p>His work has covered audits under IFRS and US GAAP, tax return preparation and review, and VAT compliance across manufacturing, trading, services, construction and logistics, with deep exposure to PEZA-registered manufacturers, mainly Japanese subsidiaries in electronics and semiconductors.</p>
+      <p>His work spans audits under IFRS and US GAAP, group audits and consolidations, tax compliance and review, and financial reporting for multinational subsidiaries, listed companies, PEZA-registered manufacturers and growing local businesses, at SGV &amp; Co. (EY), Deloitte Qatar, Isla Lipana &amp; Co. (PwC) and US-based CPA firms.</p>
+      <h3 style="margin:22px 0 4px">Credentials</h3>
       <div class="facts">
-        <div><strong>Certified Public Accountant</strong>Licensed since 2010</div>
-        <div><strong>BS Accountancy</strong>Polytechnic University of the Philippines, full scholar of the Bigay-Pagmamahal Scholars Organization</div>
-        <div><strong>VAT experience</strong>Output and input VAT, zero-rated and exempt sales, SLSP and return reconciliations</div>
-        <div><strong>Teaching</strong>Former part-time professor of accounting, PUP Manila</div>
+        <div><strong>Certified Public Accountant</strong>Philippines, licensed since 2010</div>
+        <div><strong>PICPA member</strong>Philippine Institute of Certified Public Accountants, since 2010</div>
+        <div><strong>BS Accountancy, 2010</strong>Polytechnic University of the Philippines</div>
+        <div><strong>Full scholar, 2006 to 2010</strong>Bigay-Pagmamahal Scholars Organization</div>
+        <div><strong>Part-time Instructor, 2012 to 2014</strong>Polytechnic University of the Philippines, Manila: financial, advanced financial and cost accounting</div>
+        <div><strong>Part-time Instructor, 2024</strong>National University Dasmariñas: practical auditing, and auditing in a computerized environment</div>
       </div>
       <div class="birpanel"><div class="birbox"><img src="bir-badge.png" alt="BIR Registration Seal Badge 2026 with QR code" width="900" height="321" loading="lazy"></div><div><h3 style="margin:0 0 6px">BIR registered</h3><p style="margin:0;color:var(--soft);font-size:15px">RTAS is registered with the Bureau of Internal Revenue, Revenue District Office 54B, West Cavite. Scan the QR code on our Registration Seal Badge to confirm our registration directly on the BIR verification site.</p></div></div>
       <h3 style="margin:22px 0 4px">Experience</h3>
       <ul class="time">
-        <li><b>2026 to present</b><span>Financial Controller at the regional headquarters of a global renewable energy company</span></li>
-        <li><b>Audit Senior Manager</b><span>PwC Philippines</span></li>
-        <li><b>Audit Manager and Tax Associate</b><span>EY Philippines (SGV)</span></li>
-        <li><b>Audit Senior</b><span>Deloitte Qatar</span></li>
-        <li><b>Audit Manager</b><span>US-based CPA firms</span></li>
+        <li><b>2026 to present</b><span><strong>Financial Controller</strong>, regional headquarters of a global renewable energy company</span></li>
+        <li><b>2023 to 2026</b><span><strong>Audit Manager, US-based CPA firms (remote).</strong> US GAAP audits, reviews and compilations of construction contractors (including Texas Department of Transportation requirements) and affordable housing entities under HUD, USDA and Uniform Guidance.</span></li>
+        <li><b>2017 to 2023</b><span><strong>Assurance Senior Manager, Isla Lipana &amp; Co. (PwC Philippines).</strong> Led audit teams across manufacturing (FMCG and semiconductors), logistics, real estate, shared services, automotive, trading and PEZA-registered companies; group audits of 6 to 10 subsidiaries; US SEC-listed clients with PwC New York; IFRS 9, 15 and 16 adoption; and multinational engagements with PwC Bangkok, Tokyo and Germany.</span></li>
+        <li><b>2016 to 2017</b><span><strong>Assurance Senior, Deloitte &amp; Touche, Doha, Qatar.</strong> Supervised audits of international clients, including revenue under the percentage-of-completion method and project cost estimates.</span></li>
+        <li><b>2010 to 2016</b><span><strong>Tax Associate to Assurance Associate Director, SGV &amp; Co. (EY Philippines).</strong> Audits across manufacturing, construction, energy, mining, utilities, logistics, BPO, housing and education, plus tax compliance reviews and statutory tax returns. Seconded to <strong>EY Mongolia</strong>, supervising oil and gas audit engagements and consolidation.</span></li>
       </ul>
-      <h3 style="margin:22px 0 10px">Who we work with</h3>
-      <div class="chips"><span>Sole proprietors</span><span>One Person Corporations</span><span>Small and medium corporations</span><span>PEZA-registered companies</span><span>Self-employed professionals</span><span>Homeowners' associations</span><span>Cafés and food businesses</span></div>
+      <h3 style="margin:22px 0 4px">Industry experience</h3>
+      <p class="note" style="margin-bottom:12px">24 industries across audit, tax and advisory engagements.</p>
+      <div class="indgrid"><div><h4>Manufacturing and resources</h4><ul><li>FMCG manufacturing</li><li>Semiconductors and electronics</li><li>PEZA and ecozone exporters</li><li>Mining</li><li>Oil and gas</li></ul></div><div><h4>Energy and infrastructure</h4><ul><li>Power and renewable energy</li><li>Utilities</li><li>Construction (Philippines and US)</li></ul></div><div><h4>Property</h4><ul><li>Real estate and property development</li><li>Affordable and low-cost housing</li><li>Architecture and design</li><li>Homeowners' associations</li></ul></div><div><h4>Trade and logistics</h4><ul><li>Logistics, freight and storage</li><li>Trading and distribution</li><li>Automotive dealerships</li><li>Equipment rental</li><li>Retail and consumer goods</li></ul></div><div><h4>Food and hospitality</h4><ul><li>Cafés, restaurants and desserts</li></ul></div><div><h4>Services and institutions</h4><ul><li>Shared services and BPO</li><li>Education</li><li>Not-for-profit organizations</li><li>Professional and consulting services</li><li>Wellness, spa and grooming</li><li>Printing</li></ul></div></div>
+      <h3 style="margin:26px 0 10px">Who we work with</h3>
+      <div class="chips"><span>US SEC-listed companies</span><span>PH SEC-listed companies</span><span>Group companies and consolidations</span><span>Multinational subsidiaries</span><span>Regional headquarters (ROHQs)</span><span>PEZA-registered enterprises</span><span>SMEs and corporations</span><span>One Person Corporations</span><span>Sole proprietors</span><span>Freelancers, professionals and individuals</span><span>Non-stock, non-profit organizations and HOAs</span></div>
     </div>
   </div>
 </section>
@@ -1477,7 +1489,7 @@ document.querySelectorAll('.vslot').forEach(v=>{const id=ytId(GVID[v.dataset.vid
 const SX=[
  {t:'Home',h:'#home',k:'start main rtas'},
  {t:'All services',h:'#services',k:'services offered retainer'},
- {t:'About us',h:'#about',k:'louie robledo cpa experience big 4 pwc ey deloitte bir registered badge'},
+ {t:'About us',h:'#about',k:'louie robledo cpa experience big 4 pwc isla lipana ey sgv deloitte qatar mongolia oil gas picpa pup national university dasmarinas industries multinational sec-listed rohq bir registered badge'},
  {t:'Get a quote',h:'#quote',k:'fee estimate price rates cost quotation proposal promo code discount referral'},
  {t:'Free compliance check',h:'#compliance-check',k:'cor upload deadlines penalty penalties surcharge interest compromise late filing eopt micro small abatement 2551q 1701q 0619e 1601eq 1601c 2550q 1604e'},
  {t:'Tax calculator: 8% or graduated',h:'#calculator',k:'8% graduated osd itemized income tax compare calculator freelancer'},
