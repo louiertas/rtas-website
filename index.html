@@ -49,6 +49,7 @@ nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0
 .burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;cursor:pointer}
 .burger span{display:block;height:2px;width:26px;background:#fff;margin:6px auto}
 @media(max-width:1360px){.brand i{display:none}.brand b{font-size:17px}}
+@media(max-width:1400px) and (min-width:1211px){nav>a,.dd>button{padding:12px 10px;font-size:14.5px}.bar{gap:12px}}
 @media(max-width:1210px){
 .burger{display:block}
 .bookbtn{margin:8px 0 0!important;justify-content:center!important}
@@ -332,6 +333,18 @@ footer a:hover{color:var(--pill)}
 .gfig{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}.gfig svg{width:100%;height:auto;display:block}.gfig figcaption{font-size:13px;color:var(--soft);margin-top:8px}
 .vslot:empty{display:none}.vslot{margin:14px 0}.vslot .vwrap{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}.vslot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vslot p{font-size:13px;color:var(--soft);margin:6px 0 0}
 .srclist{margin:6px 0 10px;padding-left:20px;display:grid;gap:4px}.srclist a{color:var(--goldink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.srchbtn{background:none;border:0;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;min-height:0;padding:0}.srchbtn:hover,.srchbtn[aria-expanded=true]{background:rgba(255,255,255,.12)}.srchbtn svg{width:22px;height:22px}
+.srch{background:#272a33;border-top:1px solid rgba(255,255,255,.08);padding:12px max(3vw,16px) 16px}.srch[hidden]{display:none}.srchin{max-width:760px;margin:0 auto}
+.srch input{width:100%;font-size:17px;padding:12px 14px;border-radius:8px}
+#srchRes{display:grid;gap:4px;margin-top:8px;max-height:60vh;overflow:auto}#srchRes a{display:block;padding:10px 12px;border-radius:6px;background:#32353f;color:#fff;text-decoration:none}#srchRes a:hover,#srchRes a:focus,#srchRes a.on{background:#3d404b;outline:2px solid var(--pill)}#srchRes small{display:block;color:#c9c6bd;font-size:13px}#srchRes b{color:#e2c07f}#srchRes p{color:#c9c6bd;margin:6px 2px}
+.subbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 28px;align-items:start;padding:22px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:8px;background:var(--tint);margin-bottom:26px;color:var(--ink)}
+.subbox h3{margin-bottom:6px}.subbox p{margin:0;font-size:15px;color:var(--soft)}.subbox p b{color:var(--ink)}
+footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox h3{color:#fff}footer .subbox p,footer .subbox .consent{color:#d3d1c7}footer .subbox b{display:inline;margin:0}footer .subbox p b{color:#e2c07f}footer .subbox .tip b{color:#fff}footer .subbox a{color:#e2c07f}
+@media(max-width:860px){.subbox{grid-template-columns:minmax(0,1fr)}}
+.subrow{display:flex;flex-wrap:wrap;gap:8px}.subrow input{flex:1 1 180px;margin:0}.subrow .btn{flex:none}
+.subform .consent{margin-top:10px;font-size:14px}.subform .err,.subform .tip{margin-top:8px}
+.hint{display:block;font-size:12.5px;color:var(--soft);font-weight:400;margin-top:4px}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
 :root[data-theme=dark] .err{color:#ff8a80}
@@ -359,6 +372,7 @@ footer a:hover{color:var(--pill)}
 <header>
   <div class="bar">
     <a class="brand" href="#home"><img src="logo-light.png" alt="RTAS monogram"><span><b>Robledo Tax and Accounting Services</b><i>Client-focused service. Compliance made simple.</i></span></a>
+    <button class="srchbtn" id="srchBtn" type="button" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav id="nav">
       <a href="#home" data-nav="home">Home</a>
@@ -371,6 +385,7 @@ footer a:hover{color:var(--pill)}
       <a class="bookbtn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Free 30-min consult</a>
     </nav>
   </div>
+  <div class="srch" id="srch" hidden><div class="srchin"><label for="srchIn" class="sr">Search</label><input id="srchIn" type="search" autocomplete="off" placeholder="Search services, guides and tools, e.g. 8%, ORUS, penalty"><div id="srchRes" role="listbox" aria-label="Search results"></div></div></div>
 </header>
 
 <main class="wrap">
@@ -600,7 +615,7 @@ footer a:hover{color:var(--pill)}
           <div class="opts2 checks" id="qSvc"></div>
           <label for="qStaff" id="qStaffBox" class="hide" style="max-width:280px">Employees on payroll<select id="qStaff"><option value="1">1 to 5</option><option value="2">6 to 10</option><option value="3">More than 10</option></select></label>
           <label for="qYears" id="qYearsBox" class="hide" style="max-width:280px">How many past years need review or catch-up?<input id="qYears" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
-          <label for="qPromo" style="max-width:280px">Promo code (optional)<input id="qPromo" autocomplete="off" maxlength="30" style="text-transform:uppercase"></label>
+          <label for="qPromo" style="max-width:360px">Promo or referral codes (optional)<input id="qPromo" autocomplete="off" maxlength="80" style="text-transform:uppercase" placeholder="e.g. RTASBUNDLE WEL-XXXXXXX"><small class="hint">Separate codes with a space. Discounts combine up to 30%.</small></label>
           <p class="err" id="qErr" role="alert"></p>
         </fieldset>
         <div class="qnav" id="qNav"><button type="button" class="btn line" id="qBack">Back</button><button type="button" class="btn" id="qNext">Next</button></div>
@@ -615,6 +630,7 @@ footer a:hover{color:var(--pill)}
         <label for="rCor" id="rCorBox">Certificate of Registration (optional, PDF, JPG or PNG up to 10 MB)<input id="rCor" name="cor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
         <label for="rMsg">Anything else we should know?<textarea id="rMsg" name="message" placeholder="e.g. We're behind on our 2025 quarterly filings."></textarea></label>
         <label class="consent"><input type="checkbox" id="rOk" name="consent" value="yes"><span>I agree that RTAS may use the information and file I submit to prepare a proposal, as described in the <a href="#privacy">privacy notice</a>.</span></label>
+        <label class="consent"><input type="checkbox" id="rNews" name="subscribe" value="yes"><span>Also send me RTAS What's New, with a 10% welcome code.</span></label>
         <div id="tsBox" class="ts"></div>
         <p class="err" id="rErr" role="alert"></p>
         <div class="btns"><button class="btn" type="submit" id="rSend">Send my request</button></div>
@@ -746,6 +762,7 @@ footer a:hover{color:var(--pill)}
 <h2 id="g-check">Checklist</h2>
 <ul class="checklist"><li><label><input type="checkbox"> <span class="en">DTI business name (if needed)</span><span class="tl">DTI business name (kung kailangan)</span></label></li><li><label><input type="checkbox"> <span class="en">Barangay clearance</span><span class="tl">Barangay clearance</span></label></li><li><label><input type="checkbox"> <span class="en">Mayor's or business permit</span><span class="tl">Mayor's permit o business permit</span></label></li><li><label><input type="checkbox"> <span class="en">BIR registration in ORUS and COR (Form 2303)</span><span class="tl">BIR registration sa ORUS at COR (Form 2303)</span></label></li><li><label><input type="checkbox"> <span class="en">Invoices: BIR Printed Invoices or ATP</span><span class="tl">Invoices: BIR Printed Invoices o ATP</span></label></li><li><label><input type="checkbox"> <span class="en">Books of accounts registered in ORUS</span><span class="tl">Books of accounts na naka-register sa ORUS</span></label></li><li><label><input type="checkbox"> <span class="en">Tax option chosen: 8% or graduated</span><span class="tl">Napiling tax option: 8% o graduated</span></label></li><li><label><input type="checkbox"> <span class="en">COR displayed, or the seal badge if online</span><span class="tl">Naka-display ang COR, o ang seal badge kung online</span></label></li><li><label><input type="checkbox"> <span class="en">Filing deadlines saved in your calendar</span><span class="tl">Naka-save sa calendar ang filing deadlines</span></label></li></ul>
 <div class="panel gold" style="margin-top:28px"><div class="en"><h3 style="margin-bottom:6px">Rather leave it to us?</h3><p style="margin:0 0 14px">We handle the whole registration: DTI, LGU, BIR, invoices and books. For sole proprietors, our fee starts at ₱7,500.</p></div><div class="tl"><h3 style="margin-bottom:6px">Ayaw mo nang mag-abala?</h3><p style="margin:0 0 14px">Kami na ang bahala sa buong registration: DTI, LGU, BIR, invoices at books. Para sa sole proprietors, nagsisimula ang aming fee sa ₱7,500.</p></div><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book><span class="en">Book a free consultation</span><span class="tl">Mag-book ng free consultation</span></a></div></div>
+<div style="margin-top:28px"><div class="subbox"><div><h3>Get RTAS What's New</h3><p>Monthly compliance updates (BIR, SEC, LGU), new free tools and guides. Get a <b>10% welcome code</b> and your own <b>referral code</b> when you subscribe.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subGN">Name</label><input id="subGN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subGE">Email</label><input id="subGE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me RTAS What's New. I can unsubscribe anytime. See the <a href="#privacy">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div></div>
 <h3 style="margin-top:28px"><span class="en">Official sources</span><span class="tl">Mga opisyal na sources</span></h3>
 <ul class="srclist"><li><a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a></li><li><a href="https://www.bir.gov.ph/newbizreg/" target="_blank" rel="noopener">BIR New Business Registration</a></li><li><a href="https://www.bir.gov.ph" target="_blank" rel="noopener">BIR website</a></li><li><a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">DTI Business Name Registration System</a></li><li><a href="https://business.gov.ph/" target="_blank" rel="noopener">Philippine Business Hub</a></li></ul>
 <div class="en"><p class="note">Regulations referred to: Republic Act No. 11976 (EOPT Act); RR 7-2024 as amended by RR 11-2024 and RR 6-2026; RMC 65-2025 and RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 and RMC 113-2026 (Registration Seal Badge); RR 11-2025 as amended by RR 26-2025, and RMC 98-2026 (e-invoicing); BIR Checklist of Documentary Requirements for self-employed individuals. Copies are available on the BIR website under revenue issuances.</p><p class="note" style="margin-top:10px">This guide is general information written by RTAS, updated December 2026. It is not a substitute for professional advice for your situation, and it is not an official publication of the BIR, DTI or any LGU. Rules can change, so check the latest issuances or talk to us.</p></div><div class="tl"><p class="note">Mga regulasyong binanggit: Republic Act No. 11976 (EOPT Act); RR 7-2024 na inamyendahan ng RR 11-2024 at RR 6-2026; RMC 65-2025 at RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 at RMC 113-2026 (Registration Seal Badge); RR 11-2025 na inamyendahan ng RR 26-2025, at RMC 98-2026 (e-invoicing); BIR Checklist of Documentary Requirements para sa self-employed. Makikita ang mga kopya sa BIR website, sa revenue issuances.</p><p class="note" style="margin-top:10px">Ang guide na ito ay pangkalahatang impormasyon na isinulat ng RTAS, updated December 2026. Hindi ito kapalit ng professional advice para sa sitwasyon mo, at hindi ito opisyal na publikasyon ng BIR, DTI o anumang LGU. Puwedeng magbago ang mga patakaran, kaya i-check ang pinakabagong issuances o kumonsulta sa amin.</p></div>
@@ -781,10 +798,13 @@ footer a:hover{color:var(--pill)}
       </div>
     </div>
     <div id="ccOut" class="hide" aria-live="polite"></div>
+    <div style="margin-top:20px"><div class="subbox"><div><h3>Stay ahead of BIR deadlines</h3><p>Monthly compliance updates (BIR, SEC, LGU), new free tools and guides. Get a <b>10% welcome code</b> and your own <b>referral code</b> when you subscribe.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subCN">Name</label><input id="subCN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subCE">Email</label><input id="subCE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me RTAS What's New. I can unsubscribe anytime. See the <a href="#privacy">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div></div>
     <p class="caveat"><b>Important:</b> This check is an estimate for general information only, to give you an idea of your obligations and possible penalties. The amounts, views and opinions shown are RTAS's own and are not associated with or endorsed by the Bureau of Internal Revenue (BIR). The BIR has full discretion over the final amounts of tax, surcharge, interest and compromise penalty. It is not a substitute for professional advice on your records.</p>
   </div>
 </section>
 
+<section data-page="subscribed"><div class="crumbs" data-crumbs="Subscribed"></div><div class="sec"><div class="panel gold" style="max-width:760px"><h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">You're subscribed</h1><p>Thank you for joining RTAS What's New. Your welcome email with your <b>10% welcome code</b> and <b>personal referral code</b> is on its way. If you don't see it in a few minutes, check your spam or promotions folder.</p><div class="btns" style="margin-top:16px"><a class="btn" href="#compliance-check">Try the free compliance check</a><a class="btn line" href="#quote">Get a quote</a><a class="btn line" href="#guide-registration">Registration guide</a></div></div></div></section>
+<section data-page="subscribe-error"><div class="crumbs" data-crumbs="Subscription"></div><div class="sec"><div class="panel" style="max-width:760px"><h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">That link didn't work</h1><p>The confirmation link may be incomplete or already used. Please subscribe again from the box at the bottom of any page, or email louie@rtas.ph.</p><div class="btns" style="margin-top:16px"><a class="btn" href="#home">Back to home</a></div></div></div></section>
 <section data-page="privacy">
   <div class="crumbs" data-crumbs="Privacy notice"></div>
   <div class="sec" style="max-width:820px">
@@ -793,7 +813,7 @@ footer a:hover{color:var(--pill)}
       <p>Robledo Tax and Accounting Services (RTAS) respects your privacy and handles personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
       <h3>What we collect</h3><p>When you request a proposal, contact us or book a meeting, we collect the details you give us: your name, business name, email, mobile number, your answers to our quote questions, your message, and your Certificate of Registration if you choose to upload it.</p>
       <h3>Why we collect it</h3><p>Only to respond to you, prepare a proposal, and provide the services you engage us for. We do not sell your data or use it for unrelated marketing.</p>
-      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for a fee estimate or a free compliance check, it is sent securely to Anthropic's Claude AI service only to identify the tax types, registration date and tax option listed on it. If you ask us to email you your compliance check summary, we send it to you and keep a copy in the RTAS mailbox. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
+      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for a fee estimate or a free compliance check, it is sent securely to Anthropic's Claude AI service only to identify the tax types, registration date and tax option listed on it. If you ask us to email you your compliance check summary, we send it to you and keep a copy in the RTAS mailbox. If you subscribe to RTAS What's New, we keep your name and email in our newsletter service (Brevo) only to send you updates, and we send a confirmation email first. You can unsubscribe at any time using the link in any newsletter. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
       <h3>How long we keep it</h3><p>If you engage RTAS, your information becomes part of your client records and is kept for as long as the law requires. If you do not engage us, we delete your request and any uploaded file within six months.</p>
       <h3>Your rights</h3><p>You may ask to access, correct or delete your personal data, or withdraw your consent, at any time by emailing louie@rtas.ph.</p>
       <p class="note">Last updated: December 2026</p>
@@ -833,6 +853,7 @@ footer a:hover{color:var(--pill)}
 
 <footer>
   <div class="wrap">
+    <div class="subbox"><div><h3>RTAS What's New</h3><p>Monthly compliance updates (BIR, SEC, LGU), new free tools and guides. Get a <b>10% welcome code</b> and your own <b>referral code</b> when you subscribe.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subFN">Name</label><input id="subFN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subFE">Email</label><input id="subFE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me RTAS What's New. I can unsubscribe anytime. See the <a href="#privacy">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div>
     <div class="fgrid">
       <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div><a class="birbox" href="#about" style="padding:10px 12px"><img src="bir-badge.png" alt="BIR Registration Seal Badge 2026 of Robledo Tax and Accounting Services, with QR code for verification" width="900" height="321" loading="lazy"></a><span class="birnote">BIR Registered. Scan the QR code to verify, or tap for a larger badge.</span></div>
       <div><b>Services</b><div id="footSvc"></div></div>
@@ -955,7 +976,7 @@ const route=()=>{
     document.getElementById('svcOthers').innerHTML=S.map(s=>`<a class="lnk${s===svc?' cur':''}" href="#${s.id}">${s.t}</a>`).join('');
     document.getElementById('fSvc').value=svc.t;
   }
-  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',quote:'Get a quote','guide-registration':'Registration guide','compliance-check':'Free compliance check',privacy:'Privacy notice',contact:'Contact us'})[name]+' · RTAS');
+  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',quote:'Get a quote','guide-registration':'Registration guide','compliance-check':'Free compliance check',subscribed:'Subscribed','subscribe-error':'Subscription',privacy:'Privacy notice',contact:'Contact us'})[name]+' · RTAS');
   closeMenus();
   window.scrollTo(0,0);
 };
@@ -1179,7 +1200,7 @@ const qShowEst=e=>{
   ${e.recurring.length?`<h3 style="margin-top:16px">${per==='quarter'?'Every quarter':'Every month'}</h3>${tbl('recurring','Total per '+per)}`:''}
   ${e.yearly.length?`<h3>Every year</h3>${tbl('yearly','Total per year')}`:''}
   ${e.once.length?`<h3>One-time</h3>${tbl('once','Total')}`:''}
-  ${(e.discounts||[]).length?`<p class="tip">Discount applied: ${e.discounts.map(d=>esc(d.label)).join(', ')}.</p>`:''}${e.promo&&!e.promo.valid?`<p class="err">The promo code ${esc(e.promo.code)} was not applied. ${esc(e.promo.reason||'It is not valid or has expired.')}</p>`:''}${e.custom.length?`<p class="tip">We'll quote these after a quick look at your records: ${e.custom.map(esc).join('; ')}.</p>`:''}
+  ${(e.discounts||[]).length?`<p class="tip">Discount applied: ${e.discounts.map(d=>esc(d.label)).join(', ')}.</p>`:''}${(e.promos||[]).filter(x=>!x.valid).map(x=>`<p class="err">The code ${esc(x.code)} was not applied. ${esc(x.reason||'It is not valid or has expired.')}</p>`).join('')}${e.custom.length?`<p class="tip">We'll quote these after a quick look at your records: ${e.custom.map(esc).join('; ')}.</p>`:''}
   ${e.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('')}
   <p class="note" style="margin-top:12px">This is an estimate based on your answers. The final fee is confirmed in our formal proposal after we see your documents. Government fees, taxes and penalties are not included.</p>
   <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="qWant">Request a formal proposal</button><a class="btn line" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><button type="button" class="btn line" id="qEdit">Change my answers</button></div></div>`;
@@ -1395,7 +1416,7 @@ function ccRender(){
   <div class="panel" id="chkPen"></div>
   <div class="panel gold"><div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between"><div><h3 style="margin-bottom:4px">Talk it through with a CPA, free</h3><p class="note">30 minutes online. We'll go through your COR, your deadlines, any late returns and the best tax option for you.</p></div><div class="btns"><a class="btn dark" href="${BOOK}" target="_blank" rel="noopener">Book my free 30 minutes</a><button type="button" class="btn line" id="ccQuote">Get a quote</button></div></div>
     <details class="emsum" id="ccEm"><summary>Email me this summary</summary>
-      <form id="ccEmForm" novalidate><div class="row"><label for="emName">Full name<input id="emName" name="name" autocomplete="name"></label><label for="emEmail">Email<input id="emEmail" name="email" type="email" autocomplete="email"></label></div><label for="emMobile" style="max-width:320px">Mobile (optional)<input id="emMobile" name="mobile" type="tel" autocomplete="tel"></label><label class="consent"><input type="checkbox" id="emOk"><span>Send me this summary. I agree that RTAS may receive a copy and contact me about it, as described in the <a href="#privacy">privacy notice</a>.</span></label><div id="tsEm" class="ts"></div><p class="err" id="emErr" role="alert"></p><div class="btns"><button class="btn" type="submit" id="emSend">Email my summary</button></div></form>
+      <form id="ccEmForm" novalidate><div class="row"><label for="emName">Full name<input id="emName" name="name" autocomplete="name"></label><label for="emEmail">Email<input id="emEmail" name="email" type="email" autocomplete="email"></label></div><label for="emMobile" style="max-width:320px">Mobile (optional)<input id="emMobile" name="mobile" type="tel" autocomplete="tel"></label><label class="consent"><input type="checkbox" id="emOk"><span>Send me this summary. I agree that RTAS may receive a copy and contact me about it, as described in the <a href="#privacy">privacy notice</a>.</span></label><label class="consent"><input type="checkbox" id="emNews"><span>Also send me RTAS What's New, with a 10% welcome code.</span></label><div id="tsEm" class="ts"></div><p class="err" id="emErr" role="alert"></p><div class="btns"><button class="btn" type="submit" id="emSend">Email my summary</button></div></form>
       <p class="tip hide" id="emDone" role="status"></p>
     </details>
   </div>`;
@@ -1438,7 +1459,7 @@ async function ccEmail(e){
     rates:{sr,ir,red},asOf:d.pay,
     rows:rows.filter(r=>!r.need).slice(0,120).map(r=>[r.x.t,iso(r.x.date),r.days||0,+(r.tax||0).toFixed(2),+(r.sur||0).toFixed(2),+(r.int||0).toFixed(2),+(r.comp||0).toFixed(2),+(r.total||0).toFixed(2)])
   };
-  const fd=new FormData();fd.set('name',v('emName'));fd.set('email',v('emEmail'));fd.set('mobile',v('emMobile'));fd.set('consent','yes');fd.set('cf-turnstile-response',tok);fd.set('summary',JSON.stringify(summary));
+  const fd=new FormData();fd.set('name',v('emName'));fd.set('email',v('emEmail'));fd.set('mobile',v('emMobile'));fd.set('consent','yes');fd.set('cf-turnstile-response',tok);fd.set('summary',JSON.stringify(summary));if($('emNews').checked)fd.set('subscribe','yes');
   const b=$('emSend');b.disabled=true;b.textContent='Sending...';
   try{const r=await fetch(QUOTE_API+'/check-summary',{method:'POST',body:fd});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');
     $('ccEmForm').classList.add('hide');const dn=$('emDone');dn.classList.remove('hide');dn.innerHTML=`Sent. Check your inbox for your summary (reference <b>${esc(j.ref)}</b>). We'll also review it and may reach out.`}
@@ -1452,6 +1473,57 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang-set]'
 try{const l=localStorage.getItem('rtasLang');if(l==='tl'||l==='en')gSet(l)}catch(e){}
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
 document.querySelectorAll('.vslot').forEach(v=>{const id=ytId(GVID[v.dataset.video]||'');if(id)v.innerHTML=`<div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Video walkthrough" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p>Video walkthrough</p>`});
+// ---- Search ----
+const SX=[
+ {t:'Home',h:'#home',k:'start main rtas'},
+ {t:'All services',h:'#services',k:'services offered retainer'},
+ {t:'About us',h:'#about',k:'louie robledo cpa experience big 4 pwc ey deloitte bir registered badge'},
+ {t:'Get a quote',h:'#quote',k:'fee estimate price rates cost quotation proposal promo code discount referral'},
+ {t:'Free compliance check',h:'#compliance-check',k:'cor upload deadlines penalty penalties surcharge interest compromise late filing eopt micro small abatement 2551q 1701q 0619e 1601eq 1601c 2550q 1604e'},
+ {t:'Tax calculator: 8% or graduated',h:'#calculator',k:'8% graduated osd itemized income tax compare calculator freelancer'},
+ {t:'Tax calendar',h:'#tax-calendar',k:'deadlines due dates bir sss philhealth pag-ibig sec lgu calendar 2027'},
+ {t:'Registration guide',h:'#guide-registration',k:'register business dti bir orus lgu mayor permit barangay tin cor 1901 guide taglish'},
+ {t:'Contact us',h:'#contact',k:'email phone message contact'},
+ {t:'Book a free 30-minute consultation',h:'book',k:'meeting consult call free consultation bookings'},
+ {t:'Privacy notice',h:'#privacy',k:'data privacy personal information consent'}
+];
+S.forEach(v=>SX.push({t:v.t,h:'#'+v.id,d:v.s,k:(v.inc||[]).join(' ')+' service'}));
+document.querySelectorAll('[data-page=guide-registration] h2[id]').forEach(h=>{const en=h.querySelector('.en'),tl=h.querySelector('.tl');SX.push({t:(en||h).textContent,h:'#guide-registration',a:h.id,d:'Registration guide',k:(tl?tl.textContent:'')+' '+(h.nextElementSibling?h.nextElementSibling.textContent.slice(0,300):'')})});
+const srch=$('srch'),srchIn=$('srchIn'),srchRes=$('srchRes'),srchBtn=$('srchBtn');
+const srchOpen=o=>{srch.hidden=!o;srchBtn.setAttribute('aria-expanded',o);if(o){srchIn.focus();srchRun()}};
+srchBtn.addEventListener('click',()=>srchOpen(srch.hidden));
+const srchRun=()=>{
+  const q=srchIn.value.toLowerCase().trim();
+  if(!q){srchRes.innerHTML='<p>Try: 8%, ORUS, penalty, bookkeeping, deadlines</p>';return}
+  const words=q.split(/\s+/);
+  const hits=SX.map(x=>{const t=x.t.toLowerCase(),all=(x.t+' '+(x.d||'')+' '+(x.k||'')).toLowerCase();if(!words.every(w=>all.includes(w)))return null;return{x,sc:words.reduce((s,w)=>s+(t.includes(w)?3:1),0)}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,8);
+  srchRes.innerHTML=hits.length?hits.map((r,i)=>`<a href="${r.x.h==='book'?BOOK:r.x.h}"${r.x.h==='book'?' target="_blank" rel="noopener"':''} data-a="${r.x.a||''}" role="option"><b>${esc(r.x.t)}</b>${r.x.d?`<small>${esc(r.x.d)}</small>`:''}</a>`).join(''):'<p>No results. Try another word, or <a href="#contact" style="display:inline;padding:0;background:none;color:#e2c07f">ask us</a>.</p>';
+};
+srchIn.addEventListener('input',srchRun);
+srchIn.addEventListener('keydown',e=>{if(e.key==='Escape')srchOpen(false);if(e.key==='Enter'){const f=srchRes.querySelector('a');if(f)f.click()}});
+srchRes.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const anc=a.dataset.a;srchOpen(false);if(anc)setTimeout(()=>{const el=document.getElementById(anc);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},120)});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();srchOpen(true)}});
+// ---- Newsletter ----
+document.querySelectorAll('.subform').forEach(f=>{
+  let wid=null;const ts=f.querySelector('.ts'),er=f.querySelector('.err'),ok=f.querySelector('.tip');
+  const load=async()=>{if(wid!==null)return;try{const t=await tsLoad();wid=t.render(ts,{sitekey:TS_KEY})}catch(e){}};
+  f.addEventListener('focusin',load);
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();er.textContent='';
+    const em=f.querySelector('[name=email]').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please enter a valid email.';return}
+    if(!f.querySelector('[name=consent]').checked){er.textContent='Please tick the box to agree.';return}
+    await load();const tok=window.turnstile&&wid!==null?window.turnstile.getResponse(wid):'';
+    if(!tok){er.textContent='Please complete the security check, then press Subscribe again.';return}
+    const fd=new FormData();fd.set('email',em);fd.set('name',f.querySelector('[name=name]').value.trim());fd.set('consent','yes');fd.set('cf-turnstile-response',tok);
+    const b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+    try{const r=await fetch(QUOTE_API+'/subscribe',{method:'POST',body:fd});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');
+      f.querySelector('.subrow').classList.add('hide');f.querySelector('.consent').classList.add('hide');ts.classList.add('hide');
+      ok.classList.remove('hide');ok.innerHTML=`Almost done. We sent a confirmation link to <b>${esc(em)}</b>. Click it to get your welcome gift.`}
+    catch(err){er.textContent=err.message&&err.message!=='Error'?err.message:'Sorry, we could not subscribe you right now. Please try again later.';if(window.turnstile&&wid!==null)window.turnstile.reset(wid)}
+    finally{b.disabled=false;b.textContent='Subscribe free'}
+  });
+});
 route();
 }
 </script>
