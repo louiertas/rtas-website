@@ -1205,6 +1205,7 @@ function qApply(j){
   tip.innerHTML=`<b>We read your COR.</b> We ticked the tax returns we found. Please check them, and pick the option that describes you best.${qOther.length?` Also on your COR: ${qOther.map(esc).join(', ')}. We'll quote these separately.`:''}`;
   tip.classList.remove('hide');qGo(2);
 }
+const corWhy=j=>j.error==='reader-off'?'the COR reader is not switched on yet (API key missing in Cloudflare)':j.detail||j.why||j.error||'';
 async function qReadCor(tok){
   const f=qCorFile;if(!f||qReadFor===f)return;qReadFor=f;
   corMsg('Reading your COR... this takes a few seconds.');
@@ -1213,7 +1214,7 @@ async function qReadCor(tok){
     const r=await fetch(QUOTE_API+'/read-cor',{method:'POST',body:fd});const j=await r.json();
     if(!r.ok||!j.ok){
       const m=j.error&&!/^reader-/.test(j.error)?j.error:j.isCor===false?'This doesn\'t look like a BIR Certificate of Registration (Form 2303).':'We couldn\'t read the tax types on this file.';
-      corFail(m+' You can try a clearer copy, or continue and tick your taxes.');return;
+      corFail(m+' You can try a clearer copy, or continue and tick your taxes.'+(corWhy(j)?` (Reason: ${corWhy(j)})`:''));return;
     }
     corMsg('');qApply(j);
   }catch(err){corFail('We couldn\'t read your COR right now.')}
@@ -1315,7 +1316,7 @@ async function ccRead(tok){
   const fd=new FormData();fd.append('cor',f);fd.append('cf-turnstile-response',tok);
   try{
     const r=await fetch(QUOTE_API+'/read-cor',{method:'POST',body:fd});const j=await r.json();
-    if(!r.ok||!j.ok){ccSay('',(j.error&&!/^reader-/.test(j.error)?j.error:j.isCor===false?'This doesn\'t look like a BIR Certificate of Registration (Form 2303).':'We couldn\'t read the tax types on this file.')+' Try a clearer copy, or book a free consultation and we\'ll go through it with you.');return}
+    if(!r.ok||!j.ok){ccSay('',(j.error&&!/^reader-/.test(j.error)?j.error:j.isCor===false?'This doesn\'t look like a BIR Certificate of Registration (Form 2303).':'We couldn\'t read the tax types on this file.')+' Try a clearer copy, or book a free consultation and we\'ll go through it with you.'+(corWhy(j)?` (Reason: ${corWhy(j)})`:''));return}
     const vat=(j.forms||[]).includes('2550Q');
     ccData={type:j.type||'sole',forms:j.forms,other:j.other||[],regDate:j.regDate||'',eight:j.eight===true?'yes':j.eight===false?'no':'unsure',cls:vat?'small':'micro',pay:iso(today)};
     ccSt={};ccSay();ccRender();$('ccOut').scrollIntoView({behavior:'smooth',block:'start'});
