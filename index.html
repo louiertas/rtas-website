@@ -281,8 +281,8 @@ footer a:hover{color:var(--pill)}
 .toc button{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:0}
 .toc button:hover,.toc button:focus-visible{border-color:var(--gold)}
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.paths div{border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.paths span{font-size:14.5px;color:var(--soft)}.paths em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--goldink);margin-top:auto}
+.paths>div{border:1px solid var(--line);border-radius:6px;padding:16px}.paths>div>div{display:flex;flex-direction:column;gap:6px}
+.paths span{font-size:14.5px;color:var(--soft)}.paths b{display:block}.paths em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--goldink);margin-top:auto}
 @media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
 .nums{padding-left:22px;display:grid;gap:8px;margin:10px 0 14px}
 .mini{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
@@ -322,6 +322,16 @@ footer a:hover{color:var(--pill)}
 .pentot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 6px;padding:14px 16px;border-radius:6px;background:#272a33;color:#fff}.pentot b{font-size:clamp(22px,3vw,28px);color:#e2c07f}.pentot small{color:#d3d1c7}
 .caveat{font-size:13.5px;color:var(--soft);margin:22px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.caveat.sm{margin-top:12px}
 .emsum{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));padding-top:12px}.emsum summary{cursor:pointer;font-weight:700;color:var(--goldink)}.emsum form{margin-top:12px}
+.glang[data-lang=en] .tl,.glang[data-lang=tl] .en{display:none!important}
+.langbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--tint)}
+.langsw button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--soft);padding:6px 14px;border-radius:99px;cursor:pointer;min-height:0}
+.langsw button[aria-pressed=true]{background:var(--pill);color:#221a0c}
+.src{font-size:13px;color:var(--soft);margin:10px 0 0}.src a{color:var(--goldink)}
+.rnote{font-size:15px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--tint);border-radius:6px;padding:10px 14px;margin:12px 0}.rnote b{color:var(--goldink)}
+.gfig{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}.gfig svg{width:100%;height:auto;display:block}.gfig figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.vslot:empty{display:none}.vslot{margin:14px 0}.vslot .vwrap{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}.vslot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vslot p{font-size:13px;color:var(--soft);margin:6px 0 0}
+.srclist{margin:6px 0 10px;padding-left:20px;display:grid;gap:4px}.srclist a{color:var(--goldink)}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
 :root[data-theme=dark] .err{color:#ff8a80}
@@ -619,194 +629,130 @@ footer a:hover{color:var(--pill)}
   </div>
 </section>
 
-<section data-page="guide-registration">
+<section data-page="guide-registration" class="glang" data-lang="en">
   <div class="crumbs" data-crumbs="Registration guide"></div>
-  <div class="hero" data-scene><div class="txt"><h1>Paano mag-register ng negosyo: DTI, LGU at BIR</h1><p>Step-by-step na gabay para sa freelancers, professionals, sole proprietors at online sellers. Updated December 2026, kasama ang mga bagong patakaran ng BIR.</p></div></div>
+  <div class="hero" data-scene><div class="txt"><div class="en"><h1>How to register your business: DTI, LGU and BIR</h1><p>A step-by-step guide for freelancers, professionals, sole proprietors and online sellers. Updated December 2026 with the latest BIR rules.</p></div><div class="tl"><h1>Paano mag-register ng negosyo: DTI, LGU at BIR</h1><p>Step-by-step na gabay para sa freelancers, professionals, sole proprietors at online sellers. Updated December 2026, kasama ang mga bagong patakaran ng BIR.</p></div></div></div>
   <div class="sec svcgrid guide">
     <article class="panel">
-      <p class="eyebrow">RTAS Small Business Guide · Chapter 1</p>
-      <div class="toc" role="navigation" aria-label="Sa guide na ito">
-        <b>Sa guide na ito</b>
-        <button type="button" data-to="g-who">Alin ka dito?</button>
-        <button type="button" data-to="g-before">Bago ka magsimula</button>
-        <button type="button" data-to="g-dti">1. DTI</button>
-        <button type="button" data-to="g-lgu">2. Barangay at mayor's permit</button>
-        <button type="button" data-to="g-bir">3. BIR (ORUS)</button>
-        <button type="button" data-to="g-inv">4. Invoices</button>
-        <button type="button" data-to="g-books">5. Books of accounts</button>
-        <button type="button" data-to="g-tax">6. 8% o graduated</button>
-        <button type="button" data-to="g-display">7. I-display ang COR</button>
-        <button type="button" data-to="g-online">Online sellers</button>
-        <button type="button" data-to="g-free">Freelancers at professionals</button>
-        <button type="button" data-to="g-cost">Magkano lahat?</button>
-        <button type="button" data-to="g-after">Pagkatapos mag-register</button>
-        <button type="button" data-to="g-mistakes">Madalas na pagkakamali</button>
-        <button type="button" data-to="g-check">Checklist</button>
-      </div>
-
-      <h2 id="g-who">Alin ka dito?</h2>
-      <p>Iba-iba ang dadaanan depende sa klase ng negosyo mo. Hanapin kung alin ka, tapos sundan ang mga hakbang sa ibaba.</p>
-      <div class="paths">
-        <div><b>Freelancer o professional</b><span>Writer, designer, VA, consultant, doctor, lawyer, content creator. Sarili mong pangalan ang gamit mo.</span><em>Dadaanan: LGU (kung hinihingi ng city mo) → BIR</em></div>
-        <div><b>Sole proprietor</b><span>Tindahan, café, salon, catering, o anumang negosyo na may business name at ikaw lang ang may-ari.</span><em>Dadaanan: DTI → Barangay → Mayor's permit → BIR</em></div>
-        <div><b>Online seller</b><span>Nagbebenta sa Shopee, Lazada, TikTok Shop, Facebook o sariling website.</span><em>Dadaanan: DTI (kung may business name) → Barangay → Mayor's permit → BIR → requirements ng platform</em></div>
-      </div>
-      <p class="tip" style="margin-top:14px">OPC o corporation ang balak mo? Iba ang proseso nito (SEC muna bago BIR). <a href="#quote">Humingi ng quote</a> o <a data-book>mag-book ng meeting</a> para matulungan ka namin.</p>
-
-      <h2 id="g-before">Bago ka magsimula</h2>
-      <ul class="ticks">
-        <li><b>TIN.</b> Kung may TIN ka na (halimbawa, mula sa dati mong trabaho), <b>iyon pa rin ang gagamitin mo.</b> Bawal magkaroon ng dalawang TIN.</li>
-        <li><b>Valid government ID</b> na may pangalan, address at birthday. Kung walang address ang ID mo, maghanda ng proof of address na nakapangalan sa iyo.</li>
-        <li><b>Business address.</b> Dito nakadepende kung saang RDO (Revenue District Office) ka mapupunta. Kung sa bahay ka nagtatrabaho, ang bahay mo ang address.</li>
-        <li><b>Email address</b> na palagi mong binubuksan. Dito darating ang mga update mula sa BIR at DTI.</li>
-        <li><b>Business name</b> (kung gagamit ka). Maghanda ng 2 o 3 options kung sakaling may kapareho na.</li>
-        <li><b>Budget</b> para sa DTI, LGU fees, invoices at books. Tingnan ang <button type="button" class="linkbtn" data-to="g-cost">listahan ng gastos</button>.</li>
-      </ul>
-
-      <h2 id="g-dti">Hakbang 1: I-register ang business name sa DTI</h2>
-      <p><b>Para kanino:</b> sole proprietors at online sellers na gagamit ng business name (halimbawa, "Juan's Kakanin"). Kung freelancer ka at sarili mong pangalan ang gamit mo, puwede mo nang laktawan ito.</p>
-      <ol class="nums">
-        <li>Pumunta sa <b>bnrs.dti.gov.ph</b> at piliin ang New Registration.</li>
-        <li>I-check kung available ang business name na gusto mo.</li>
-        <li>Piliin ang <b>territorial scope</b>, ibig sabihin kung saan protektado ang pangalan mo: barangay, city/municipality, regional o national.</li>
-        <li>Bayaran ang fee online, tapos i-download ang Certificate of Business Name Registration.</li>
-      </ol>
-      <table class="mini"><thead><tr><th>Scope</th><th>Fee</th></tr></thead><tbody><tr><td>Barangay</td><td>₱200</td></tr><tr><td>City o municipality</td><td>₱500</td></tr><tr><td>Regional</td><td>₱1,000</td></tr><tr><td>National</td><td>₱2,000</td></tr></tbody></table>
-      <p class="note">Plus ₱30 documentary stamp tax sa lahat ng scope. Valid ang certificate nang 5 taon.</p>
-      <p class="tip">Tip: Kung isang lugar lang ang tindahan mo, sapat na ang barangay o city scope. Kung online ka at may buyers sa buong bansa, isipin ang national scope para walang ibang makagamit ng pangalan mo.</p>
-
-      <h2 id="g-lgu">Hakbang 2: Barangay clearance at mayor's permit</h2>
-      <p>Ang LGU (city o municipality) ang nagbibigay ng permit para makapag-operate ka sa lugar nila. Iba-iba ang requirements at fees bawat city, kaya tumawag o bumisita muna sa Business Permits and Licensing Office (BPLO) ninyo.</p>
-      <ol class="nums">
-        <li><b>Barangay clearance</b> mula sa barangay kung saan nakatayo ang negosyo.</li>
-        <li><b>Mayor's permit o business permit</b> mula sa city hall. Kadalasang hinihingi: DTI certificate, barangay clearance, valid ID, contract of lease o titulo ng lugar, cedula, at minsan fire safety inspection.</li>
-      </ol>
-      <p class="tip">Tandaan: Taon-taon nire-renew ang mayor's permit, kadalasan bago mag-January 20. May multa kapag late.</p>
-      <p class="note">Freelancers at professionals: may mga city na humihingi ng business o occupational permit kahit sa bahay ka lang nagtatrabaho. Ang mga PRC-licensed professionals ay karaniwang kumukuha rin ng Professional Tax Receipt (PTR) sa city hall.</p>
-
-      <h2 id="g-bir">Hakbang 3: Mag-register sa BIR gamit ang ORUS</h2>
-      <p>Ito ang pinakaimportanteng hakbang. Ayon sa BIR, dapat kang naka-register <b>bago o sa mismong araw na magsimula ang negosyo mo.</b> Ang form na gagamitin ng freelancers, professionals at sole proprietors ay <b>BIR Form 1901</b>.</p>
-      <h3>Mga kailangan</h3>
-      <ul class="ticks">
-        <li>Government ID na may address, o proof of address na nakapangalan sa iyo</li>
-        <li>PRC ID, kung PRC-licensed professional ka</li>
-        <li>DTI certificate, kung may business name ka</li>
-        <li>Plano para sa invoices: bibili ng BIR Printed Invoices, o magpapagawa sa BIR-accredited printer (tingnan ang Hakbang 4)</li>
-        <li>₱30 documentary stamp tax para sa Certificate of Registration (COR)</li>
-      </ul>
-      <h3>Online na proseso sa ORUS</h3>
-      <ol class="nums">
-        <li>Pumunta sa <b>orus.bir.gov.ph</b>, gumawa ng account, at i-verify ang email mo.</li>
-        <li>Piliin ang registration para sa self-employed (Form 1901). Kung may TIN ka na, ilagay ito. Huwag nang kumuha ng bago.</li>
-        <li>Punan ang details ng negosyo: address, line of business, at kung VAT o non-VAT ka. Non-VAT ang karamihan ng nagsisimula, dahil VAT lang ang required kapag lumampas sa ₱3 million ang benta sa loob ng 12 buwan.</li>
-        <li>I-upload ang mga dokumento at isang <b>selfie na hawak ang ID mo</b>.</li>
-        <li>Hintayin ang approval ng RDO, at bayaran online ang ₱30 DST.</li>
-        <li>I-download at i-print ang <b>COR (BIR Form 2303)</b>. Nakalista dito ang lahat ng tax returns na kailangan mong i-file.</li>
-      </ol>
-      <p class="tip">Magandang balita: Wala nang ₱500 annual registration fee. Tinanggal ito ng Ease of Paying Taxes (EOPT) Act simula 2024, kaya ₱30 DST na lang ang babayaran mo sa BIR registration.</p>
-      <p class="note">Puwede pa ring mag-register nang personal sa RDO. Dalawang original copy ng Form 1901 ang dadalhin mo, kasama ang mga dokumento sa itaas.</p>
-
-      <h2 id="g-inv">Hakbang 4: Kumuha ng invoices</h2>
-      <p>Simula ng EOPT Act, <b>invoice na ang ibinibigay sa bawat benta</b>, goods man o services. Wala nang "official receipt" bilang pangunahing dokumento. Dalawa ang paraan para magkaroon ng invoices:</p>
-      <ul class="ticks">
-        <li><b>BIR Printed Invoices (BPI):</b> binibili sa BIR. Mabilis at mura, bagay sa maliliit na negosyo na nagsisimula pa lang.</li>
-        <li><b>Sariling invoices:</b> ipapagawa sa BIR-accredited printer, na may Authority to Print (ATP). Puwede mong ilagay ang logo at design mo.</li>
-      </ul>
-      <p class="tip">Bago ngayong 2026: Kung may creditable withholding tax ang benta mo (halimbawa, may kaltas na 5% o 10% ang corporate client mo), dapat nang nakahiwalay na linya sa invoice ang halaga ng withholding tax. Ito ang RR 6-2026, epektibo simula October 16, 2026. Kung may luma kang invoices, may transitory rule ang BIR, kaya kausapin muna kami bago gamitin ang mga ito.</p>
-
-      <h2 id="g-books">Hakbang 5: I-register ang books of accounts</h2>
-      <p>Lahat ng negosyo ay kailangang may books of accounts: ang record ng benta, gastos at iba pang transaksyon mo. Bilang bagong registrant, puwede kang pumili ng:</p>
-      <ul class="ticks">
-        <li><b>Manual books:</b> mga journal at ledger na sinusulatan mo. Ire-register sa ORUS, at ididikit ang QR stamp sa unang pahina.</li>
-        <li><b>Loose-leaf books:</b> ginagawa sa computer (halimbawa, Excel), ipi-print, at ipapa-bind sa katapusan ng taon. Kailangan muna ng Permit to Use bago gamitin. Ire-register sa ORUS sa loob ng 15 araw pagkatapos ng taon.</li>
-        <li><b>Computerized books:</b> gamit ang accounting system. Kailangan muna ng Acknowledgment Certificate mula sa BIR.</li>
-      </ul>
-      <p class="note">Freelancer o maliit na negosyo? Karaniwang sapat na ang journal at ledger. Kung VAT-registered ka o malaki ang volume, mas praktikal ang loose-leaf o computerized.</p>
-
-      <h2 id="g-tax">Hakbang 6: Piliin ang tax option mo, 8% o graduated</h2>
-      <p>Kung non-VAT ka at hindi lalampas sa ₱3 million ang gross sales mo, puwede kang pumili:</p>
-      <ul class="ticks">
-        <li><b>8% income tax:</b> isang flat rate sa gross sales o receipts na lampas ₱250,000. Wala nang hiwalay na 3% percentage tax. Simple at madalas mas mababa para sa may maliit na gastos.</li>
-        <li><b>Graduated rates (0% hanggang 35%):</b> base sa net income, kasama ang 3% percentage tax. Mas bagay kung malaki ang gastos ng negosyo mo.</li>
-      </ul>
-      <p>Pinipili ang 8% sa registration mismo, o sa unang quarterly return ng taon. Kapag hindi ka pumili, graduated rates ang default.</p>
-      <div class="btns" style="margin-top:12px"><a class="btn line" href="#calculator">Subukan ang tax calculator</a></div>
-
-      <h2 id="g-display">Hakbang 7: I-display ang COR mo</h2>
-      <p>Idikit ang COR sa lugar kung saan madaling makita ng customers, gaya ng cashier o reception. Para sa online businesses, ang BIR Registration Seal Badge (RMC 38-2026) ang katumbas nito online. Tingnan ang <button type="button" class="linkbtn" data-to="g-online">section para sa online sellers</button>.</p>
-
-      <h2 id="g-online">Para sa online sellers</h2>
-      <ul class="ticks">
-        <li><b>Dapat registered ka bago magbenta.</b> Hindi na pinapayagan ng mga e-marketplace ang mga seller na hindi naka-register sa BIR (RR 16-2023).</li>
-        <li><b>Withholding tax ng platform.</b> Kapag lumampas sa ₱500,000 ang taunang remittance sa iyo, magkakaltas ang platform o e-wallet ng 1% sa kalahati ng gross remittance (0.5% ng benta). Puwede mo itong ibawas sa income tax mo, kaya itabi ang mga certificate (BIR Form 2307).</li>
-        <li><b>Sworn declaration.</b> Kung hindi lalampas sa ₱500,000 ang inaasahan mong remittance, magsumite sa platform ng sworn declaration na na-receive ng BIR, para hindi ka makaltasan.</li>
-        <li><b>BIR Registration Seal Badge.</b> Nakukuha ito sa ORUS at ipinapakita sa online store o page mo. <b>Sinuspinde muna ng BIR ang mandatory display</b> (RMC 113-2026), pero puwede mo pa rin itong ipakita para makita ng buyers na legit ka.</li>
-        <li><b>E-invoicing.</b> Ang mga negosyong nagbebenta online na <b>hindi micro taxpayer</b> (₱3 million pataas ang benta kada taon) ay kailangang mag-issue ng electronic invoices simula December 31, 2026. Exempted ang micro taxpayers.</li>
-      </ul>
-
-      <h2 id="g-free">Para sa freelancers at professionals</h2>
-      <ul class="ticks">
-        <li><b>Hindi kailangan ng DTI</b> kung sarili mong pangalan ang gamit mo sa trabaho at invoices.</li>
-        <li><b>May trabaho ka rin?</b> Mixed-income earner ka. Gamitin ang TIN mula sa employer mo, at i-register ang freelance work mo gamit ang Form 1901.</li>
-        <li><b>Foreign clients</b> (Upwork, Fiverr, direct clients sa abroad): kailangan mo pa ring mag-register at mag-file. Income mo pa rin ito kahit sa ibang bansa galing ang bayad.</li>
-        <li><b>Corporate clients sa Pilipinas</b> ay karaniwang nagkakaltas ng 5% o 10% na withholding tax at nagbibigay ng BIR Form 2307. Itabi ang lahat ng 2307, dahil ibinabawas ito sa income tax mo.</li>
-        <li><b>Content creators at influencers</b> ay itinuturing ng BIR na self-employed, kaya pareho ang proseso.</li>
-      </ul>
-
-      <h2 id="g-cost">Magkano lahat?</h2>
-      <table class="mini"><thead><tr><th>Item</th><th>Gastos</th></tr></thead><tbody>
-        <tr><td>DTI business name</td><td>₱230 hanggang ₱2,030, kasama ang DST</td></tr>
-        <tr><td>Barangay clearance at mayor's permit</td><td>Iba-iba bawat LGU, depende sa negosyo at capital</td></tr>
-        <tr><td>BIR registration</td><td>₱0, plus ₱30 DST sa COR</td></tr>
-        <tr><td>Invoices</td><td>Presyo ng BIR Printed Invoices o ng accredited printer</td></tr>
-        <tr><td>Books of accounts</td><td>Presyo ng journal at ledger, o ng printing at binding ng loose-leaf</td></tr>
-      </tbody></table>
-      <p class="note">Hindi pa kasama ang professional fees kung magpapatulong ka sa isang accountant.</p>
-
-      <h2 id="g-after">Pagkatapos mag-register: ano ang ifa-file mo?</h2>
-      <p>Nakalista sa COR mo ang eksaktong tax returns mo. Para sa karaniwang non-VAT na freelancer o sole proprietor:</p>
-      <table class="mini"><thead><tr><th>Return</th><th>Kailan</th></tr></thead><tbody>
-        <tr><td>2551Q percentage tax (hindi kasama kung 8% ka)</td><td>Kada quarter</td></tr>
-        <tr><td>1701Q quarterly income tax</td><td>Kada quarter</td></tr>
-        <tr><td>1701 o 1701A annual income tax</td><td>April 15 kada taon</td></tr>
-        <tr><td>0619E / 1601EQ, 1601C at iba pa</td><td>Kung nakalista sa COR, halimbawa kung may empleyado ka o nagbabayad ng renta</td></tr>
-      </tbody></table>
-      <p class="tip">Kailangan mong mag-file kahit walang benta sa isang quarter. "No operations" o zero ang ilalagay, pero dapat pa ring i-file.</p>
-      <div class="btns" style="margin-top:12px"><a class="btn line" href="#tax-calendar">Tingnan ang tax calendar</a></div>
-
-      <h2 id="g-mistakes">Mga madalas na pagkakamali</h2>
-      <ul class="ticks">
-        <li>Kumuha ng bagong TIN kahit may TIN na mula sa dating trabaho</li>
-        <li>Nagsimulang magbenta o tumanggap ng bayad bago ma-register sa BIR</li>
-        <li>Hindi nag-file dahil "wala namang benta"</li>
-        <li>Hindi nakapili ng 8% sa tamang panahon, kaya napunta sa graduated rates</li>
-        <li>Hindi na-renew ang mayor's permit tuwing January</li>
-        <li>Hindi nag-issue ng invoice sa bawat benta, kasama ang cash at GCash</li>
-        <li>Itinapon o nawala ang mga BIR Form 2307 mula sa clients o platforms</li>
-      </ul>
-
-      <h2 id="g-check">Checklist</h2>
-      <ul class="checklist">
-        <li><label><input type="checkbox"> DTI business name (kung kailangan)</label></li>
-        <li><label><input type="checkbox"> Barangay clearance</label></li>
-        <li><label><input type="checkbox"> Mayor's permit o business permit</label></li>
-        <li><label><input type="checkbox"> BIR registration sa ORUS at COR (Form 2303)</label></li>
-        <li><label><input type="checkbox"> Invoices: BIR Printed Invoices o ATP</label></li>
-        <li><label><input type="checkbox"> Books of accounts na naka-register sa ORUS</label></li>
-        <li><label><input type="checkbox"> Napiling tax option: 8% o graduated</label></li>
-        <li><label><input type="checkbox"> Naka-display ang COR, o ang seal badge kung online</label></li>
-        <li><label><input type="checkbox"> Naka-save sa calendar ang filing deadlines</label></li>
-      </ul>
-
-      <div class="panel gold" style="margin-top:28px"><h3 style="margin-bottom:6px">Ayaw mo nang mag-abala?</h3><p style="margin:0 0 14px">Kami na ang bahala sa buong registration: DTI, LGU, BIR, invoices at books. Para sa sole proprietors, nagsisimula ang aming fee sa ₱7,500.</p><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book>Book a free consultation</a></div></div>
-
-      <h3 style="margin-top:28px">Sources</h3>
-      <p class="note">BIR Checklist of Documentary Requirements for self-employed individuals (Form 1901); BIR ORUS (orus.bir.gov.ph); DTI Business Name Registration System (bnrs.dti.gov.ph); Republic Act No. 11976 (EOPT Act) and RR 7-2024 as amended by RR 11-2024 and RR 6-2026; RMC 65-2025 and RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 and RMC 113-2026 (Registration Seal Badge); RR 11-2025 as amended by RR 26-2025, and RMC 98-2026 (e-invoicing).</p>
-      <p class="note" style="margin-top:10px">Ang guide na ito ay pangkalahatang impormasyon lamang, updated December 2026. Hindi ito kapalit ng professional advice para sa sitwasyon mo. Puwedeng magbago ang mga patakaran ng BIR, DTI at LGU, kaya i-check ang pinakabagong issuances o kumonsulta sa amin.</p>
+      <div class="langbar"><p class="eyebrow" style="margin:0">RTAS Small Business Guide · Chapter 1</p><div class="langsw" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">English</button><button type="button" data-lang-set="tl" aria-pressed="false">Taglish</button></div></div>
+      <div class="toc" role="navigation" aria-label="In this guide"><b><span class="en">In this guide</span><span class="tl">Sa guide na ito</span></b><button type="button" data-to="g-who"><span class="en">Which one are you?</span><span class="tl">Alin ka dito?</span></button><button type="button" data-to="g-before"><span class="en">Before you start</span><span class="tl">Bago ka magsimula</span></button><button type="button" data-to="g-dti"><span class="en">1. DTI</span><span class="tl">1. DTI</span></button><button type="button" data-to="g-lgu"><span class="en">2. Barangay and mayor's permit</span><span class="tl">2. Barangay at mayor's permit</span></button><button type="button" data-to="g-bir"><span class="en">3. BIR (ORUS)</span><span class="tl">3. BIR (ORUS)</span></button><button type="button" data-to="g-inv"><span class="en">4. Invoices</span><span class="tl">4. Invoices</span></button><button type="button" data-to="g-books"><span class="en">5. Books of accounts</span><span class="tl">5. Books of accounts</span></button><button type="button" data-to="g-tax"><span class="en">6. 8% or graduated</span><span class="tl">6. 8% o graduated</span></button><button type="button" data-to="g-display"><span class="en">7. Display your COR</span><span class="tl">7. I-display ang COR</span></button><button type="button" data-to="g-online"><span class="en">Online sellers</span><span class="tl">Online sellers</span></button><button type="button" data-to="g-free"><span class="en">Freelancers and professionals</span><span class="tl">Freelancers at professionals</span></button><button type="button" data-to="g-cost"><span class="en">How much it costs</span><span class="tl">Magkano lahat?</span></button><button type="button" data-to="g-after"><span class="en">After you register</span><span class="tl">Pagkatapos mag-register</span></button><button type="button" data-to="g-mistakes"><span class="en">Common mistakes</span><span class="tl">Madalas na pagkakamali</span></button><button type="button" data-to="g-check"><span class="en">Checklist</span><span class="tl">Checklist</span></button></div>
+<h2 id="g-who"><span class="en">Which one are you?</span><span class="tl">Alin ka dito?</span></h2>
+<div class="en"><p>Your route depends on the kind of business you have. Find yours, then follow the steps below.</p></div><div class="tl"><p>Iba-iba ang dadaanan depende sa klase ng negosyo mo. Hanapin kung alin ka, tapos sundan ang mga hakbang sa ibaba.</p></div>
+<figure class="gfig"><svg viewBox="0 0 720 250" role="img" aria-labelledby="rtT rtD"><title id="rtT">Registration routes</title><desc id="rtD">Freelancers go to the LGU if required, then BIR. Sole proprietors go to DTI, barangay, mayor's permit, then BIR. Online sellers follow the sole proprietor route, then meet platform requirements.</desc>
+<style>.rb{fill:var(--card);stroke:var(--line);stroke-width:1.5}.rg{fill:var(--tint);stroke:var(--gold);stroke-width:1.5}.rt{fill:var(--ink);font:600 13px Manrope,sans-serif}.rl{fill:var(--goldink);font:800 13px Manrope,sans-serif}.ra{stroke:var(--soft);stroke-width:1.6;fill:none;marker-end:url(#ah)}</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--soft)"/></marker></defs>
+<text class="rl" x="10" y="44">Freelancer</text>
+<rect class="rb" x="150" y="22" width="170" height="36" rx="6"/><text class="rt" x="235" y="45" text-anchor="middle">LGU (if required)</text>
+<rect class="rg" x="560" y="22" width="150" height="36" rx="6"/><text class="rt" x="635" y="45" text-anchor="middle">BIR (ORUS)</text>
+<path class="ra" d="M322 40H556"/>
+<text class="rl" x="10" y="124">Sole proprietor</text>
+<rect class="rb" x="150" y="102" width="110" height="36" rx="6"/><text class="rt" x="205" y="125" text-anchor="middle">DTI</text>
+<rect class="rb" x="285" y="102" width="110" height="36" rx="6"/><text class="rt" x="340" y="125" text-anchor="middle">Barangay</text>
+<rect class="rb" x="420" y="102" width="120" height="36" rx="6"/><text class="rt" x="480" y="125" text-anchor="middle">Mayor's permit</text>
+<rect class="rg" x="560" y="102" width="150" height="36" rx="6"/><text class="rt" x="635" y="125" text-anchor="middle">BIR (ORUS)</text>
+<path class="ra" d="M262 120H281M397 120H416M542 120H556"/>
+<text class="rl" x="10" y="204">Online seller</text>
+<rect class="rb" x="150" y="182" width="390" height="36" rx="6"/><text class="rt" x="345" y="205" text-anchor="middle">Same as sole proprietor, then BIR</text>
+<rect class="rg" x="560" y="182" width="150" height="36" rx="6"/><text class="rt" x="635" y="205" text-anchor="middle">Platform requirements</text>
+<path class="ra" d="M542 200H556"/>
+</svg><figcaption>Figure 1. Which offices you go through, in order.</figcaption></figure>
+<div class="paths"><div><div class="en"><b>Freelancer or professional</b><span>Writer, designer, VA, consultant, doctor, lawyer or content creator, working under your own name.</span></div><div class="tl"><b>Freelancer o professional</b><span>Writer, designer, VA, consultant, doctor, lawyer, content creator. Sarili mong pangalan ang gamit mo.</span></div></div><div><div class="en"><b>Sole proprietor</b><span>A store, café, salon, catering or any business with a business name and one owner.</span></div><div class="tl"><b>Sole proprietor</b><span>Tindahan, café, salon, catering, o anumang negosyo na may business name at ikaw lang ang may-ari.</span></div></div><div><div class="en"><b>Online seller</b><span>Selling on Shopee, Lazada, TikTok Shop, Facebook or your own website.</span></div><div class="tl"><b>Online seller</b><span>Nagbebenta sa Shopee, Lazada, TikTok Shop, Facebook o sariling website.</span></div></div></div>
+<p class="rnote"><b>RTAS note:</b> <span class="en">Planning an OPC or corporation? That route starts with the SEC before the BIR. <a href="#quote">Get a quote</a> or <a data-book>book a meeting</a> and we'll guide you.</span><span class="tl">OPC o corporation ang balak mo? SEC muna bago BIR ang proseso nito. <a href="#quote">Humingi ng quote</a> o <a data-book>mag-book ng meeting</a> para matulungan ka namin.</span></p>
+<h2 id="g-before"><span class="en">Before you start</span><span class="tl">Bago ka magsimula</span></h2>
+<div class="en"><ul class="ticks">
+<li><b>Your TIN.</b> If you already have one, for example from a previous job, <b>keep using it.</b> Having two TINs is not allowed.</li>
+<li><b>A valid government ID</b> showing your name, address and birthday. If it has no address, prepare a proof of address in your name.</li>
+<li><b>Your business address.</b> It decides which Revenue District Office (RDO) you belong to. If you work from home, your home is your business address.</li>
+<li><b>An email address</b> you check often. BIR and DTI updates are sent there.</li>
+<li><b>A business name</b>, if you will use one. Prepare two or three options in case your first choice is taken.</li>
+<li><b>A budget</b> for DTI, LGU fees, invoices and books. See <button type="button" class="linkbtn" data-to="g-cost">how much it costs</button>.</li></ul></div><div class="tl"><ul class="ticks">
+<li><b>TIN.</b> Kung may TIN ka na (halimbawa, mula sa dati mong trabaho), <b>iyon pa rin ang gagamitin mo.</b> Bawal magkaroon ng dalawang TIN.</li>
+<li><b>Valid government ID</b> na may pangalan, address at birthday. Kung walang address ang ID mo, maghanda ng proof of address na nakapangalan sa iyo.</li>
+<li><b>Business address.</b> Dito nakadepende kung saang RDO (Revenue District Office) ka mapupunta. Kung sa bahay ka nagtatrabaho, ang bahay mo ang address.</li>
+<li><b>Email address</b> na palagi mong binubuksan. Dito darating ang mga update mula sa BIR at DTI.</li>
+<li><b>Business name</b> (kung gagamit ka). Maghanda ng 2 o 3 options kung sakaling may kapareho na.</li>
+<li><b>Budget</b> para sa DTI, LGU fees, invoices at books. Tingnan ang <button type="button" class="linkbtn" data-to="g-cost">listahan ng gastos</button>.</li></ul></div>
+<h2 id="g-dti"><span class="en">Step 1: Register your business name with the DTI</span><span class="tl">Hakbang 1: I-register ang business name sa DTI</span></h2>
+<div class="en"><p><b>Who needs this:</b> sole proprietors and online sellers who use a business name, for example "Juan's Kakanin". Freelancers working under their own name can skip this step.</p><ol class="nums"><li>Go to <a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">bnrs.dti.gov.ph</a> and choose New Registration.</li><li>Check that the business name you want is available.</li><li>Choose the <b>territorial scope</b>, meaning where your name is protected: barangay, city or municipality, regional, or national.</li><li>Pay online, then download your Certificate of Business Name Registration.</li></ol></div><div class="tl"><p><b>Para kanino:</b> sole proprietors at online sellers na gagamit ng business name (halimbawa, "Juan's Kakanin"). Kung freelancer ka at sarili mong pangalan ang gamit mo, puwede mo nang laktawan ito.</p><ol class="nums"><li>Pumunta sa <a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">bnrs.dti.gov.ph</a> at piliin ang New Registration.</li><li>I-check kung available ang business name na gusto mo.</li><li>Piliin ang <b>territorial scope</b>, ibig sabihin kung saan protektado ang pangalan mo: barangay, city/municipality, regional o national.</li><li>Bayaran ang fee online, tapos i-download ang Certificate of Business Name Registration.</li></ol></div>
+<table class="mini"><thead><tr><th>Scope</th><th>Fee</th></tr></thead><tbody><tr><td>Barangay</td><td>₱200</td></tr><tr><td>City / municipality</td><td>₱500</td></tr><tr><td>Regional</td><td>₱1,000</td></tr><tr><td>National</td><td>₱2,000</td></tr></tbody></table>
+<div class="en"><p class="note">Add ₱30 documentary stamp tax for any scope. The certificate is valid for 5 years.</p></div><div class="tl"><p class="note">Plus ₱30 documentary stamp tax sa lahat ng scope. Valid ang certificate nang 5 taon.</p></div>
+<p class="rnote"><b>RTAS note:</b> <span class="en">If your shop serves one area, a barangay or city scope is usually enough. If you sell online nationwide, consider national scope so no one else can register your name.</span><span class="tl">Kung isang lugar lang ang tindahan mo, sapat na ang barangay o city scope. Kung online ka at may buyers sa buong bansa, isipin ang national scope para walang ibang makagamit ng pangalan mo.</span></p>
+<div class="vslot" data-video="dti"></div>
+<p class="src">Sources: <a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">DTI Business Name Registration System</a></p>
+<h2 id="g-lgu"><span class="en">Step 2: Barangay clearance and mayor's permit</span><span class="tl">Hakbang 2: Barangay clearance at mayor's permit</span></h2>
+<div class="en"><p>Your city or municipality (LGU) issues the permit that lets you operate in its area. Requirements and fees differ per LGU, so call or visit your Business Permits and Licensing Office (BPLO) first, or check if your LGU accepts online applications through the Philippine Business Hub.</p><ol class="nums"><li><b>Barangay clearance</b> from the barangay where the business is located.</li><li><b>Mayor's or business permit</b> from city hall. Commonly asked: DTI certificate, barangay clearance, valid ID, lease contract or proof of ownership of the place, community tax certificate (cedula), and sometimes a fire safety inspection.</li></ol></div><div class="tl"><p>Ang LGU (city o municipality) ang nagbibigay ng permit para makapag-operate ka sa lugar nila. Iba-iba ang requirements at fees bawat LGU, kaya tumawag o bumisita muna sa Business Permits and Licensing Office (BPLO) ninyo, o tingnan kung tumatanggap ng online application ang LGU mo sa Philippine Business Hub.</p><ol class="nums"><li><b>Barangay clearance</b> mula sa barangay kung saan nakatayo ang negosyo.</li><li><b>Mayor's permit o business permit</b> mula sa city hall. Kadalasang hinihingi: DTI certificate, barangay clearance, valid ID, contract of lease o titulo ng lugar, cedula, at minsan fire safety inspection.</li></ol></div>
+<p class="rnote"><b>RTAS note:</b> <span class="en">The mayor's permit is renewed every year, usually by January 20. Late renewal carries penalties.</span><span class="tl">Taon-taon nire-renew ang mayor's permit, kadalasan bago mag-January 20. May multa kapag late.</span></p>
+<div class="en"><p class="note">Freelancers and professionals: some cities require a business or occupational permit even if you work from home. PRC-licensed professionals usually also get a Professional Tax Receipt (PTR) from city hall.</p></div><div class="tl"><p class="note">Freelancers at professionals: may mga city na humihingi ng business o occupational permit kahit sa bahay ka lang nagtatrabaho. Ang mga PRC-licensed professionals ay karaniwang kumukuha rin ng Professional Tax Receipt (PTR) sa city hall.</p></div>
+<div class="vslot" data-video="lgu"></div>
+<p class="src">Sources: <a href="https://business.gov.ph/" target="_blank" rel="noopener">Philippine Business Hub</a> · your city or municipal Business Permits and Licensing Office (BPLO)</p>
+<h2 id="g-bir"><span class="en">Step 3: Register with the BIR through ORUS</span><span class="tl">Hakbang 3: Mag-register sa BIR gamit ang ORUS</span></h2>
+<div class="en"><p>This is the most important step. The BIR requires you to register <b>on or before the day your business starts.</b> Freelancers, professionals and sole proprietors use <b>BIR Form 1901</b>.</p><h3>What you need</h3><ul class="ticks"><li>A government ID with your address, or proof of address in your name</li><li>Your PRC ID, if you are a PRC-licensed professional</li><li>Your DTI certificate, if you use a business name</li><li>A plan for invoices: buy BIR Printed Invoices, or have them printed by a BIR-accredited printer (see Step 4)</li><li>₱30 documentary stamp tax for your Certificate of Registration (COR)</li></ul><h3>Registering online through ORUS</h3><ol class="nums"><li>Go to <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">orus.bir.gov.ph</a>, create an account and verify your email.</li><li>Choose registration as an individual (Form 1901). If you already have a TIN, enter it. Don't apply for a new one.</li><li>Fill in your business details: address, line of business, and whether you are VAT or non-VAT. Most new businesses are non-VAT, since VAT registration is only required once sales go above ₱3 million in 12 months.</li><li>Upload your documents and a <b>selfie holding your ID</b>.</li><li>Wait for your RDO's approval, then pay the ₱30 DST online.</li><li>Download and print your <b>COR (BIR Form 2303)</b>. It lists every tax return you need to file.</li></ol></div><div class="tl"><p>Ito ang pinakaimportanteng hakbang. Ayon sa BIR, dapat kang naka-register <b>bago o sa mismong araw na magsimula ang negosyo mo.</b> Ang form na gagamitin ng freelancers, professionals at sole proprietors ay <b>BIR Form 1901</b>.</p><h3>Mga kailangan</h3><ul class="ticks"><li>Government ID na may address, o proof of address na nakapangalan sa iyo</li><li>PRC ID, kung PRC-licensed professional ka</li><li>DTI certificate, kung may business name ka</li><li>Plano para sa invoices: bibili ng BIR Printed Invoices, o magpapagawa sa BIR-accredited printer (tingnan ang Hakbang 4)</li><li>₱30 documentary stamp tax para sa Certificate of Registration (COR)</li></ul><h3>Online na proseso sa ORUS</h3><ol class="nums"><li>Pumunta sa <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">orus.bir.gov.ph</a>, gumawa ng account, at i-verify ang email mo.</li><li>Piliin ang registration bilang individual (Form 1901). Kung may TIN ka na, ilagay ito. Huwag nang kumuha ng bago.</li><li>Punan ang details ng negosyo: address, line of business, at kung VAT o non-VAT ka. Non-VAT ang karamihan ng nagsisimula, dahil VAT lang ang required kapag lumampas sa ₱3 million ang benta sa loob ng 12 buwan.</li><li>I-upload ang mga dokumento at isang <b>selfie na hawak ang ID mo</b>.</li><li>Hintayin ang approval ng RDO, at bayaran online ang ₱30 DST.</li><li>I-download at i-print ang <b>COR (BIR Form 2303)</b>. Nakalista dito ang lahat ng tax returns na kailangan mong i-file.</li></ol></div>
+<p class="rnote"><b>RTAS note:</b> <span class="en">There is no more ₱500 annual registration fee. The Ease of Paying Taxes (EOPT) Act removed it starting 2024, so the only BIR registration cost is the ₱30 DST.</span><span class="tl">Wala nang ₱500 annual registration fee. Tinanggal ito ng Ease of Paying Taxes (EOPT) Act simula 2024, kaya ₱30 DST na lang ang babayaran mo sa BIR registration.</span></p>
+<div class="en"><p class="note">You can still register in person at your RDO. Bring two original copies of Form 1901 and the documents above.</p></div><div class="tl"><p class="note">Puwede pa ring mag-register nang personal sa RDO. Dalawang original copy ng Form 1901 ang dadalhin mo, kasama ang mga dokumento sa itaas.</p></div>
+<div class="vslot" data-video="bir"></div>
+<p class="src">Sources: <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a> · <a href="https://www.bir.gov.ph/newbizreg/" target="_blank" rel="noopener">BIR New Business Registration</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">Republic Act No. 11976 (EOPT Act)</a></p>
+<h2 id="g-inv"><span class="en">Step 4: Get your invoices</span><span class="tl">Hakbang 4: Kumuha ng invoices</span></h2>
+<div class="en"><p>Under the EOPT Act, <b>you issue an invoice for every sale</b>, whether goods or services. The "official receipt" is no longer the main document. There are two ways to get invoices:</p><ul class="ticks"><li><b>BIR Printed Invoices (BPI):</b> bought from the BIR. Quick and cheap, good for small businesses just starting.</li><li><b>Your own invoices:</b> printed by a BIR-accredited printer with an Authority to Print (ATP). You can add your logo and design.</li></ul></div><div class="tl"><p>Simula ng EOPT Act, <b>invoice na ang ibinibigay sa bawat benta</b>, goods man o services. Wala nang "official receipt" bilang pangunahing dokumento. Dalawa ang paraan para magkaroon ng invoices:</p><ul class="ticks"><li><b>BIR Printed Invoices (BPI):</b> binibili sa BIR. Mabilis at mura, bagay sa maliliit na negosyo na nagsisimula pa lang.</li><li><b>Sariling invoices:</b> ipapagawa sa BIR-accredited printer, na may Authority to Print (ATP). Puwede mong ilagay ang logo at design mo.</li></ul></div>
+<figure class="gfig"><svg viewBox="0 0 520 360" role="img" aria-labelledby="ivT ivD"><title id="ivT">Sample invoice layout</title><desc id="ivD">A sample service invoice for a fictional business, showing the seller details, buyer details, the service and amount, and creditable withholding tax shown as a separate line.</desc>
+<style>.ib{fill:var(--card);stroke:var(--line);stroke-width:1.5}.ih{fill:var(--ink);font:800 15px Manrope,sans-serif}.it{fill:var(--ink);font:500 12px Manrope,sans-serif}.is{fill:var(--soft);font:500 11px Manrope,sans-serif}.ig{fill:var(--tint);stroke:var(--gold);stroke-width:1.5}.iw{fill:var(--goldink);font:800 12px Manrope,sans-serif}.iline{stroke:var(--line);stroke-width:1}</style>
+<rect class="ib" x="6" y="6" width="508" height="348" rx="8"/>
+<text class="ih" x="24" y="38">SAMPLE ONLY · Juana Dela Cruz Design Studio</text>
+<text class="is" x="24" y="58">Registered name, TIN, branch code and business address of the seller</text>
+<text class="it" x="24" y="88">SERVICE INVOICE No. 0001</text><text class="it" x="380" y="88">Date: Jan 15, 2027</text>
+<line class="iline" x1="24" y1="100" x2="496" y2="100"/>
+<text class="is" x="24" y="120">Buyer's registered name, TIN and address</text>
+<line class="iline" x1="24" y1="132" x2="496" y2="132"/>
+<text class="it" x="24" y="156">Logo design services</text><text class="it" x="496" y="156" text-anchor="end">₱20,000.00</text>
+<line class="iline" x1="24" y1="172" x2="496" y2="172"/>
+<text class="it" x="24" y="196">Total amount</text><text class="it" x="496" y="196" text-anchor="end">₱20,000.00</text>
+<rect class="ig" x="18" y="208" width="484" height="32" rx="5"/>
+<text class="iw" x="28" y="229">Less: Creditable withholding tax (10%)</text><text class="iw" x="492" y="229" text-anchor="end">(₱2,000.00)</text>
+<text class="it" x="24" y="264">Amount due</text><text class="ih" x="496" y="266" text-anchor="end">₱18,000.00</text>
+<line class="iline" x1="24" y1="282" x2="496" y2="282"/>
+<text class="is" x="24" y="304">Printer's name, accreditation and Authority to Print details,</text>
+<text class="is" x="24" y="322">or "BIR Printed Invoice" for invoices bought from the BIR</text>
+</svg><figcaption>Figure 2. A sample invoice layout. The highlighted line is the withholding tax line required since RR 6-2026. Illustration only, not a template to copy.</figcaption></figure>
+<p class="rnote"><b>RTAS note:</b> <span class="en">New in 2026: if a sale is subject to creditable withholding tax, for example when a corporate client withholds 5% or 10%, the withholding amount must be shown as a separate line on the invoice (RR 6-2026, effective October 16, 2026). If you still have old invoice stock, the BIR has a transitory rule, so talk to us before using it.</span><span class="tl">Bago ngayong 2026: Kung may creditable withholding tax ang benta mo (halimbawa, may kaltas na 5% o 10% ang corporate client mo), dapat nang nakahiwalay na linya sa invoice ang halaga ng withholding tax (RR 6-2026, epektibo simula October 16, 2026). Kung may luma kang invoices, may transitory rule ang BIR, kaya kausapin muna kami bago gamitin ang mga ito.</span></p>
+<div class="vslot" data-video="invoices"></div>
+<p class="src">Sources: <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">BIR website</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">RR 7-2024 and RR 6-2026 (BIR revenue issuances)</a></p>
+<h2 id="g-books"><span class="en">Step 5: Register your books of accounts</span><span class="tl">Hakbang 5: I-register ang books of accounts</span></h2>
+<div class="en"><p>Every business must keep books of accounts, the record of your sales, expenses and other transactions. As a new registrant, you can choose:</p><ul class="ticks"><li><b>Manual books:</b> journals and ledgers you write in. Register them in ORUS and attach the QR stamp to the first page.</li><li><b>Loose-leaf books:</b> prepared on a computer (for example in Excel), printed and bound at year-end. You need a Permit to Use before using them, and they are registered in ORUS within 15 days after the year ends.</li><li><b>Computerized books:</b> kept in an accounting system. You need an Acknowledgment Certificate from the BIR first.</li></ul><p class="note">Freelancer or small business? A journal and ledger are usually enough. If you are VAT-registered or have many transactions, loose-leaf or computerized books are more practical.</p></div><div class="tl"><p>Lahat ng negosyo ay kailangang may books of accounts: ang record ng benta, gastos at iba pang transaksyon mo. Bilang bagong registrant, puwede kang pumili ng:</p><ul class="ticks"><li><b>Manual books:</b> mga journal at ledger na sinusulatan mo. Ire-register sa ORUS, at ididikit ang QR stamp sa unang pahina.</li><li><b>Loose-leaf books:</b> ginagawa sa computer (halimbawa, Excel), ipi-print, at ipapa-bind sa katapusan ng taon. Kailangan muna ng Permit to Use bago gamitin. Ire-register sa ORUS sa loob ng 15 araw pagkatapos ng taon.</li><li><b>Computerized books:</b> gamit ang accounting system. Kailangan muna ng Acknowledgment Certificate mula sa BIR.</li></ul><p class="note">Freelancer o maliit na negosyo? Karaniwang sapat na ang journal at ledger. Kung VAT-registered ka o malaki ang volume, mas praktikal ang loose-leaf o computerized.</p></div>
+<div class="vslot" data-video="books"></div>
+<p class="src">Sources: <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">RMC 65-2025 and RMC 4-2026 (BIR revenue issuances)</a></p>
+<h2 id="g-tax"><span class="en">Step 6: Choose your tax option, 8% or graduated</span><span class="tl">Hakbang 6: Piliin ang tax option mo, 8% o graduated</span></h2>
+<div class="en"><p>If you are non-VAT and your gross sales will not exceed ₱3 million, you can choose:</p><ul class="ticks"><li><b>8% income tax:</b> one flat rate on gross sales or receipts above ₱250,000, with no separate 3% percentage tax. Simple, and often lower if your expenses are small.</li><li><b>Graduated rates (0% to 35%):</b> based on net income, plus the 3% percentage tax. Often better if your business has large expenses.</li></ul><p>You choose 8% at registration or on your first quarterly return of the year. If you don't choose, graduated rates apply.</p></div><div class="tl"><p>Kung non-VAT ka at hindi lalampas sa ₱3 million ang gross sales mo, puwede kang pumili:</p><ul class="ticks"><li><b>8% income tax:</b> isang flat rate sa gross sales o receipts na lampas ₱250,000. Wala nang hiwalay na 3% percentage tax. Simple at madalas mas mababa para sa may maliit na gastos.</li><li><b>Graduated rates (0% hanggang 35%):</b> base sa net income, kasama ang 3% percentage tax. Mas bagay kung malaki ang gastos ng negosyo mo.</li></ul><p>Pinipili ang 8% sa registration mismo, o sa unang quarterly return ng taon. Kapag hindi ka pumili, graduated rates ang default.</p></div>
+<div class="btns" style="margin-top:12px"><a class="btn line" href="#calculator"><span class="en">Try the tax calculator</span><span class="tl">Subukan ang tax calculator</span></a></div>
+<p class="src">Sources: <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">BIR website</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">Republic Act No. 10963 (TRAIN Law)</a></p>
+<h2 id="g-display"><span class="en">Step 7: Display your COR</span><span class="tl">Hakbang 7: I-display ang COR mo</span></h2>
+<div class="en"><p>Post your COR where customers can easily see it, such as the cashier or reception. For online businesses, the BIR Registration Seal Badge (RMC 38-2026) is the online version. See the <button type="button" class="linkbtn" data-to="g-online">section for online sellers</button>.</p></div><div class="tl"><p>Idikit ang COR sa lugar kung saan madaling makita ng customers, gaya ng cashier o reception. Para sa online businesses, ang BIR Registration Seal Badge (RMC 38-2026) ang katumbas nito online. Tingnan ang <button type="button" class="linkbtn" data-to="g-online">section para sa online sellers</button>.</p></div>
+<p class="src">Sources: <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">RMC 38-2026 (BIR revenue issuances)</a></p>
+<h2 id="g-online"><span class="en">For online sellers</span><span class="tl">Para sa online sellers</span></h2>
+<div class="en"><ul class="ticks"><li><b>Register before you sell.</b> E-marketplaces no longer allow sellers who are not registered with the BIR (RR 16-2023).</li><li><b>Platform withholding.</b> Once your yearly remittances go above ₱500,000, the platform or e-wallet withholds 1% on half of your gross remittances (0.5% of sales). You can deduct this from your income tax, so keep the certificates (BIR Form 2307).</li><li><b>Sworn declaration.</b> If you expect remittances of ₱500,000 or less, give the platform a BIR-received sworn declaration so no tax is withheld.</li><li><b>BIR Registration Seal Badge.</b> Generated in ORUS and shown on your online store or page. <b>The BIR has suspended mandatory display for now</b> (RMC 113-2026), but you can still show it so buyers know you're legitimate.</li><li><b>E-invoicing.</b> Online businesses that are <b>not micro taxpayers</b> (₱3 million or more in yearly sales) must issue electronic invoices starting December 31, 2026. Micro taxpayers are exempt.</li></ul></div><div class="tl"><ul class="ticks"><li><b>Dapat registered ka bago magbenta.</b> Hindi na pinapayagan ng mga e-marketplace ang mga seller na hindi naka-register sa BIR (RR 16-2023).</li><li><b>Withholding tax ng platform.</b> Kapag lumampas sa ₱500,000 ang taunang remittance sa iyo, magkakaltas ang platform o e-wallet ng 1% sa kalahati ng gross remittance (0.5% ng benta). Puwede mo itong ibawas sa income tax mo, kaya itabi ang mga certificate (BIR Form 2307).</li><li><b>Sworn declaration.</b> Kung hindi lalampas sa ₱500,000 ang inaasahan mong remittance, magsumite sa platform ng sworn declaration na na-receive ng BIR, para hindi ka makaltasan.</li><li><b>BIR Registration Seal Badge.</b> Nakukuha ito sa ORUS at ipinapakita sa online store o page mo. <b>Sinuspinde muna ng BIR ang mandatory display</b> (RMC 113-2026), pero puwede mo pa rin itong ipakita para makita ng buyers na legit ka.</li><li><b>E-invoicing.</b> Ang mga negosyong nagbebenta online na <b>hindi micro taxpayer</b> (₱3 million pataas ang benta kada taon) ay kailangang mag-issue ng electronic invoices simula December 31, 2026. Exempted ang micro taxpayers.</li></ul></div>
+<div class="vslot" data-video="online"></div>
+<p class="src">Sources: <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">RR 16-2023, RMC 38-2026, RMC 113-2026, RR 26-2025 and RMC 98-2026 (BIR revenue issuances)</a></p>
+<h2 id="g-free"><span class="en">For freelancers and professionals</span><span class="tl">Para sa freelancers at professionals</span></h2>
+<div class="en"><ul class="ticks"><li><b>No DTI needed</b> if you work and invoice under your own name.</li><li><b>Also employed?</b> You are a mixed-income earner. Use the TIN from your employer and register your freelance work with Form 1901.</li><li><b>Foreign clients</b> (Upwork, Fiverr or direct clients abroad): you still need to register and file. It is still your income even if payment comes from abroad.</li><li><b>Local corporate clients</b> usually withhold 5% or 10% and give you BIR Form 2307. Keep every 2307, because it is deducted from your income tax.</li><li><b>Content creators and influencers</b> are treated by the BIR as self-employed, so the same process applies.</li></ul></div><div class="tl"><ul class="ticks"><li><b>Hindi kailangan ng DTI</b> kung sarili mong pangalan ang gamit mo sa trabaho at invoices.</li><li><b>May trabaho ka rin?</b> Mixed-income earner ka. Gamitin ang TIN mula sa employer mo, at i-register ang freelance work mo gamit ang Form 1901.</li><li><b>Foreign clients</b> (Upwork, Fiverr, direct clients sa abroad): kailangan mo pa ring mag-register at mag-file. Income mo pa rin ito kahit sa ibang bansa galing ang bayad.</li><li><b>Corporate clients sa Pilipinas</b> ay karaniwang nagkakaltas ng 5% o 10% na withholding tax at nagbibigay ng BIR Form 2307. Itabi ang lahat ng 2307, dahil ibinabawas ito sa income tax mo.</li><li><b>Content creators at influencers</b> ay itinuturing ng BIR na self-employed, kaya pareho ang proseso.</li></ul></div>
+<p class="src">Sources: <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a> · <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">RMC 97-2021 (BIR revenue issuances)</a></p>
+<h2 id="g-cost"><span class="en">How much it costs</span><span class="tl">Magkano lahat?</span></h2>
+<div class="en"><table class="mini"><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>DTI business name</td><td>₱230 to ₱2,030, including DST</td></tr><tr><td>Barangay clearance and mayor's permit</td><td>Varies per LGU, depending on the business and capital</td></tr><tr><td>BIR registration</td><td>₱0, plus ₱30 DST on the COR</td></tr><tr><td>Invoices</td><td>Price of BIR Printed Invoices or of the accredited printer</td></tr><tr><td>Books of accounts</td><td>Price of journals and ledgers, or printing and binding of loose-leaf books</td></tr></tbody></table><p class="note">Professional fees are not included if you hire an accountant to help.</p></div><div class="tl"><table class="mini"><thead><tr><th>Item</th><th>Gastos</th></tr></thead><tbody><tr><td>DTI business name</td><td>₱230 hanggang ₱2,030, kasama ang DST</td></tr><tr><td>Barangay clearance at mayor's permit</td><td>Iba-iba bawat LGU, depende sa negosyo at capital</td></tr><tr><td>BIR registration</td><td>₱0, plus ₱30 DST sa COR</td></tr><tr><td>Invoices</td><td>Presyo ng BIR Printed Invoices o ng accredited printer</td></tr><tr><td>Books of accounts</td><td>Presyo ng journal at ledger, o ng printing at binding ng loose-leaf</td></tr></tbody></table><p class="note">Hindi pa kasama ang professional fees kung magpapatulong ka sa isang accountant.</p></div>
+<p class="src">Sources: <a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">DTI Business Name Registration System</a> · <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a> · <a href="https://business.gov.ph/" target="_blank" rel="noopener">Philippine Business Hub</a></p>
+<h2 id="g-after"><span class="en">After you register: what you will file</span><span class="tl">Pagkatapos mag-register: ano ang ifa-file mo?</span></h2>
+<div class="en"><p>Your COR lists your exact tax returns. For a typical non-VAT freelancer or sole proprietor:</p><table class="mini"><thead><tr><th>Return</th><th>When</th></tr></thead><tbody><tr><td>2551Q percentage tax (not filed if you chose 8%)</td><td>Every quarter</td></tr><tr><td>1701Q quarterly income tax</td><td>Every quarter</td></tr><tr><td>1701 or 1701A annual income tax</td><td>April 15 every year</td></tr><tr><td>0619E / 1601EQ, 1601C and others</td><td>If listed on your COR, for example when you have employees or pay rent</td></tr></tbody></table></div><div class="tl"><p>Nakalista sa COR mo ang eksaktong tax returns mo. Para sa karaniwang non-VAT na freelancer o sole proprietor:</p><table class="mini"><thead><tr><th>Return</th><th>Kailan</th></tr></thead><tbody><tr><td>2551Q percentage tax (hindi kasama kung 8% ka)</td><td>Kada quarter</td></tr><tr><td>1701Q quarterly income tax</td><td>Kada quarter</td></tr><tr><td>1701 o 1701A annual income tax</td><td>April 15 kada taon</td></tr><tr><td>0619E / 1601EQ, 1601C at iba pa</td><td>Kung nakalista sa COR, halimbawa kung may empleyado ka o nagbabayad ng renta</td></tr></tbody></table></div>
+<p class="rnote"><b>RTAS note:</b> <span class="en">You must file even when you had no sales in a quarter. Report zero, but still file on time.</span><span class="tl">Kailangan mong mag-file kahit walang benta sa isang quarter. Zero ang ilalagay, pero dapat pa ring i-file sa tamang oras.</span></p>
+<div class="btns" style="margin-top:12px"><a class="btn line" href="#tax-calendar"><span class="en">See the tax calendar</span><span class="tl">Tingnan ang tax calendar</span></a><a class="btn line" href="#compliance-check"><span class="en">Free compliance check</span><span class="tl">Free compliance check</span></a></div>
+<p class="src">Sources: <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">BIR website</a></p>
+<h2 id="g-mistakes"><span class="en">Common mistakes</span><span class="tl">Mga madalas na pagkakamali</span></h2>
+<div class="en"><ul class="ticks"><li>Getting a new TIN when you already have one from a previous job</li><li>Selling or accepting payments before registering with the BIR</li><li>Not filing because "there were no sales"</li><li>Missing the window to choose 8%, ending up on graduated rates</li><li>Forgetting to renew the mayor's permit every January</li><li>Not issuing an invoice for every sale, including cash and e-wallet payments</li><li>Losing the BIR Form 2307s from clients or platforms</li></ul></div><div class="tl"><ul class="ticks"><li>Kumuha ng bagong TIN kahit may TIN na mula sa dating trabaho</li><li>Nagsimulang magbenta o tumanggap ng bayad bago ma-register sa BIR</li><li>Hindi nag-file dahil "wala namang benta"</li><li>Hindi nakapili ng 8% sa tamang panahon, kaya napunta sa graduated rates</li><li>Hindi na-renew ang mayor's permit tuwing January</li><li>Hindi nag-issue ng invoice sa bawat benta, kasama ang cash at GCash</li><li>Itinapon o nawala ang mga BIR Form 2307 mula sa clients o platforms</li></ul></div>
+<h2 id="g-check">Checklist</h2>
+<ul class="checklist"><li><label><input type="checkbox"> <span class="en">DTI business name (if needed)</span><span class="tl">DTI business name (kung kailangan)</span></label></li><li><label><input type="checkbox"> <span class="en">Barangay clearance</span><span class="tl">Barangay clearance</span></label></li><li><label><input type="checkbox"> <span class="en">Mayor's or business permit</span><span class="tl">Mayor's permit o business permit</span></label></li><li><label><input type="checkbox"> <span class="en">BIR registration in ORUS and COR (Form 2303)</span><span class="tl">BIR registration sa ORUS at COR (Form 2303)</span></label></li><li><label><input type="checkbox"> <span class="en">Invoices: BIR Printed Invoices or ATP</span><span class="tl">Invoices: BIR Printed Invoices o ATP</span></label></li><li><label><input type="checkbox"> <span class="en">Books of accounts registered in ORUS</span><span class="tl">Books of accounts na naka-register sa ORUS</span></label></li><li><label><input type="checkbox"> <span class="en">Tax option chosen: 8% or graduated</span><span class="tl">Napiling tax option: 8% o graduated</span></label></li><li><label><input type="checkbox"> <span class="en">COR displayed, or the seal badge if online</span><span class="tl">Naka-display ang COR, o ang seal badge kung online</span></label></li><li><label><input type="checkbox"> <span class="en">Filing deadlines saved in your calendar</span><span class="tl">Naka-save sa calendar ang filing deadlines</span></label></li></ul>
+<div class="panel gold" style="margin-top:28px"><div class="en"><h3 style="margin-bottom:6px">Rather leave it to us?</h3><p style="margin:0 0 14px">We handle the whole registration: DTI, LGU, BIR, invoices and books. For sole proprietors, our fee starts at ₱7,500.</p></div><div class="tl"><h3 style="margin-bottom:6px">Ayaw mo nang mag-abala?</h3><p style="margin:0 0 14px">Kami na ang bahala sa buong registration: DTI, LGU, BIR, invoices at books. Para sa sole proprietors, nagsisimula ang aming fee sa ₱7,500.</p></div><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book><span class="en">Book a free consultation</span><span class="tl">Mag-book ng free consultation</span></a></div></div>
+<h3 style="margin-top:28px"><span class="en">Official sources</span><span class="tl">Mga opisyal na sources</span></h3>
+<ul class="srclist"><li><a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a></li><li><a href="https://www.bir.gov.ph/newbizreg/" target="_blank" rel="noopener">BIR New Business Registration</a></li><li><a href="https://www.bir.gov.ph" target="_blank" rel="noopener">BIR website</a></li><li><a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">DTI Business Name Registration System</a></li><li><a href="https://business.gov.ph/" target="_blank" rel="noopener">Philippine Business Hub</a></li></ul>
+<div class="en"><p class="note">Regulations referred to: Republic Act No. 11976 (EOPT Act); RR 7-2024 as amended by RR 11-2024 and RR 6-2026; RMC 65-2025 and RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 and RMC 113-2026 (Registration Seal Badge); RR 11-2025 as amended by RR 26-2025, and RMC 98-2026 (e-invoicing); BIR Checklist of Documentary Requirements for self-employed individuals. Copies are available on the BIR website under revenue issuances.</p><p class="note" style="margin-top:10px">This guide is general information written by RTAS, updated December 2026. It is not a substitute for professional advice for your situation, and it is not an official publication of the BIR, DTI or any LGU. Rules can change, so check the latest issuances or talk to us.</p></div><div class="tl"><p class="note">Mga regulasyong binanggit: Republic Act No. 11976 (EOPT Act); RR 7-2024 na inamyendahan ng RR 11-2024 at RR 6-2026; RMC 65-2025 at RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 at RMC 113-2026 (Registration Seal Badge); RR 11-2025 na inamyendahan ng RR 26-2025, at RMC 98-2026 (e-invoicing); BIR Checklist of Documentary Requirements para sa self-employed. Makikita ang mga kopya sa BIR website, sa revenue issuances.</p><p class="note" style="margin-top:10px">Ang guide na ito ay pangkalahatang impormasyon na isinulat ng RTAS, updated December 2026. Hindi ito kapalit ng professional advice para sa sitwasyon mo, at hindi ito opisyal na publikasyon ng BIR, DTI o anumang LGU. Puwedeng magbago ang mga patakaran, kaya i-check ang pinakabagong issuances o kumonsulta sa amin.</p></div>
     </article>
     <aside class="side">
-      <div class="panel gold"><h3 style="margin-bottom:8px">Need help registering?</h3><p class="note" style="margin-bottom:14px">Send us your details and we'll handle DTI, LGU and BIR for you.</p><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book>Book a meeting</a></div></div>
-      <div class="panel"><h3 style="margin-bottom:6px">More guides</h3><p class="note">Coming soon: invoices and books, monthly and quarterly filings, 8% vs graduated, year-end, selling online, and what to do about missed deadlines.</p></div>
+      <div class="panel gold"><div class="en"><h3 style="margin-bottom:8px">Need help registering?</h3><p class="note" style="margin-bottom:14px">Send us your details and we'll handle DTI, LGU and BIR for you.</p></div><div class="tl"><h3 style="margin-bottom:8px">Kailangan ng tulong?</h3><p class="note" style="margin-bottom:14px">Ipadala ang details mo at kami na ang bahala sa DTI, LGU at BIR.</p></div><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book>Book a meeting</a></div></div>
+      <div class="panel"><div class="en"><h3 style="margin-bottom:6px">More guides</h3><p class="note">Coming soon: invoices and books, monthly and quarterly filings, 8% vs graduated, year-end, selling online, and what to do about missed deadlines.</p></div><div class="tl"><h3 style="margin-bottom:6px">Iba pang guides</h3><p class="note">Malapit na: invoices at books, monthly at quarterly filings, 8% vs graduated, year-end, online selling, at kung ano ang gagawin sa mga na-miss na deadline.</p></div></div>
     </aside>
   </div>
 </section>
@@ -1499,6 +1445,13 @@ async function ccEmail(e){
   catch(err){er.textContent=err.message&&err.message!=='Error'?err.message:'Sorry, we could not send your summary right now. Please email louie@rtas.ph.';if(window.turnstile&&chkWid!==null)window.turnstile.reset(chkWid)}
   finally{b.disabled=false;b.textContent='Email my summary'}
 }
+// ---- Guide language + videos ----
+const GVID={dti:'',lgu:'',bir:'',invoices:'',books:'',online:''}; // paste YouTube links here
+const gSet=l=>{document.querySelectorAll('.glang').forEach(g=>g.dataset.lang=l);document.querySelectorAll('[data-lang-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.langSet===l));try{localStorage.setItem('rtasLang',l)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang-set]');if(b)gSet(b.dataset.langSet)});
+try{const l=localStorage.getItem('rtasLang');if(l==='tl'||l==='en')gSet(l)}catch(e){}
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
+document.querySelectorAll('.vslot').forEach(v=>{const id=ytId(GVID[v.dataset.video]||'');if(id)v.innerHTML=`<div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Video walkthrough" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p>Video walkthrough</p>`});
 route();
 }
 </script>
