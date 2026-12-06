@@ -273,7 +273,26 @@ footer a:hover{color:var(--pill)}
 .drop svg{width:34px;height:34px;color:var(--goldink);flex:none}
 .drop b{display:block;font-size:16px;word-break:break-all}.drop i{display:block;font-style:normal;font-size:13.5px;color:var(--soft)}
 .ts{margin-top:12px}.status{font-size:15px;font-weight:600;color:var(--goldink);margin:10px 0 0;min-height:0}
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--goldink);text-decoration:underline;cursor:pointer;min-height:0;text-align:left}
+.linkbtn{display:inline;background:none;border:0;padding:0;font:inherit;color:var(--goldink);text-decoration:underline;cursor:pointer;min-height:0;text-align:left}
+.guide h2{scroll-margin-top:96px;margin-top:34px}.guide article>h2:first-of-type{margin-top:18px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--goldink);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--tint);margin-bottom:8px}
+.toc b{width:100%;font-size:14px}
+.toc button{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:0}
+.toc button:hover,.toc button:focus-visible{border-color:var(--gold)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.paths div{border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.paths span{font-size:14.5px;color:var(--soft)}.paths em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--goldink);margin-top:auto}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.nums{padding-left:22px;display:grid;gap:8px;margin:10px 0 14px}
+.mini{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.mini th,.mini td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.mini th{font-size:13.5px;color:var(--soft);font-weight:700}
+.guide .tip{margin:12px 0}
+.checklist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}
+.checklist input{width:20px;height:20px;accent-color:var(--gold);margin-top:2px;flex:none}
+.menu .soon{display:block;padding:10px 16px;font-size:13.5px;color:var(--soft);font-style:italic}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
 :root[data-theme=dark] .err{color:#ff8a80}
@@ -306,7 +325,8 @@ footer a:hover{color:var(--pill)}
       <a href="#home" data-nav="home">Home</a>
       <div class="dd" id="dd"><button type="button" id="ddBtn" data-nav="services" aria-expanded="false">Services <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu" id="ddMenu"></div></div>
       <a href="#about" data-nav="about">About us</a>
-      <div class="dd"><button type="button" data-nav="tools" aria-expanded="false">Tools <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu"><a href="#quote">Get a quote</a><a href="#calculator">Tax calculator: 8% or graduated</a><a href="#tax-calendar">Tax calendar</a></div></div>
+      <div class="dd"><button type="button" data-nav="tools" aria-expanded="false">Tools <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu"><a href="#calculator">Tax calculator: 8% or graduated</a><a href="#tax-calendar">Tax calendar</a></div></div>
+      <div class="dd"><button type="button" data-nav="guides" aria-expanded="false">Guides <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu"><a href="#guide-registration">Registering your business (DTI, LGU, BIR)</a><span class="soon">More chapters coming soon</span></div></div>
       <a href="#quote" data-nav="quote">Get a quote</a>
       <a href="#contact" data-nav="contact">Contact us</a>
       <a class="bookbtn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a>
@@ -546,6 +566,198 @@ footer a:hover{color:var(--pill)}
   </div>
 </section>
 
+<section data-page="guide-registration">
+  <div class="crumbs" data-crumbs="Registration guide"></div>
+  <div class="hero" data-scene><div class="txt"><h1>Paano mag-register ng negosyo: DTI, LGU at BIR</h1><p>Step-by-step na gabay para sa freelancers, professionals, sole proprietors at online sellers. Updated December 2026, kasama ang mga bagong patakaran ng BIR.</p></div></div>
+  <div class="sec svcgrid guide">
+    <article class="panel">
+      <p class="eyebrow">RTAS Small Business Guide · Chapter 1</p>
+      <div class="toc" role="navigation" aria-label="Sa guide na ito">
+        <b>Sa guide na ito</b>
+        <button type="button" data-to="g-who">Alin ka dito?</button>
+        <button type="button" data-to="g-before">Bago ka magsimula</button>
+        <button type="button" data-to="g-dti">1. DTI</button>
+        <button type="button" data-to="g-lgu">2. Barangay at mayor's permit</button>
+        <button type="button" data-to="g-bir">3. BIR (ORUS)</button>
+        <button type="button" data-to="g-inv">4. Invoices</button>
+        <button type="button" data-to="g-books">5. Books of accounts</button>
+        <button type="button" data-to="g-tax">6. 8% o graduated</button>
+        <button type="button" data-to="g-display">7. I-display ang COR</button>
+        <button type="button" data-to="g-online">Online sellers</button>
+        <button type="button" data-to="g-free">Freelancers at professionals</button>
+        <button type="button" data-to="g-cost">Magkano lahat?</button>
+        <button type="button" data-to="g-after">Pagkatapos mag-register</button>
+        <button type="button" data-to="g-mistakes">Madalas na pagkakamali</button>
+        <button type="button" data-to="g-check">Checklist</button>
+      </div>
+
+      <h2 id="g-who">Alin ka dito?</h2>
+      <p>Iba-iba ang dadaanan depende sa klase ng negosyo mo. Hanapin kung alin ka, tapos sundan ang mga hakbang sa ibaba.</p>
+      <div class="paths">
+        <div><b>Freelancer o professional</b><span>Writer, designer, VA, consultant, doctor, lawyer, content creator. Sarili mong pangalan ang gamit mo.</span><em>Dadaanan: LGU (kung hinihingi ng city mo) → BIR</em></div>
+        <div><b>Sole proprietor</b><span>Tindahan, café, salon, catering, o anumang negosyo na may business name at ikaw lang ang may-ari.</span><em>Dadaanan: DTI → Barangay → Mayor's permit → BIR</em></div>
+        <div><b>Online seller</b><span>Nagbebenta sa Shopee, Lazada, TikTok Shop, Facebook o sariling website.</span><em>Dadaanan: DTI (kung may business name) → Barangay → Mayor's permit → BIR → requirements ng platform</em></div>
+      </div>
+      <p class="tip" style="margin-top:14px">OPC o corporation ang balak mo? Iba ang proseso nito (SEC muna bago BIR). <a href="#quote">Humingi ng quote</a> o <a data-book>mag-book ng meeting</a> para matulungan ka namin.</p>
+
+      <h2 id="g-before">Bago ka magsimula</h2>
+      <ul class="ticks">
+        <li><b>TIN.</b> Kung may TIN ka na (halimbawa, mula sa dati mong trabaho), <b>iyon pa rin ang gagamitin mo.</b> Bawal magkaroon ng dalawang TIN.</li>
+        <li><b>Valid government ID</b> na may pangalan, address at birthday. Kung walang address ang ID mo, maghanda ng proof of address na nakapangalan sa iyo.</li>
+        <li><b>Business address.</b> Dito nakadepende kung saang RDO (Revenue District Office) ka mapupunta. Kung sa bahay ka nagtatrabaho, ang bahay mo ang address.</li>
+        <li><b>Email address</b> na palagi mong binubuksan. Dito darating ang mga update mula sa BIR at DTI.</li>
+        <li><b>Business name</b> (kung gagamit ka). Maghanda ng 2 o 3 options kung sakaling may kapareho na.</li>
+        <li><b>Budget</b> para sa DTI, LGU fees, invoices at books. Tingnan ang <button type="button" class="linkbtn" data-to="g-cost">listahan ng gastos</button>.</li>
+      </ul>
+
+      <h2 id="g-dti">Hakbang 1: I-register ang business name sa DTI</h2>
+      <p><b>Para kanino:</b> sole proprietors at online sellers na gagamit ng business name (halimbawa, "Juan's Kakanin"). Kung freelancer ka at sarili mong pangalan ang gamit mo, puwede mo nang laktawan ito.</p>
+      <ol class="nums">
+        <li>Pumunta sa <b>bnrs.dti.gov.ph</b> at piliin ang New Registration.</li>
+        <li>I-check kung available ang business name na gusto mo.</li>
+        <li>Piliin ang <b>territorial scope</b>, ibig sabihin kung saan protektado ang pangalan mo: barangay, city/municipality, regional o national.</li>
+        <li>Bayaran ang fee online, tapos i-download ang Certificate of Business Name Registration.</li>
+      </ol>
+      <table class="mini"><thead><tr><th>Scope</th><th>Fee</th></tr></thead><tbody><tr><td>Barangay</td><td>₱200</td></tr><tr><td>City o municipality</td><td>₱500</td></tr><tr><td>Regional</td><td>₱1,000</td></tr><tr><td>National</td><td>₱2,000</td></tr></tbody></table>
+      <p class="note">Plus ₱30 documentary stamp tax sa lahat ng scope. Valid ang certificate nang 5 taon.</p>
+      <p class="tip">Tip: Kung isang lugar lang ang tindahan mo, sapat na ang barangay o city scope. Kung online ka at may buyers sa buong bansa, isipin ang national scope para walang ibang makagamit ng pangalan mo.</p>
+
+      <h2 id="g-lgu">Hakbang 2: Barangay clearance at mayor's permit</h2>
+      <p>Ang LGU (city o municipality) ang nagbibigay ng permit para makapag-operate ka sa lugar nila. Iba-iba ang requirements at fees bawat city, kaya tumawag o bumisita muna sa Business Permits and Licensing Office (BPLO) ninyo.</p>
+      <ol class="nums">
+        <li><b>Barangay clearance</b> mula sa barangay kung saan nakatayo ang negosyo.</li>
+        <li><b>Mayor's permit o business permit</b> mula sa city hall. Kadalasang hinihingi: DTI certificate, barangay clearance, valid ID, contract of lease o titulo ng lugar, cedula, at minsan fire safety inspection.</li>
+      </ol>
+      <p class="tip">Tandaan: Taon-taon nire-renew ang mayor's permit, kadalasan bago mag-January 20. May multa kapag late.</p>
+      <p class="note">Freelancers at professionals: may mga city na humihingi ng business o occupational permit kahit sa bahay ka lang nagtatrabaho. Ang mga PRC-licensed professionals ay karaniwang kumukuha rin ng Professional Tax Receipt (PTR) sa city hall.</p>
+
+      <h2 id="g-bir">Hakbang 3: Mag-register sa BIR gamit ang ORUS</h2>
+      <p>Ito ang pinakaimportanteng hakbang. Ayon sa BIR, dapat kang naka-register <b>bago o sa mismong araw na magsimula ang negosyo mo.</b> Ang form na gagamitin ng freelancers, professionals at sole proprietors ay <b>BIR Form 1901</b>.</p>
+      <h3>Mga kailangan</h3>
+      <ul class="ticks">
+        <li>Government ID na may address, o proof of address na nakapangalan sa iyo</li>
+        <li>PRC ID, kung PRC-licensed professional ka</li>
+        <li>DTI certificate, kung may business name ka</li>
+        <li>Plano para sa invoices: bibili ng BIR Printed Invoices, o magpapagawa sa BIR-accredited printer (tingnan ang Hakbang 4)</li>
+        <li>₱30 documentary stamp tax para sa Certificate of Registration (COR)</li>
+      </ul>
+      <h3>Online na proseso sa ORUS</h3>
+      <ol class="nums">
+        <li>Pumunta sa <b>orus.bir.gov.ph</b>, gumawa ng account, at i-verify ang email mo.</li>
+        <li>Piliin ang registration para sa self-employed (Form 1901). Kung may TIN ka na, ilagay ito. Huwag nang kumuha ng bago.</li>
+        <li>Punan ang details ng negosyo: address, line of business, at kung VAT o non-VAT ka. Non-VAT ang karamihan ng nagsisimula, dahil VAT lang ang required kapag lumampas sa ₱3 million ang benta sa loob ng 12 buwan.</li>
+        <li>I-upload ang mga dokumento at isang <b>selfie na hawak ang ID mo</b>.</li>
+        <li>Hintayin ang approval ng RDO, at bayaran online ang ₱30 DST.</li>
+        <li>I-download at i-print ang <b>COR (BIR Form 2303)</b>. Nakalista dito ang lahat ng tax returns na kailangan mong i-file.</li>
+      </ol>
+      <p class="tip">Magandang balita: Wala nang ₱500 annual registration fee. Tinanggal ito ng Ease of Paying Taxes (EOPT) Act simula 2024, kaya ₱30 DST na lang ang babayaran mo sa BIR registration.</p>
+      <p class="note">Puwede pa ring mag-register nang personal sa RDO. Dalawang original copy ng Form 1901 ang dadalhin mo, kasama ang mga dokumento sa itaas.</p>
+
+      <h2 id="g-inv">Hakbang 4: Kumuha ng invoices</h2>
+      <p>Simula ng EOPT Act, <b>invoice na ang ibinibigay sa bawat benta</b>, goods man o services. Wala nang "official receipt" bilang pangunahing dokumento. Dalawa ang paraan para magkaroon ng invoices:</p>
+      <ul class="ticks">
+        <li><b>BIR Printed Invoices (BPI):</b> binibili sa BIR. Mabilis at mura, bagay sa maliliit na negosyo na nagsisimula pa lang.</li>
+        <li><b>Sariling invoices:</b> ipapagawa sa BIR-accredited printer, na may Authority to Print (ATP). Puwede mong ilagay ang logo at design mo.</li>
+      </ul>
+      <p class="tip">Bago ngayong 2026: Kung may creditable withholding tax ang benta mo (halimbawa, may kaltas na 5% o 10% ang corporate client mo), dapat nang nakahiwalay na linya sa invoice ang halaga ng withholding tax. Ito ang RR 6-2026, epektibo simula October 16, 2026. Kung may luma kang invoices, may transitory rule ang BIR, kaya kausapin muna kami bago gamitin ang mga ito.</p>
+
+      <h2 id="g-books">Hakbang 5: I-register ang books of accounts</h2>
+      <p>Lahat ng negosyo ay kailangang may books of accounts: ang record ng benta, gastos at iba pang transaksyon mo. Bilang bagong registrant, puwede kang pumili ng:</p>
+      <ul class="ticks">
+        <li><b>Manual books:</b> mga journal at ledger na sinusulatan mo. Ire-register sa ORUS, at ididikit ang QR stamp sa unang pahina.</li>
+        <li><b>Loose-leaf books:</b> ginagawa sa computer (halimbawa, Excel), ipi-print, at ipapa-bind sa katapusan ng taon. Kailangan muna ng Permit to Use bago gamitin. Ire-register sa ORUS sa loob ng 15 araw pagkatapos ng taon.</li>
+        <li><b>Computerized books:</b> gamit ang accounting system. Kailangan muna ng Acknowledgment Certificate mula sa BIR.</li>
+      </ul>
+      <p class="note">Freelancer o maliit na negosyo? Karaniwang sapat na ang journal at ledger. Kung VAT-registered ka o malaki ang volume, mas praktikal ang loose-leaf o computerized.</p>
+
+      <h2 id="g-tax">Hakbang 6: Piliin ang tax option mo, 8% o graduated</h2>
+      <p>Kung non-VAT ka at hindi lalampas sa ₱3 million ang gross sales mo, puwede kang pumili:</p>
+      <ul class="ticks">
+        <li><b>8% income tax:</b> isang flat rate sa gross sales o receipts na lampas ₱250,000. Wala nang hiwalay na 3% percentage tax. Simple at madalas mas mababa para sa may maliit na gastos.</li>
+        <li><b>Graduated rates (0% hanggang 35%):</b> base sa net income, kasama ang 3% percentage tax. Mas bagay kung malaki ang gastos ng negosyo mo.</li>
+      </ul>
+      <p>Pinipili ang 8% sa registration mismo, o sa unang quarterly return ng taon. Kapag hindi ka pumili, graduated rates ang default.</p>
+      <div class="btns" style="margin-top:12px"><a class="btn line" href="#calculator">Subukan ang tax calculator</a></div>
+
+      <h2 id="g-display">Hakbang 7: I-display ang COR mo</h2>
+      <p>Idikit ang COR sa lugar kung saan madaling makita ng customers, gaya ng cashier o reception. Para sa online businesses, ang BIR Registration Seal Badge (RMC 38-2026) ang katumbas nito online. Tingnan ang <button type="button" class="linkbtn" data-to="g-online">section para sa online sellers</button>.</p>
+
+      <h2 id="g-online">Para sa online sellers</h2>
+      <ul class="ticks">
+        <li><b>Dapat registered ka bago magbenta.</b> Hindi na pinapayagan ng mga e-marketplace ang mga seller na hindi naka-register sa BIR (RR 16-2023).</li>
+        <li><b>Withholding tax ng platform.</b> Kapag lumampas sa ₱500,000 ang taunang remittance sa iyo, magkakaltas ang platform o e-wallet ng 1% sa kalahati ng gross remittance (0.5% ng benta). Puwede mo itong ibawas sa income tax mo, kaya itabi ang mga certificate (BIR Form 2307).</li>
+        <li><b>Sworn declaration.</b> Kung hindi lalampas sa ₱500,000 ang inaasahan mong remittance, magsumite sa platform ng sworn declaration na na-receive ng BIR, para hindi ka makaltasan.</li>
+        <li><b>BIR Registration Seal Badge.</b> Nakukuha ito sa ORUS at ipinapakita sa online store o page mo. <b>Sinuspinde muna ng BIR ang mandatory display</b> (RMC 113-2026), pero puwede mo pa rin itong ipakita para makita ng buyers na legit ka.</li>
+        <li><b>E-invoicing.</b> Ang mga negosyong nagbebenta online na <b>hindi micro taxpayer</b> (₱3 million pataas ang benta kada taon) ay kailangang mag-issue ng electronic invoices simula December 31, 2026. Exempted ang micro taxpayers.</li>
+      </ul>
+
+      <h2 id="g-free">Para sa freelancers at professionals</h2>
+      <ul class="ticks">
+        <li><b>Hindi kailangan ng DTI</b> kung sarili mong pangalan ang gamit mo sa trabaho at invoices.</li>
+        <li><b>May trabaho ka rin?</b> Mixed-income earner ka. Gamitin ang TIN mula sa employer mo, at i-register ang freelance work mo gamit ang Form 1901.</li>
+        <li><b>Foreign clients</b> (Upwork, Fiverr, direct clients sa abroad): kailangan mo pa ring mag-register at mag-file. Income mo pa rin ito kahit sa ibang bansa galing ang bayad.</li>
+        <li><b>Corporate clients sa Pilipinas</b> ay karaniwang nagkakaltas ng 5% o 10% na withholding tax at nagbibigay ng BIR Form 2307. Itabi ang lahat ng 2307, dahil ibinabawas ito sa income tax mo.</li>
+        <li><b>Content creators at influencers</b> ay itinuturing ng BIR na self-employed, kaya pareho ang proseso.</li>
+      </ul>
+
+      <h2 id="g-cost">Magkano lahat?</h2>
+      <table class="mini"><thead><tr><th>Item</th><th>Gastos</th></tr></thead><tbody>
+        <tr><td>DTI business name</td><td>₱230 hanggang ₱2,030, kasama ang DST</td></tr>
+        <tr><td>Barangay clearance at mayor's permit</td><td>Iba-iba bawat LGU, depende sa negosyo at capital</td></tr>
+        <tr><td>BIR registration</td><td>₱0, plus ₱30 DST sa COR</td></tr>
+        <tr><td>Invoices</td><td>Presyo ng BIR Printed Invoices o ng accredited printer</td></tr>
+        <tr><td>Books of accounts</td><td>Presyo ng journal at ledger, o ng printing at binding ng loose-leaf</td></tr>
+      </tbody></table>
+      <p class="note">Hindi pa kasama ang professional fees kung magpapatulong ka sa isang accountant.</p>
+
+      <h2 id="g-after">Pagkatapos mag-register: ano ang ifa-file mo?</h2>
+      <p>Nakalista sa COR mo ang eksaktong tax returns mo. Para sa karaniwang non-VAT na freelancer o sole proprietor:</p>
+      <table class="mini"><thead><tr><th>Return</th><th>Kailan</th></tr></thead><tbody>
+        <tr><td>2551Q percentage tax (hindi kasama kung 8% ka)</td><td>Kada quarter</td></tr>
+        <tr><td>1701Q quarterly income tax</td><td>Kada quarter</td></tr>
+        <tr><td>1701 o 1701A annual income tax</td><td>April 15 kada taon</td></tr>
+        <tr><td>0619E / 1601EQ, 1601C at iba pa</td><td>Kung nakalista sa COR, halimbawa kung may empleyado ka o nagbabayad ng renta</td></tr>
+      </tbody></table>
+      <p class="tip">Kailangan mong mag-file kahit walang benta sa isang quarter. "No operations" o zero ang ilalagay, pero dapat pa ring i-file.</p>
+      <div class="btns" style="margin-top:12px"><a class="btn line" href="#tax-calendar">Tingnan ang tax calendar</a></div>
+
+      <h2 id="g-mistakes">Mga madalas na pagkakamali</h2>
+      <ul class="ticks">
+        <li>Kumuha ng bagong TIN kahit may TIN na mula sa dating trabaho</li>
+        <li>Nagsimulang magbenta o tumanggap ng bayad bago ma-register sa BIR</li>
+        <li>Hindi nag-file dahil "wala namang benta"</li>
+        <li>Hindi nakapili ng 8% sa tamang panahon, kaya napunta sa graduated rates</li>
+        <li>Hindi na-renew ang mayor's permit tuwing January</li>
+        <li>Hindi nag-issue ng invoice sa bawat benta, kasama ang cash at GCash</li>
+        <li>Itinapon o nawala ang mga BIR Form 2307 mula sa clients o platforms</li>
+      </ul>
+
+      <h2 id="g-check">Checklist</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> DTI business name (kung kailangan)</label></li>
+        <li><label><input type="checkbox"> Barangay clearance</label></li>
+        <li><label><input type="checkbox"> Mayor's permit o business permit</label></li>
+        <li><label><input type="checkbox"> BIR registration sa ORUS at COR (Form 2303)</label></li>
+        <li><label><input type="checkbox"> Invoices: BIR Printed Invoices o ATP</label></li>
+        <li><label><input type="checkbox"> Books of accounts na naka-register sa ORUS</label></li>
+        <li><label><input type="checkbox"> Napiling tax option: 8% o graduated</label></li>
+        <li><label><input type="checkbox"> Naka-display ang COR, o ang seal badge kung online</label></li>
+        <li><label><input type="checkbox"> Naka-save sa calendar ang filing deadlines</label></li>
+      </ul>
+
+      <div class="panel gold" style="margin-top:28px"><h3 style="margin-bottom:6px">Ayaw mo nang mag-abala?</h3><p style="margin:0 0 14px">Kami na ang bahala sa buong registration: DTI, LGU, BIR, invoices at books. Para sa sole proprietors, nagsisimula ang aming fee sa ₱7,500.</p><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book>Book a free consultation</a></div></div>
+
+      <h3 style="margin-top:28px">Sources</h3>
+      <p class="note">BIR Checklist of Documentary Requirements for self-employed individuals (Form 1901); BIR ORUS (orus.bir.gov.ph); DTI Business Name Registration System (bnrs.dti.gov.ph); Republic Act No. 11976 (EOPT Act) and RR 7-2024 as amended by RR 11-2024 and RR 6-2026; RMC 65-2025 and RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 and RMC 113-2026 (Registration Seal Badge); RR 11-2025 as amended by RR 26-2025, and RMC 98-2026 (e-invoicing).</p>
+      <p class="note" style="margin-top:10px">Ang guide na ito ay pangkalahatang impormasyon lamang, updated December 2026. Hindi ito kapalit ng professional advice para sa sitwasyon mo. Puwedeng magbago ang mga patakaran ng BIR, DTI at LGU, kaya i-check ang pinakabagong issuances o kumonsulta sa amin.</p>
+    </article>
+    <aside class="side">
+      <div class="panel gold"><h3 style="margin-bottom:8px">Need help registering?</h3><p class="note" style="margin-bottom:14px">Send us your details and we'll handle DTI, LGU and BIR for you.</p><div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line" data-book>Book a meeting</a></div></div>
+      <div class="panel"><h3 style="margin-bottom:6px">More guides</h3><p class="note">Coming soon: invoices and books, monthly and quarterly filings, 8% vs graduated, year-end, selling online, and what to do about missed deadlines.</p></div>
+    </aside>
+  </div>
+</section>
+
 <section data-page="privacy">
   <div class="crumbs" data-crumbs="Privacy notice"></div>
   <div class="sec" style="max-width:820px">
@@ -597,7 +809,7 @@ footer a:hover{color:var(--pill)}
     <div class="fgrid">
       <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div><a class="birbox" href="#about" style="padding:10px 12px"><img src="bir-badge.png" alt="BIR Registration Seal Badge 2026 of Robledo Tax and Accounting Services, with QR code for verification" width="900" height="321" loading="lazy"></a><span class="birnote">BIR Registered. Scan the QR code to verify, or tap for a larger badge.</span></div>
       <div><b>Services</b><div id="footSvc"></div></div>
-      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#tax-calendar">Tax calendar</a><a href="#quote">Get a quote</a><a href="#contact">Contact us</a><a href="#privacy">Privacy notice</a></div>
+      <div><b>Company</b><a href="#about">About us</a><a href="#calculator">Tax calculator</a><a href="#tax-calendar">Tax calendar</a><a href="#guide-registration">Registration guide</a><a href="#quote">Get a quote</a><a href="#contact">Contact us</a><a href="#privacy">Privacy notice</a></div>
       <div><b>Connect</b><a href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a><a href="mailto:louie@rtas.ph">louie@rtas.ph</a><a href="tel:+639954185506">0995 418 5506</a><a href="https://www.facebook.com/profile.php?id=61588423855900" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="legal">© 2026 Robledo Tax and Accounting Services · General Trias, Cavite, Philippines</div>
@@ -705,7 +917,7 @@ const route=()=>{
   const svc=S.find(s=>s.id===h);
   const name=svc?'service':(pages.some(p=>p.dataset.page===h)&&h!=='service'?h:'home');
   pages.forEach(p=>p.classList.toggle('show',p.dataset.page===name));
-  const top=svc||name==='services'?'services':(name==='calculator'||name==='tax-calendar')?'tools':name;
+  const top=svc||name==='services'?'services':(name==='calculator'||name==='tax-calendar')?'tools':name.startsWith('guide-')?'guides':name;
   navs.forEach(n=>n.classList.toggle('on',n.dataset.nav===top));
   if(svc){
     document.getElementById('svcCrumbs').innerHTML=crumbs(['Home','#home'],['Services','#services'],[svc.t]);
@@ -715,11 +927,12 @@ const route=()=>{
     document.getElementById('svcOthers').innerHTML=S.map(s=>`<a class="lnk${s===svc?' cur':''}" href="#${s.id}">${s.t}</a>`).join('');
     document.getElementById('fSvc').value=svc.t;
   }
-  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',quote:'Get a quote',privacy:'Privacy notice',contact:'Contact us'})[name]+' · RTAS');
+  document.title=(svc?svc.t:name==='home'?'Robledo Tax and Accounting':({services:'Services',about:'About us',calculator:'Tax calculator','tax-calendar':'Tax calendar',quote:'Get a quote','guide-registration':'Registration guide',privacy:'Privacy notice',contact:'Contact us'})[name]+' · RTAS');
   closeMenus();
   window.scrollTo(0,0);
 };
 window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(!t)return;e.preventDefault();const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 dds.forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
 document.addEventListener('click',e=>{if(!dds.some(d=>d.contains(e.target))&&window.innerWidth>1210)closeDD()});
