@@ -38,8 +38,8 @@ nav>a,.dd>button{white-space:nowrap;color:#fff;text-decoration:none;font:700 15p
 nav>a:hover,.dd>button:hover{background:rgba(255,255,255,.08)}
 nav>a.on,.dd>button.on{background:var(--pill);color:#221a0c}
 nav>a.on::after,.dd>button.on::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:4px;background:var(--pill)}
-.bookbtn{border:1.5px solid var(--pill)!important;color:var(--pill)!important;margin-left:6px}
-.bookbtn:hover{background:var(--pill)!important;color:#221a0c!important}
+.bookbtn{border:1.5px solid var(--pill)!important;background:var(--pill)!important;color:#221a0c!important;margin-left:6px}
+.bookbtn:hover{background:#e6c27e!important;border-color:#e6c27e!important;color:#221a0c!important}
 .dd{position:relative}
 .dd svg{width:12px;height:12px}
 .menu{position:absolute;top:calc(100% + 12px);left:0;width:300px;background:var(--card);color:var(--ink);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:8px;display:none}
@@ -293,6 +293,19 @@ footer a:hover{color:var(--pill)}
 .checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}
 .checklist input{width:20px;height:20px;accent-color:var(--gold);margin-top:2px;flex:none}
 .menu .soon{display:block;padding:10px 16px;font-size:13.5px;color:var(--soft);font-style:italic}
+.herocta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}.herocta span{font-size:14px;color:#ecebe6}
+.btn.dark{background:#272a33;color:#fff;border-color:#272a33}.btn.dark:hover{background:#3a3d47;border-color:#3a3d47;color:#fff}
+.cc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:860px){.cc{grid-template-columns:minmax(0,1fr)}}
+.ccbox{padding:clamp(18px,2.4vw,26px)}
+.ccctl{display:flex;flex-wrap:wrap;gap:12px 16px;margin-bottom:18px}.ccctl label{flex:1 1 200px;max-width:320px}
+.ccgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;align-items:start}.ccgrid h3{margin-bottom:8px}
+@media(max-width:860px){.ccgrid{grid-template-columns:minmax(0,1fr)}}
+.ccl{list-style:none;padding:0;margin:0;display:grid}.ccl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ccd{font-weight:700;color:var(--goldink)}.ccd.past{color:var(--soft)}.late{display:block;font-style:normal;font-size:13px;color:#b3261e}
+@media(max-width:480px){.ccl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fab{display:none}
+@media(max-width:760px){.fab{display:flex;align-items:center;gap:8px;position:fixed;right:14px;bottom:14px;z-index:40;background:var(--pill);color:#221a0c;font-weight:800;font-size:15px;text-decoration:none;padding:12px 16px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.fab svg{width:20px;height:20px}body[data-view=quote] .fab,body:has(#nav.open) .fab{display:none}footer{padding-bottom:70px}}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .err{color:#b3261e;font-weight:600;font-size:14.5px;margin:0;min-height:0}
 :root[data-theme=dark] .err{color:#ff8a80}
@@ -329,7 +342,7 @@ footer a:hover{color:var(--pill)}
       <div class="dd"><button type="button" data-nav="guides" aria-expanded="false">Guides <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="menu"><a href="#guide-registration">Registering your business (DTI, LGU, BIR)</a><span class="soon">More chapters coming soon</span></div></div>
       <a href="#quote" data-nav="quote">Get a quote</a>
       <a href="#contact" data-nav="contact">Contact us</a>
-      <a class="bookbtn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a meeting</a>
+      <a class="bookbtn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Free 30-min consult</a>
     </nav>
   </div>
 </header>
@@ -339,12 +352,39 @@ footer a:hover{color:var(--pill)}
 <section data-page="home">
   <div class="crumbs"><span>Home</span></div>
   <div class="hero" data-scene>
-    <div class="txt"><h1 class="big"><span>Go legit. File taxes.</span> <em>Stay compliant.</em></h1><p>BIR and SEC compliance, books of accounts, financial statements and audit for Philippine businesses and individual taxpayers, led by a CPA with 15+ years in Big 4 and international practice.</p><div class="quick" data-quick></div></div>
+    <div class="txt"><h1 class="big"><span>Go legit. File taxes.</span> <em>Stay compliant.</em></h1><p>BIR and SEC compliance, books of accounts, financial statements and audit for Philippine businesses and individual taxpayers, led by a CPA with 15+ years in Big 4 and international practice.</p><div class="herocta"><a class="btn" data-book>Book a free consultation</a><span>30 minutes online. Free, no obligation.</span></div><div class="quick" data-quick></div></div>
   </div>
 
   <div class="sec">
     <div class="sechead"><div><h2>Our services</h2><p>Pick one service or combine them into a monthly retainer. Every engagement starts with a review of your Certificate of Registration.</p></div><a class="more" href="#services">All services →</a></div>
     <div class="cards" id="homeCards"></div>
+  </div>
+
+  <div class="sec" id="corCheck">
+    <div class="cc panel gold">
+      <div>
+        <p class="eyebrow">Free for business owners</p>
+        <h2 style="font-size:clamp(24px,2.8vw,32px);margin-bottom:10px">Not sure where to start?</h2>
+        <p style="margin:0 0 14px">Upload your Certificate of Registration and see what you need to file and when. Then talk it through with a CPA, free for 30 minutes.</p>
+        <ul class="ticks" style="margin-bottom:18px">
+          <li><b>Your filing obligations</b>, read from your COR, with your first and upcoming deadlines</li>
+          <li><b>8% or graduated rates:</b> what your COR shows, plus a calculator to compare</li>
+          <li><b>Clear next steps</b>, and a free 30-minute online call with a CPA</li>
+        </ul>
+        <div class="btns"><a class="btn dark" data-book>Book my free 30 minutes</a></div>
+        <p class="note" style="margin-top:8px">30 minutes online. Free, no obligation.</p>
+      </div>
+      <div class="panel ccbox">
+        <h3 style="margin-bottom:10px">Free COR check</h3>
+        <label class="drop" for="ccFile"><input id="ccFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b id="ccName">Upload your COR</b><i>PDF, JPG or PNG, up to 10 MB</i></span></label>
+        <div id="tsCC" class="ts"></div>
+        <p class="status" id="ccMsg" role="status"></p>
+        <p class="err" id="ccErr" role="alert"></p>
+        <p class="note" style="margin-top:12px">No COR yet? Read our <a href="#guide-registration">registration guide</a>.</p>
+        <p class="note" style="margin-top:6px">Your COR is read by AI only to find your tax types and registration date. It is not saved.</p>
+      </div>
+    </div>
+    <div id="ccOut" class="panel hide" style="margin-top:20px" aria-live="polite"></div>
   </div>
 
   <div class="stats">
@@ -372,9 +412,9 @@ footer a:hover{color:var(--pill)}
       <div class="btns"><a class="btn line" href="#about">About RTAS</a></div>
     </div>
     <div class="panel gold">
-      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Not sure what you need to file?</h2>
-      <p>Send us your Certificate of Registration. We'll list every return you're registered for and when each one is due.</p>
-      <div class="btns"><a class="btn line" href="#quote">Get a fee estimate</a><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free consultation</a></div>
+      <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">Starting a business?</h2>
+      <p>Our step-by-step guide covers DTI, barangay, mayor's permit and BIR registration, updated for 2026.</p>
+      <div class="btns"><a class="btn" href="#guide-registration">Read the registration guide</a></div>
     </div>
   </div>
 
@@ -766,7 +806,7 @@ footer a:hover{color:var(--pill)}
       <p>Robledo Tax and Accounting Services (RTAS) respects your privacy and handles personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
       <h3>What we collect</h3><p>When you request a proposal, contact us or book a meeting, we collect the details you give us: your name, business name, email, mobile number, your answers to our quote questions, your message, and your Certificate of Registration if you choose to upload it.</p>
       <h3>Why we collect it</h3><p>Only to respond to you, prepare a proposal, and provide the services you engage us for. We do not sell your data or use it for unrelated marketing.</p>
-      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for an estimate, it is sent securely to Anthropic's Claude AI service only to identify the tax types listed on it. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
+      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for a fee estimate or a free COR check, it is sent securely to Anthropic's Claude AI service only to identify the tax types, registration date and tax option listed on it. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
       <h3>How long we keep it</h3><p>If you engage RTAS, your information becomes part of your client records and is kept for as long as the law requires. If you do not engage us, we delete your request and any uploaded file within six months.</p>
       <h3>Your rights</h3><p>You may ask to access, correct or delete your personal data, or withdraw your consent, at any time by emailing louie@rtas.ph.</p>
       <p class="note">Last updated: December 2026</p>
@@ -816,6 +856,7 @@ footer a:hover{color:var(--pill)}
   </div>
 </footer>
 
+<a class="fab" data-book aria-label="Book a free 30-minute consultation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Free 30-min consult</a>
 <script>
 {
 const G='#c8a05a';
@@ -916,7 +957,7 @@ const route=()=>{
   const h=(location.hash||'#home').slice(1);
   const svc=S.find(s=>s.id===h);
   const name=svc?'service':(pages.some(p=>p.dataset.page===h)&&h!=='service'?h:'home');
-  pages.forEach(p=>p.classList.toggle('show',p.dataset.page===name));
+  pages.forEach(p=>p.classList.toggle('show',p.dataset.page===name));document.body.dataset.view=name;
   const top=svc||name==='services'?'services':(name==='calculator'||name==='tax-calendar')?'tools':name.startsWith('guide-')?'guides':name;
   navs.forEach(n=>n.classList.toggle('on',n.dataset.nav===top));
   if(svc){
@@ -1115,6 +1156,14 @@ $('qCor').addEventListener('change',async e=>{
     else ts.reset(corWid);
   }catch(err){corFail('The security check could not load. You can continue and tick your taxes instead.')}
 });
+function qApply(j){
+  if(j.type)qF.querySelector(`input[name=type][value=${j.type}]`).checked=true;
+  qShowType();qRenderForms(j.forms);
+  qCorRead=true;qOther=j.other||[];
+  const tip=$('qReadTip');
+  tip.innerHTML=`<b>We read your COR.</b> We ticked the tax returns we found. Please check them, and pick the option that describes you best.${qOther.length?` Also on your COR: ${qOther.map(esc).join(', ')}. We'll quote these separately.`:''}`;
+  tip.classList.remove('hide');qGo(2);
+}
 async function qReadCor(tok){
   const f=qCorFile;if(!f||qReadFor===f)return;qReadFor=f;
   corMsg('Reading your COR... this takes a few seconds.');
@@ -1125,12 +1174,7 @@ async function qReadCor(tok){
       const m=j.error&&!/^reader-/.test(j.error)?j.error:j.isCor===false?'This doesn\'t look like a BIR Certificate of Registration (Form 2303).':'We couldn\'t read the tax types on this file.';
       corFail(m+' You can try a clearer copy, or continue and tick your taxes.');return;
     }
-    if(j.type)qF.querySelector(`input[name=type][value=${j.type}]`).checked=true;
-    qShowType();qRenderForms(j.forms);
-    qCorRead=true;qOther=j.other||[];
-    const tip=$('qReadTip');
-    tip.innerHTML=`<b>We read your COR.</b> We ticked the tax returns we found. Please check them, and pick the option that describes you best.${qOther.length?` Also on your COR: ${qOther.map(esc).join(', ')}. We'll quote these separately.`:''}`;
-    tip.classList.remove('hide');corMsg('');qGo(2);
+    corMsg('');qApply(j);
   }catch(err){corFail('We couldn\'t read your COR right now.')}
 }
 // estimate
@@ -1205,6 +1249,91 @@ form.addEventListener('submit',e=>{
   done.innerHTML=`<b>Your inquiry is ready.</b> Send it to louie@rtas.ph by email, or copy it into Viber or Messenger.<pre>${esc(body)}</pre><div class="btns"><a class="btn" href="${esc(href)}">Open in email</a><button type="button" class="btn line" id="copy">Copy message</button></div>`;
   document.getElementById('copy').addEventListener('click',ev=>{navigator.clipboard.writeText(body).then(()=>{ev.target.textContent='Copied'},()=>{ev.target.textContent='Select the text above to copy'})});
 });
+// ---- Free COR check (home) ----
+const CCF={ITQ:{n:'Income tax',i:'1701Q every quarter, 1701 or 1701A every April',e:'1702Q every quarter, 1702 every April'},'2551Q':{n:'Percentage tax',i:'2551Q every quarter'},'2550Q':{n:'Value-added tax',i:'2550Q and SLSP every quarter'},'0619E':{n:'Expanded withholding tax',i:'0619E monthly, 1601EQ and QAP every quarter, 1604E every year'},'1601C':{n:'Withholding tax on compensation',i:'1601C monthly, 1604C every year'},'0619F':{n:'Final withholding tax',i:'0619F monthly, 1601FQ every quarter, 1604F every year'}};
+let ccWid=null,ccF=null,ccFor=null,ccData=null;
+const ccSay=(m,e)=>{$('ccMsg').textContent=m||'';$('ccErr').textContent=e||''};
+$('ccFile').addEventListener('change',async e=>{
+  let f=e.target.files[0];ccSay();if(!f)return;
+  if(!/^(application\/pdf|image\/(jpeg|png))$/.test(f.type)){ccSay('','Please upload your COR as a PDF, JPG or PNG.');return}
+  if(f.type!=='application/pdf'&&f.size>2.5*1024*1024)f=await qShrink(f);
+  if(f.size>10*1024*1024){ccSay('','This file is larger than 10 MB. Please upload a smaller PDF or photo.');return}
+  ccF=f;ccFor=null;$('ccName').textContent=f.name;ccSay('Checking that you are not a robot...');
+  try{const ts=await tsLoad();if(ccWid===null)ccWid=ts.render('#tsCC',{sitekey:TS_KEY,callback:t=>ccRead(t),'error-callback':()=>ccSay('','The security check could not load. Please refresh the page.')});else ts.reset(ccWid)}
+  catch(err){ccSay('','The security check could not load. Please refresh the page.')}
+});
+async function ccRead(tok){
+  const f=ccF;if(!f||ccFor===f)return;ccFor=f;ccSay('Reading your COR... this takes a few seconds.');
+  const fd=new FormData();fd.append('cor',f);fd.append('cf-turnstile-response',tok);
+  try{
+    const r=await fetch(QUOTE_API+'/read-cor',{method:'POST',body:fd});const j=await r.json();
+    if(!r.ok||!j.ok){ccSay('',(j.error&&!/^reader-/.test(j.error)?j.error:j.isCor===false?'This doesn\'t look like a BIR Certificate of Registration (Form 2303).':'We couldn\'t read the tax types on this file.')+' Try a clearer copy, or book a free consultation and we\'ll go through it with you.');return}
+    ccData={type:j.type||'sole',forms:j.forms,other:j.other||[],regDate:j.regDate||'',eight:j.eight===true?'yes':j.eight===false?'no':'unsure'};
+    ccSay();ccRender();$('ccOut').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){ccSay('','We couldn\'t read your COR right now. Please try again in a moment.')}
+}
+const ccEvents=d=>{
+  const ent=d.type==='opc'||d.type==='corp',f=new Set(d.forms),ev=[];
+  const vat=f.has('2550Q'),eight=!ent&&!vat&&d.eight==='yes';
+  const reg=d.regDate?new Date(d.regDate+'T00:00'):null;
+  let y=today.getFullYear(),m=today.getMonth()+1-4;while(m<1){m+=12;y--}
+  if(reg&&reg>D(today.getFullYear()-2,today.getMonth()+1,1)&&reg<D(y,m,1)){y=reg.getFullYear();m=reg.getMonth()+1}
+  const add=(k,t,date)=>{const a=adj(date);ev.push({k,t,date:a})};
+  const endY=today.getFullYear()+1,endM=today.getMonth()+1;
+  for(;y<endY||(y===endY&&m<=endM);m===12?(y++,m=1):m++){
+    if(reg&&D(y,m,lastDay(y,m))<reg)continue;
+    const ny=m===12?y+1:y,nm=m===12?1:m+1,mo=`${MN[m-1]} ${y}`,ql=`Q${m/3} ${y}`;
+    if(f.has('0619E'))m%3?add('0619E',`0619E for ${mo}`,D(ny,nm,10)):add('1601EQ',`1601EQ and QAP for ${ql}`,D(ny,nm,lastDay(ny,nm)));
+    if(f.has('0619F'))m%3?add('0619F',`0619F for ${mo}`,D(ny,nm,10)):add('1601FQ',`1601FQ for ${ql}`,D(ny,nm,lastDay(ny,nm)));
+    if(f.has('1601C'))add('1601C',`1601C for ${mo}`,m===12?D(ny,1,15):D(ny,nm,10));
+    if(m%3===0){
+      if(f.has('2551Q')&&!eight&&!vat)add('2551Q',`2551Q for ${ql}`,D(ny,nm,25));
+      if(vat)add('2550Q',`2550Q and SLSP for ${ql}`,D(ny,nm,25));
+      if(f.has('ITQ')&&m!==12){if(ent){const e=D(y,m,lastDay(y,m));e.setDate(e.getDate()+60);add('ITQ',`1702Q for ${ql}`,e)}else add('ITQ',`1701Q for ${ql}`,D(y,{3:5,6:8,9:11}[m],15))}
+    }
+    if(m===12){
+      if(f.has('ITQ'))add('ITR',ent?`1702 annual income tax return for ${y}`:`1701 or 1701A annual income tax return for ${y}`,D(y+1,4,15));
+      if(f.has('0619E'))add('1604E',`1604E annual alphalist for ${y}`,D(y+1,3,1));
+      if(f.has('1601C'))add('1604C',`1604C annual alphalist and 2316s for ${y}`,D(y+1,1,31));
+      if(f.has('0619F'))add('1604F',`1604F annual alphalist for ${y}`,D(y+1,1,31));
+    }
+  }
+  return ev.sort((a,b)=>a.date-b.date);
+};
+const ccFmt=d=>`${WD[d.getDay()]}, ${MN[d.getMonth()].slice(0,3)} ${d.getDate()}, ${d.getFullYear()}`;
+function ccRender(){
+  const d=ccData,ent=d.type==='opc'||d.type==='corp',vat=d.forms.includes('2550Q');
+  const ev=ccEvents(d),reg=d.regDate?new Date(d.regDate+'T00:00'):null;
+  const isNew=reg&&reg>D(today.getFullYear()-1,today.getMonth()+1,today.getDate());
+  const firsts=[];if(isNew){const seen=new Set();for(const x of ev){if(!seen.has(x.k)){seen.add(x.k);firsts.push(x)}}}
+  const next=ev.filter(x=>x.date>=today).slice(0,6);
+  const li=x=>`<li><span class="ccd${x.date<today?' past':''}">${ccFmt(x.date)}</span><span>${esc(x.t)}${x.date<today?' <em class="late">Already due. If not yet filed, file as soon as possible.</em>':''}</span></li>`;
+  let eightMsg='';
+  if(ent)eightMsg='The 8% option is only for individuals. Corporations and OPCs pay regular corporate income tax.';
+  else if(vat)eightMsg='You are VAT-registered, so the 8% option is not available to you.';
+  else if(d.eight==='yes')eightMsg='On the 8% income tax option, you file 1701Q and the annual ITR, and you don\'t file 2551Q. The 8% applies to gross sales above ₱250,000, or to all of it if you also earn a salary.';
+  else eightMsg=(d.eight==='no'?'You are on graduated rates and file 2551Q.':'Your COR doesn\'t show the 8% option, so you are likely on graduated rates and file 2551Q.')+' If your gross sales will stay at ₱3 million or below, you can choose 8% at registration or on your first quarterly return of the year. Compare both before you decide.';
+  const rows=d.forms.map(k=>`<tr><td>${CCF[k].n}</td><td>${k==='ITQ'&&ent?CCF[k].e:k==='2551Q'&&d.eight==='yes'&&!ent?'Not filed while you are on the 8% option':CCF[k].i}</td></tr>`).join('');
+  const o=$('ccOut');
+  o.innerHTML=`<div class="sechead" style="margin-bottom:14px"><div><h2 style="font-size:clamp(24px,2.8vw,30px)">Your COR check</h2><p>Based on what we read from your COR. Check the details below and change them if needed.</p></div></div>
+  <div class="ccctl"><label for="ccType">Taxpayer<select id="ccType"><option value="sole">Individual (self-employed or sole proprietor)</option><option value="opc">One Person Corporation</option><option value="corp">Corporation or partnership</option></select></label><label for="ccReg">Date of registration<input id="ccReg" type="date" value="${d.regDate}"></label>${!ent&&!vat?`<label for="ccEight">8% income tax option<select id="ccEight"><option value="yes">Yes, I chose 8%</option><option value="no">No, graduated rates</option><option value="unsure">Not sure</option></select></label>`:''}</div>
+  <div class="ccgrid">
+    <div><h3>Your tax returns</h3><table class="mini"><thead><tr><th>Tax type</th><th>What you file</th></tr></thead><tbody>${rows}</tbody></table>${d.other.length?`<p class="tip">Also on your COR: ${d.other.map(esc).join(', ')}. We'll go through these in your consultation.</p>`:''}</div>
+    <div>${firsts.length?`<h3>Your first filings</h3><ul class="ccl">${firsts.map(li).join('')}</ul>`:''}<h3${firsts.length?' style="margin-top:18px"':''}>Next deadlines</h3>${next.length?`<ul class="ccl">${next.map(li).join('')}</ul>`:'<p class="note">No deadlines found for these tax types.</p>'}${!reg?'<p class="note" style="margin-top:8px">Add your date of registration to see your first filings.</p>':''}</div>
+  </div>
+  <div class="ccgrid" style="margin-top:6px">
+    <div class="panel gold"><h3 style="margin-bottom:6px">8% or graduated rates?</h3><p style="margin:0 0 12px">${eightMsg}</p>${!ent&&!vat?'<div class="btns"><a class="btn line" href="#calculator">Compare in the tax calculator</a></div>':''}</div>
+    <div><h3>Your next steps</h3><ul class="ticks">${isNew?'<li>Register your books of accounts in ORUS and get your invoices (BIR Printed Invoices or an Authority to Print)</li>':''}<li>File every return on time, even in months or quarters with no sales</li><li>Issue an invoice for every sale, and keep every 2307 your clients give you</li>${d.forms.includes('0619E')||d.forms.includes('1601C')?'<li>Withhold tax on rent, professional fees or salaries you pay, and give 2307 or 2316 certificates</li>':''}<li>Save these dates, or follow our <a href="#tax-calendar">tax calendar</a></li></ul></div>
+  </div>
+  <div class="panel gold" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between"><div><h3 style="margin-bottom:4px">Talk it through with a CPA, free</h3><p class="note">30 minutes online. We'll go through your COR, your deadlines and the best tax option for you.</p></div><div class="btns"><a class="btn dark" href="${BOOK}" target="_blank" rel="noopener">Book my free 30 minutes</a><button type="button" class="btn line" id="ccQuote">Get a fee estimate</button></div></div>
+  <p class="note" style="margin-top:12px">Dates assume a calendar-year taxpayer and are moved to the next working day for weekends and holidays (holidays listed through 2027). This is general guidance from your COR, not a review of your records.</p>`;
+  o.classList.remove('hide');
+  $('ccType').value=d.type;if($('ccEight'))$('ccEight').value=d.eight;
+  $('ccType').onchange=e=>{d.type=e.target.value;ccRender()};
+  $('ccReg').onchange=e=>{d.regDate=e.target.value;ccRender()};
+  if($('ccEight'))$('ccEight').onchange=e=>{d.eight=e.target.value;ccRender()};
+  $('ccQuote').onclick=()=>{qCorFile=ccF;$('qCorName').textContent=ccF?ccF.name:'Choose your COR file';qApply({type:d.type,forms:d.forms,other:d.other});location.hash='#quote'};
+}
 route();
 }
 </script>
