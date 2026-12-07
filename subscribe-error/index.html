@@ -322,7 +322,7 @@ footer a:hover{color:var(--pill)}
 .ccd{font-weight:700;color:var(--goldink)}.ccd.past{color:var(--soft)}.late{display:block;font-style:normal;font-size:13px;color:#b3261e}
 @media(max-width:480px){.ccl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .fab{display:none}
-@media(max-width:760px){.fab{display:flex;align-items:center;gap:8px;position:fixed;right:14px;bottom:14px;z-index:40;background:var(--pill);color:#221a0c;font-weight:800;font-size:15px;text-decoration:none;padding:12px 16px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.fab svg{width:20px;height:20px}body[data-view=quote] .fab,body:has(#nav.open) .fab{display:none}footer{padding-bottom:70px}}
+@media(max-width:760px){.fab{display:flex;opacity:0;transform:translateY(130%);pointer-events:none;transition:opacity .2s,transform .2s;align-items:center;gap:8px;position:fixed;right:14px;bottom:14px;z-index:40;background:var(--pill);color:#221a0c;font-weight:800;font-size:15px;text-decoration:none;padding:12px 16px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.fab svg{width:20px;height:20px}body[data-view=quote] .fab,body:has(#nav.open) .fab{display:none}.fab.on{opacity:1;transform:none;pointer-events:auto}}
 .h2s{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
 #ccOut{display:grid;gap:20px;margin-top:20px}#ccOut.hide{display:none}
 .fbar{display:flex;justify-content:flex-end;margin-bottom:6px}
@@ -384,6 +384,54 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 .big2 b{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .big2 span{color:#cfcdc6;font-size:13.5px;display:block}
 #tsBox{min-height:0}
+
+/* home hero v2 */
+.hero.home{height:auto;min-height:clamp(440px,46vw,600px);display:flex;align-items:flex-end}
+.hero.home .txt{position:relative;left:auto;right:auto;bottom:auto;padding:clamp(110px,10vw,150px) clamp(20px,3.5vw,44px) clamp(22px,3vw,36px)}
+.brandline{margin:0 0 10px!important;font-weight:800;letter-spacing:.01em;font-size:clamp(15px,1.5vw,18px)!important;color:#fff!important}
+.brandline em{font-style:normal;color:#e2c07f}
+.hero.home h1{font-size:clamp(30px,4.4vw,54px);letter-spacing:-.03em;line-height:1.06;max-width:15em}
+.btn.ghost{background:rgba(22,22,28,.25);color:#fff;border-color:rgba(255,255,255,.75)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.herofine{font-size:14px!important;margin:8px 0 0!important}
+.cred{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
+.cred a.who{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
+.cred a.who img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--pill)}
+.cred a.who span{border-bottom:1px solid rgba(255,255,255,.4)}
+.cred a.who:hover span{border-color:var(--pill)}
+.cred a.birchip{display:inline-flex;align-items:center;background:#fff;border-radius:6px;padding:4px 8px;min-height:44px}
+.cred a.birchip img{height:36px;width:auto}
+@media(max-width:640px){.hero.home .txt{padding-top:120px}.herocta .btn{flex:1 1 100%}}
+/* quote start */
+.startgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+@media(max-width:700px){.startgrid{grid-template-columns:minmax(0,1fr)}}
+.startcard{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.startcard h3{margin:0;font-size:18px}
+.startcard .note{flex:1}
+.startcard .btn{align-self:flex-start}
+.startcard .fname{font-size:14px;font-weight:700;word-break:break-all;margin:0}
+.ainote{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin:4px 0 0}
+.ainote b{color:var(--ink)}
+.presel{margin-bottom:14px}
+/* estimate scope */
+.scope{margin-top:16px;display:grid;gap:12px}
+.scope h3{margin:0 0 6px}
+.scope ul{margin:0}
+.scope ul.plain{padding-left:20px;display:grid;gap:4px}
+/* sample result */
+.sample{margin-top:22px}
+.sample>summary{cursor:pointer;font-weight:800;color:var(--goldink);font-size:17px;padding:6px 0}
+.sample .samplebody{display:grid;gap:16px;margin-top:10px}
+.sample .tag{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--tint);border:1px solid var(--gold);color:var(--goldink);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+/* service extras */
+.svcx{margin-top:22px}
+.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 4px}
+@media(max-width:900px){.pkg{grid-template-columns:minmax(0,1fr)}}
+.pkg>div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card)}
+.pkg h4{margin:0 0 6px;font-size:16px}
+.pkg ul{font-size:14.5px}
+.svcq{margin-top:20px}
+.startcard label.btn:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
 [data-page]{display:none}
 [data-page].show{display:block;animation:fade .35s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -414,8 +462,8 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 
 <section data-page="home">
   <div class="crumbs"><span>Home</span></div>
-  <div class="hero" data-scene>
-    <div class="txt"><h1 class="big"><span>Go legit. File taxes.</span> <em>Stay compliant.</em></h1><p>Accounting, BIR tax filing, bookkeeping, business registration and audit for small businesses, freelancers and corporations in General Trias, Cavite, Metro Manila and across Luzon, and online nationwide. Led by a CPA with 15+ years of Big 4 and international experience.</p><div class="herocta"><a class="btn" data-book>Book a free consultation</a><span>30 minutes online. Free, no obligation.</span></div><div class="quick" data-quick></div></div>
+  <div class="hero home" data-scene>
+    <div class="txt"><p class="brandline">Go legit. File taxes. <em>Stay compliant.</em></p><h1>CPA-led tax and accounting for small businesses and freelancers</h1><p>BIR registration, tax filing, bookkeeping and audit for clients in General Trias, Cavite, Metro Manila, Luzon and online nationwide.</p><div class="herocta" id="heroCta"><a class="btn" data-book>Book a free 30-minute call</a><a class="btn ghost" href="/get-a-quote/">Get a fee estimate</a></div><p class="herofine">The call is online and free, with no obligation. Estimates take about a minute.</p><div class="cred"><a class="who" href="/about/"><img src="/louie.jpg" alt="" width="40" height="40"><span>Louie Martin H. Robledo, CPA · General Trias, Cavite</span></a><a class="birchip" href="/about/#bir" aria-label="BIR registered: see RTAS's BIR registration badge"><img src="/bir-badge.png" alt="BIR Registration Seal Badge 2026" width="900" height="321"></a></div><div class="quick" data-quick="nobook"></div></div>
   </div>
 
   <div class="sec">
@@ -498,7 +546,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
   <div class="sec svcgrid">
     <article class="panel" id="svcBody"></article>
     <aside class="side">
-      <div class="panel gold"><h3 style="margin-bottom:8px">Talk to us about this</h3><p class="note" style="margin-bottom:14px">Send your COR or a short note on what you need, and we will reply with a scope and fixed fee.</p><div class="btns"><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free consultation</a></div></div>
+      <div class="panel gold"><h3 style="margin-bottom:8px">Talk to us about this</h3><p class="note" style="margin-bottom:14px">See an estimated fee range in about a minute, or talk it through with a CPA for free.</p><div class="btns"><a class="btn" id="svcQuote" href="/get-a-quote/">Get a fee estimate</a><a class="btn line" href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a free 30-minute call</a></div></div>
       <div class="panel"><h3 style="margin-bottom:6px">Other services</h3><div id="svcOthers"></div></div>
     </aside>
   </div>
@@ -522,7 +570,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
         <div><strong>Part-time Instructor, 2012 to 2014</strong>Polytechnic University of the Philippines, Manila: financial, advanced financial and cost accounting</div>
         <div><strong>Part-time Instructor, 2024</strong>National University Dasmariñas: practical auditing, and auditing in a computerized environment</div>
       </div>
-      <div class="birpanel"><div class="birbox"><img src="/bir-badge.png" alt="BIR Registration Seal Badge 2026 with QR code" width="900" height="321" loading="lazy"></div><div><h3 style="margin:0 0 6px">BIR registered</h3><p style="margin:0;color:var(--soft);font-size:15px">RTAS is registered with the Bureau of Internal Revenue, Revenue District Office 54B, West Cavite. Scan the QR code on our Registration Seal Badge to confirm our registration directly on the BIR verification site.</p></div></div>
+      <div class="birpanel" id="bir"><div class="birbox"><img src="/bir-badge.png" alt="BIR Registration Seal Badge 2026 with QR code" width="900" height="321" loading="lazy"></div><div><h3 style="margin:0 0 6px">BIR registered</h3><p style="margin:0;color:var(--soft);font-size:15px">RTAS is registered with the Bureau of Internal Revenue, Revenue District Office 54B, West Cavite. Scan the QR code on our Registration Seal Badge to confirm our registration directly on the BIR verification site.</p></div></div>
       <h3 style="margin:22px 0 4px">Experience</h3>
       <ul class="time">
         <li><b>2026 to present</b><span><strong>Financial Controller</strong>, regional headquarters of a global renewable energy company</span></li>
@@ -598,19 +646,31 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 
 <section data-page="quote">
   <div class="crumbs" data-crumbs="Get a quote"></div>
-  <div class="hero" data-scene><div class="txt"><h1>Get a fee estimate in about a minute</h1><p>Upload your Certificate of Registration (BIR Form 2303). We'll pick out the tax returns you file and show an estimated fee range right away. Then request a formal proposal or book a call.</p></div></div>
+  <div class="hero" data-scene><div class="txt"><h1>Get a fee estimate in about a minute</h1><p>Answer a few questions, or upload your BIR Certificate of Registration and we'll pick out the tax returns you file. You'll see an estimated fee range right away, then you can request a formal proposal or book a free call.</p></div></div>
   <div class="sec qgrid">
     <div>
-      <ol class="qprog" id="qProg"><li class="on">Your COR</li><li>Your taxes</li><li>Services</li><li>Estimate</li></ol>
+      <ol class="qprog" id="qProg"><li class="on">Start</li><li>Your taxes</li><li>Services</li><li>Estimate</li></ol>
       <form id="qForm" class="panel" novalidate>
         <fieldset data-step="1">
-          <legend>Start with your Certificate of Registration</legend>
-          <p class="note" style="margin-bottom:12px">Upload your COR as a PDF or a clear photo, up to 10 MB. We only read the tax types listed on it.</p>
-          <label class="drop" for="qCor"><input id="qCor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b id="qCorName">Choose your COR file</b><i>PDF, JPG or PNG</i></span></label>
-          <div id="tsCor" class="ts"></div>
-          <p class="status" id="qCorMsg" role="status"></p>
-          <div id="qCorFail" class="hide"><p class="err" id="qCorErr" role="alert"></p><div class="btns" style="margin-top:10px"><button type="button" class="btn line" id="qCorManual">Continue and tick my taxes</button></div></div>
-          <p class="note" style="margin-top:16px"><button type="button" class="linkbtn" id="qNoCor">No COR yet, or rather answer a few questions instead?</button></p>
+          <legend>How would you like to start?</legend>
+          <p class="tip hide presel" id="qPreTip"></p>
+          <div class="startgrid">
+            <div class="startcard">
+              <h3>Answer a few questions</h3>
+              <p class="note">Best if you're not registered yet or don't have your COR with you. You'll tell us what you file and the services you need.</p>
+              <button type="button" class="btn" id="qNoCor">Answer a few questions</button>
+            </div>
+            <div class="startcard">
+              <h3>Upload your BIR Certificate of Registration</h3>
+              <p class="note">We'll tick the tax returns listed on your COR (BIR Form 2303) for you. PDF, JPG or PNG, up to 10 MB.</p>
+              <label class="btn" for="qCor"><input id="qCor" class="sr" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">Upload my COR</label>
+              <p class="fname" id="qCorName"></p>
+              <div id="tsCor" class="ts"></div>
+              <p class="status" id="qCorMsg" role="status"></p>
+              <div id="qCorFail" class="hide"><p class="err" id="qCorErr" role="alert"></p><div class="btns" style="margin-top:10px"><button type="button" class="btn line" id="qCorManual">Continue and tick my taxes</button></div></div>
+              <p class="ainote"><b>How your COR is handled.</b> It's read by Anthropic's Claude AI only to find your tax types, registration date and tax option. Our website doesn't store it, and Anthropic deletes it automatically within 30 days without using it to train AI. RTAS receives a copy only if you request a formal proposal. See the <a href="/privacy/">privacy notice</a>.</p>
+            </div>
+          </div>
         </fieldset>
         <fieldset data-step="2" class="hide">
           <p class="tip hide" id="qReadTip" style="margin-bottom:16px"></p>
@@ -624,11 +684,13 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
             <label><input type="radio" name="type" value="new"><span><b>Not yet registered</b><i>You're starting a business and need to register</i></span></label>
           </div>
           <div id="qPlanBox" class="hide">
-            <legend>What will you register?</legend>
-            <div class="opts3">
-              <label><input type="radio" name="plan" value="sole" checked><span><b>Sole proprietorship</b><i>DTI, BIR and LGU</i></span></label>
-              <label><input type="radio" name="plan" value="opc"><span><b>One Person Corporation</b><i>SEC, BIR and LGU</i></span></label>
-              <label><input type="radio" name="plan" value="corp"><span><b>Corporation</b><i>SEC, BIR and LGU</i></span></label>
+            <legend>What will you register as?</legend>
+            <p class="note" style="margin:-4px 0 12px">This decides which agencies we deal with, so it comes before your estimate.</p>
+            <div class="opts2" id="qPlan">
+              <label><input type="radio" name="plan" value="freelancer"><span><b>Freelancer or professional</b><i>BIR only. No DTI needed if you work under your own name</i></span></label>
+              <label><input type="radio" name="plan" value="sole"><span><b>Sole proprietor</b><i>DTI business name, then BIR</i></span></label>
+              <label><input type="radio" name="plan" value="opc"><span><b>One Person Corporation</b><i>SEC, then BIR. One owner</i></span></label>
+              <label><input type="radio" name="plan" value="corp"><span><b>Corporation or partnership</b><i>SEC, then BIR. Two or more owners</i></span></label>
             </div>
           </div>
           <div id="qFormsBox">
@@ -658,7 +720,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
         <label for="rCor" id="rCorBox">Certificate of Registration (optional, PDF, JPG or PNG up to 10 MB)<input id="rCor" name="cor" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
         <label for="rMsg">Anything else we should know?<textarea id="rMsg" name="message" placeholder="e.g. We're behind on our 2025 quarterly filings."></textarea></label>
         <label class="consent"><input type="checkbox" id="rOk" name="consent" value="yes"><span>I agree that RTAS may use the information and file I submit to prepare a proposal, as described in the <a href="/privacy/">privacy notice</a>.</span></label>
-        <label class="consent"><input type="checkbox" id="rNews" name="subscribe" value="yes"><span>Also send me RTAS What's New, with a 5% welcome code.</span></label>
+        <label class="consent"><input type="checkbox" id="rNews" name="subscribe" value="yes"><span>Also send me What's New, with a 5% welcome code.</span></label>
         <div id="tsBox" class="ts"></div>
         <p class="err" id="rErr" role="alert"></p>
         <div class="btns"><button class="btn" type="submit" id="rSend">Send my request</button></div>
@@ -666,9 +728,9 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
       <div id="qDone" class="panel gold hide" role="status"></div>
     </div>
     <aside class="side">
-      <div class="panel"><h3 style="margin-bottom:8px">How the estimate works</h3><ul class="ticks" style="font-size:15px"><li>Fees follow the tax returns you file. Quarterly-only filers are billed per quarter.</li><li>Ranges depend on your volume of transactions and are confirmed in a formal proposal.</li><li>Government fees, taxes and penalties are not included.</li><li>Your COR is read by AI only to find your tax types. It is not saved, and it reaches us only if you request a proposal.</li></ul></div>
+      <div class="panel"><h3 style="margin-bottom:8px">How the estimate works</h3><ul class="ticks" style="font-size:15px"><li>Fees follow the tax returns you file. Quarterly-only filers are billed per quarter.</li><li>Ranges depend on your volume of transactions and are confirmed in a formal proposal.</li><li>Taxes and penalties are not included.</li><li>Government fees and printing costs are paid by you directly to the agency or printer.</li></ul></div>
       <div class="panel"><h3 style="margin-bottom:8px">Late on your filings?</h3><p class="note" style="margin-bottom:12px">Use our free compliance check to list your returns and estimate penalties before you get a quote.</p><a class="btn line" href="/compliance-check/">Free compliance check</a></div>
-      <div class="panel gold"><h3 style="margin-bottom:8px">Rather talk first?</h3><p class="note" style="margin-bottom:12px">Book a free 30-minute online consultation.</p><a class="btn" data-book>Book a meeting</a></div>
+      <div class="panel gold"><h3 style="margin-bottom:8px">Rather talk first?</h3><p class="note" style="margin-bottom:12px">Book a free 30-minute online consultation.</p><a class="btn" data-book>Book a free 30-minute call</a></div>
     </aside>
   </div>
 </section>
@@ -701,7 +763,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 <path class="ra" d="M542 200H556"/>
 </svg><figcaption>Figure 1. Which offices you go through, in order.</figcaption></figure>
 <div class="paths"><div><div class="en"><b>Freelancer or professional</b><span>Writer, designer, VA, consultant, doctor, lawyer or content creator, working under your own name.</span></div><div class="tl"><b>Freelancer o professional</b><span>Writer, designer, VA, consultant, doctor, lawyer, content creator. Sarili mong pangalan ang gamit mo.</span></div></div><div><div class="en"><b>Sole proprietor</b><span>A store, café, salon, catering or any business with a business name and one owner.</span></div><div class="tl"><b>Sole proprietor</b><span>Tindahan, café, salon, catering, o anumang negosyo na may business name at ikaw lang ang may-ari.</span></div></div><div><div class="en"><b>Online seller</b><span>Selling on Shopee, Lazada, TikTok Shop, Facebook or your own website.</span></div><div class="tl"><b>Online seller</b><span>Nagbebenta sa Shopee, Lazada, TikTok Shop, Facebook o sariling website.</span></div></div></div>
-<p class="rnote"><b>RTAS note:</b> <span class="en">Planning an OPC or corporation? That route starts with the SEC before the BIR. <a href="/get-a-quote/">Get a quote</a> or <a data-book>book a meeting</a> and we'll guide you.</span><span class="tl">OPC o corporation ang balak mo? SEC muna bago BIR ang proseso nito. <a href="/get-a-quote/">Humingi ng quote</a> o <a data-book>mag-book ng meeting</a> para matulungan ka namin.</span></p>
+<p class="rnote"><b>RTAS note:</b> <span class="en">Planning an OPC or corporation? That route starts with the SEC before the BIR. <a href="/get-a-quote/?service=register&amp;plan=opc">Get a fee estimate</a> or <a data-book>book a meeting</a> and we'll guide you.</span><span class="tl">OPC o corporation ang balak mo? SEC muna bago BIR ang proseso nito. <a href="/get-a-quote/">Humingi ng quote</a> o <a data-book>mag-book ng meeting</a> para matulungan ka namin.</span></p>
 <h2 id="g-before"><span class="en">Before you start</span><span class="tl">Bago ka magsimula</span></h2>
 <div class="en"><ul class="ticks">
 <li><b>Your TIN.</b> If you already have one, for example from a previous job, <b>keep using it.</b> Having two TINs is not allowed.</li>
@@ -789,14 +851,14 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 <div class="en"><ul class="ticks"><li>Getting a new TIN when you already have one from a previous job</li><li>Selling or accepting payments before registering with the BIR</li><li>Not filing because "there were no sales"</li><li>Missing the window to choose 8%, ending up on graduated rates</li><li>Forgetting to renew the mayor's permit every January</li><li>Not issuing an invoice for every sale, including cash and e-wallet payments</li><li>Losing the BIR Form 2307s from clients or platforms</li></ul></div><div class="tl"><ul class="ticks"><li>Kumuha ng bagong TIN kahit may TIN na mula sa dating trabaho</li><li>Nagsimulang magbenta o tumanggap ng bayad bago ma-register sa BIR</li><li>Hindi nag-file dahil "wala namang benta"</li><li>Hindi nakapili ng 8% sa tamang panahon, kaya napunta sa graduated rates</li><li>Hindi na-renew ang mayor's permit tuwing January</li><li>Hindi nag-issue ng invoice sa bawat benta, kasama ang cash at GCash</li><li>Itinapon o nawala ang mga BIR Form 2307 mula sa clients o platforms</li></ul></div>
 <h2 id="g-check">Checklist</h2>
 <ul class="checklist"><li><label><input type="checkbox"> <span class="en">DTI business name (if needed)</span><span class="tl">DTI business name (kung kailangan)</span></label></li><li><label><input type="checkbox"> <span class="en">Barangay clearance</span><span class="tl">Barangay clearance</span></label></li><li><label><input type="checkbox"> <span class="en">Mayor's or business permit</span><span class="tl">Mayor's permit o business permit</span></label></li><li><label><input type="checkbox"> <span class="en">BIR registration in ORUS and COR (Form 2303)</span><span class="tl">BIR registration sa ORUS at COR (Form 2303)</span></label></li><li><label><input type="checkbox"> <span class="en">Invoices: BIR Printed Invoices or ATP</span><span class="tl">Invoices: BIR Printed Invoices o ATP</span></label></li><li><label><input type="checkbox"> <span class="en">Books of accounts registered in ORUS</span><span class="tl">Books of accounts na naka-register sa ORUS</span></label></li><li><label><input type="checkbox"> <span class="en">Tax option chosen: 8% or graduated</span><span class="tl">Napiling tax option: 8% o graduated</span></label></li><li><label><input type="checkbox"> <span class="en">COR displayed, or the seal badge if online</span><span class="tl">Naka-display ang COR, o ang seal badge kung online</span></label></li><li><label><input type="checkbox"> <span class="en">Filing deadlines saved in your calendar</span><span class="tl">Naka-save sa calendar ang filing deadlines</span></label></li></ul>
-<div class="panel gold" style="margin-top:28px"><div class="en"><h3 style="margin-bottom:6px">Rather leave it to us?</h3><p style="margin:0 0 14px">We handle the whole registration: DTI, LGU, BIR, invoices and books. For sole proprietors, our fee starts at ₱7,500.</p></div><div class="tl"><h3 style="margin-bottom:6px">Ayaw mo nang mag-abala?</h3><p style="margin:0 0 14px">Kami na ang bahala sa buong registration: DTI, LGU, BIR, invoices at books. Para sa sole proprietors, nagsisimula ang aming fee sa ₱7,500.</p></div><div class="btns"><a class="btn" href="/get-a-quote/">Get a quote</a><a class="btn line" data-book><span class="en">Book a free consultation</span><span class="tl">Mag-book ng free consultation</span></a></div></div>
-<div style="margin-top:28px"><div class="subbox"><div><h3>Get RTAS What's New</h3><p>Monthly compliance updates (BIR, SEC, LGU), new free tools and guides. Get a <b>5% welcome code</b> and your own <b>referral code</b> when you subscribe.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subGN">Name</label><input id="subGN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subGE">Email</label><input id="subGE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me RTAS What's New. I can unsubscribe anytime. See the <a href="/privacy/">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div></div>
+<div class="panel gold" style="margin-top:28px"><div class="en"><h3 style="margin-bottom:6px">Rather leave it to us?</h3><p style="margin:0 0 14px">We handle DTI and BIR registration, your Authority to Print for invoices, and your manual books. LGU permits are available as a separate service. For sole proprietors, our fee starts at ₱7,500.</p></div><div class="tl"><h3 style="margin-bottom:6px">Ayaw mo nang mag-abala?</h3><p style="margin:0 0 14px">Kami na ang bahala sa DTI at BIR registration, Authority to Print para sa invoices, at manual books mo. Hiwalay na serbisyo ang LGU permits. Para sa sole proprietors, nagsisimula ang aming fee sa ₱7,500.</p></div><div class="btns"><a class="btn" href="/get-a-quote/?service=register"><span class="en">Get a fee estimate</span><span class="tl">Alamin ang fee</span></a><a class="btn line" data-book><span class="en">Book a free consultation</span><span class="tl">Mag-book ng free consultation</span></a></div></div>
+<div style="margin-top:28px"><div class="subbox"><div><h3>What's New</h3><p>Upcoming BIR deadlines, practical tax tips, and new tools from RTAS. Subscribers get a <b>5% welcome code</b> and a personal <b>referral code</b>.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subGN">Name</label><input id="subGN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subGE">Email</label><input id="subGE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me What's New emails from RTAS. I can unsubscribe anytime. See the <a href="/privacy/">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div></div>
 <h3 style="margin-top:28px"><span class="en">Official sources</span><span class="tl">Mga opisyal na sources</span></h3>
 <ul class="srclist"><li><a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener">BIR ORUS</a></li><li><a href="https://www.bir.gov.ph/newbizreg/" target="_blank" rel="noopener">BIR New Business Registration</a></li><li><a href="https://www.bir.gov.ph" target="_blank" rel="noopener">BIR website</a></li><li><a href="https://bnrs.dti.gov.ph" target="_blank" rel="noopener">DTI Business Name Registration System</a></li><li><a href="https://business.gov.ph/" target="_blank" rel="noopener">Philippine Business Hub</a></li></ul>
 <div class="en"><p class="note">Regulations referred to: Republic Act No. 11976 (EOPT Act); RR 7-2024 as amended by RR 11-2024 and RR 6-2026; RMC 65-2025 and RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 and RMC 113-2026 (Registration Seal Badge); RR 11-2025 as amended by RR 26-2025, and RMC 98-2026 (e-invoicing); BIR Checklist of Documentary Requirements for self-employed individuals. Copies are available on the BIR website under revenue issuances.</p><p class="note" style="margin-top:10px">This guide is general information written by RTAS, updated December 2026. It is not a substitute for professional advice for your situation, and it is not an official publication of the BIR, DTI or any LGU. Rules can change, so check the latest issuances or talk to us.</p></div><div class="tl"><p class="note">Mga regulasyong binanggit: Republic Act No. 11976 (EOPT Act); RR 7-2024 na inamyendahan ng RR 11-2024 at RR 6-2026; RMC 65-2025 at RMC 4-2026 (books of accounts); RR 16-2023 (online sellers); RMC 38-2026 at RMC 113-2026 (Registration Seal Badge); RR 11-2025 na inamyendahan ng RR 26-2025, at RMC 98-2026 (e-invoicing); BIR Checklist of Documentary Requirements para sa self-employed. Makikita ang mga kopya sa BIR website, sa revenue issuances.</p><p class="note" style="margin-top:10px">Ang guide na ito ay pangkalahatang impormasyon na isinulat ng RTAS, updated December 2026. Hindi ito kapalit ng professional advice para sa sitwasyon mo, at hindi ito opisyal na publikasyon ng BIR, DTI o anumang LGU. Puwedeng magbago ang mga patakaran, kaya i-check ang pinakabagong issuances o kumonsulta sa amin.</p></div>
     </article>
     <aside class="side">
-      <div class="panel gold"><div class="en"><h3 style="margin-bottom:8px">Need help registering?</h3><p class="note" style="margin-bottom:14px">Send us your details and we'll handle DTI, LGU and BIR for you.</p></div><div class="tl"><h3 style="margin-bottom:8px">Kailangan ng tulong?</h3><p class="note" style="margin-bottom:14px">Ipadala ang details mo at kami na ang bahala sa DTI, LGU at BIR.</p></div><div class="btns"><a class="btn" href="/get-a-quote/">Get a quote</a><a class="btn line" data-book>Book a meeting</a></div></div>
+      <div class="panel gold"><div class="en"><h3 style="margin-bottom:8px">Need help registering?</h3><p class="note" style="margin-bottom:14px">We handle DTI and BIR for you, with LGU permits as a separate service.</p></div><div class="tl"><h3 style="margin-bottom:8px">Kailangan ng tulong?</h3><p class="note" style="margin-bottom:14px">Kami na ang bahala sa DTI at BIR, at hiwalay na serbisyo ang LGU permits.</p></div><div class="btns"><a class="btn" href="/get-a-quote/?service=register">Get a fee estimate</a><a class="btn line" data-book>Book a meeting</a></div></div>
       <div class="panel"><div class="en"><h3 style="margin-bottom:6px">More guides</h3><p class="note">Coming soon: invoices and books, monthly and quarterly filings, 8% vs graduated, year-end, selling online, and what to do about missed deadlines.</p></div><div class="tl"><h3 style="margin-bottom:6px">Iba pang guides</h3><p class="note">Malapit na: invoices at books, monthly at quarterly filings, 8% vs graduated, year-end, online selling, at kung ano ang gagawin sa mga na-miss na deadline.</p></div></div>
     </aside>
   </div>
@@ -821,12 +883,29 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
         <div id="tsCC" class="ts"></div>
         <p class="status" id="ccMsg" role="status"></p>
         <p class="err" id="ccErr" role="alert"></p>
-        <p class="note" style="margin-top:12px">No COR yet? Read our <a href="/registration-guide/">registration guide</a>.</p>
-        <p class="note" style="margin-top:6px">Your COR is read by AI only to find your tax types, registration date and tax option. It is not saved.</p>
+        <p class="ainote" style="margin-top:12px"><b>How your COR is handled.</b> It's read by Anthropic's Claude AI only to find your tax types, registration date and tax option. Our website doesn't store it, and Anthropic deletes it automatically within 30 days without using it to train AI. RTAS never receives your COR from this check. If you ask us to email your summary, RTAS receives the summary only. See the <a href="/privacy/">privacy notice</a>.</p>
+        <p class="note" style="margin-top:10px">No COR yet? Read our <a href="/registration-guide/">registration guide</a>. Want to see the result first? <a href="#ccSample" data-to="ccSample">View a sample</a>.</p>
       </div>
     </div>
+    <details class="sample panel" id="ccSample">
+      <summary>See a sample result before you upload</summary>
+      <div class="samplebody">
+        <p class="note"><span class="tag">Sample only</span><br>A freelancer on the 8% income tax option, registered in September 2026, a micro taxpayer, who hasn't filed the first quarterly return yet. Your result follows your own COR and answers.</p>
+        <div class="ccgrid">
+          <div><h3>Your first filings</h3><ul class="ccl"><li><span class="ccd past">Nov 16, 2026</span><span>1701Q quarterly income tax, Q3 2026</span></li></ul>
+          <h3 style="margin-top:18px">Coming up</h3><ul class="ccl"><li><span class="ccd">Apr 15, 2027</span><span>1701A annual income tax return for 2026</span></li><li><span class="ccd">May 17, 2027</span><span>1701Q quarterly income tax, Q1 2027</span></li></ul></div>
+          <div><h3>8% or graduated rates</h3><p>The COR shows the 8% option, so no 2551Q percentage tax returns are due. The calculator compares both rates for your income.</p>
+          <h3 style="margin-top:18px">Have you filed these?</h3><ul class="ccl"><li><span class="ccd past">1701Q Q3 2026</span><span>Not yet filed. Tax due entered: ₱6,000</span></li></ul></div>
+        </div>
+        <div><h3>Penalty estimate, computed up to December 15, 2026</h3>
+          <div class="tblwrap"><table class="mini pen"><thead><tr><th>Return</th><th>Days late</th><th>Basic tax</th><th>Surcharge</th><th>Interest</th><th>Compromise</th><th>Total</th></tr></thead><tbody><tr><td>1701Q Q3 2026</td><td>29</td><td>₱6,000.00</td><td>₱600.00</td><td>₱28.60</td><td>₱1,500.00</td><td>₱8,128.60</td></tr></tbody></table></div>
+          <p class="note" style="margin-top:8px">Micro taxpayer rates under the EOPT Act: 10% surcharge, 6% yearly interest counted by the day, and 50% of the RMO 7-2015 compromise.</p>
+          <p class="caveat sm">Estimate only, to give you an idea. These amounts and views are RTAS's own, not the BIR's, and the BIR has full discretion over the final amounts.</p></div>
+        <div><h3>Next steps</h3><p>File and pay the late return, then keep to the dates above. Your real result also lets you email yourself the summary and book a free 30-minute call with a CPA.</p></div>
+      </div>
+    </details>
     <div id="ccOut" class="hide" aria-live="polite"></div>
-    <div style="margin-top:20px"><div class="subbox"><div><h3>Stay ahead of BIR deadlines</h3><p>Monthly compliance updates (BIR, SEC, LGU), new free tools and guides. Get a <b>5% welcome code</b> and your own <b>referral code</b> when you subscribe.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subCN">Name</label><input id="subCN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subCE">Email</label><input id="subCE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me RTAS What's New. I can unsubscribe anytime. See the <a href="/privacy/">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div></div>
+    <div style="margin-top:20px"><div class="subbox"><div><h3>What's New</h3><p>Upcoming BIR deadlines, practical tax tips, and new tools from RTAS. Subscribers get a <b>5% welcome code</b> and a personal <b>referral code</b>.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subCN">Name</label><input id="subCN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subCE">Email</label><input id="subCE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me What's New emails from RTAS. I can unsubscribe anytime. See the <a href="/privacy/">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div></div>
     <p class="caveat"><b>Important:</b> This check is an estimate for general information only, to give you an idea of your obligations and possible penalties. The amounts, views and opinions shown are RTAS's own and are not associated with or endorsed by the Bureau of Internal Revenue (BIR). The BIR has full discretion over the final amounts of tax, surcharge, interest and compromise penalty. It is not a substitute for professional advice on your records.</p>
   </div>
 </section>
@@ -859,7 +938,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
   </div>
 </section>
 <section data-page="notfound"><div class="crumbs" data-crumbs="Page not found"></div><div class="sec"><div class="panel" style="max-width:760px"><h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">We couldn't find that page</h1><p>The page may have moved. Try the search icon at the top, or go to one of these:</p><div class="btns" style="margin-top:16px"><a class="btn" href="/">Home</a><a class="btn line" href="/services/">Services</a><a class="btn line" href="/free-consultation/">Free consultation</a></div></div></div></section>
-<section data-page="subscribed"><div class="crumbs" data-crumbs="Subscribed"></div><div class="sec"><div class="panel gold" style="max-width:760px"><h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">You're subscribed</h1><p>Thank you for joining RTAS What's New. Your welcome email with your <b>5% welcome code</b> and <b>personal referral code</b> is on its way. If you don't see it in a few minutes, check your spam or promotions folder.</p><div class="btns" style="margin-top:16px"><a class="btn" href="/compliance-check/">Try the free compliance check</a><a class="btn line" href="/get-a-quote/">Get a quote</a><a class="btn line" href="/registration-guide/">Registration guide</a></div></div></div></section>
+<section data-page="subscribed"><div class="crumbs" data-crumbs="Subscribed"></div><div class="sec"><div class="panel gold" style="max-width:760px"><h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">You're subscribed</h1><p>Thank you for joining What's New. Your welcome email with your <b>5% welcome code</b> and <b>personal referral code</b> is on its way. If you don't see it in a few minutes, check your spam or promotions folder.</p><div class="btns" style="margin-top:16px"><a class="btn" href="/compliance-check/">Try the free compliance check</a><a class="btn line" href="/get-a-quote/">Get a quote</a><a class="btn line" href="/registration-guide/">Registration guide</a></div></div></div></section>
 <section data-page="subscribe-error" class="show"><div class="crumbs" data-crumbs="Subscription"></div><div class="sec"><div class="panel" style="max-width:760px"><h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">That link didn't work</h1><p>The confirmation link may be incomplete or already used. Please subscribe again from the box at the bottom of any page, or email louie@rtas.ph.</p><div class="btns" style="margin-top:16px"><a class="btn" href="/">Back to home</a></div></div></div></section>
 <section data-page="privacy">
   <div class="crumbs" data-crumbs="Privacy notice"></div>
@@ -869,7 +948,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
       <p>Robledo Tax and Accounting Services (RTAS) respects your privacy and handles personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
       <h3>What we collect</h3><p>When you request a proposal, contact us or book a meeting, we collect the details you give us: your name, business name, email, mobile number, your answers to our quote questions, your message, and your Certificate of Registration if you choose to upload it.</p>
       <h3>Why we collect it</h3><p>Only to respond to you, prepare a proposal, and provide the services you engage us for. We do not sell your data or use it for unrelated marketing.</p>
-      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for a fee estimate or a free compliance check, it is sent securely to Anthropic's Claude AI service only to identify the tax types, registration date and tax option listed on it. If you ask us to email you your compliance check summary, we send it to you and keep a copy in the RTAS mailbox. If you subscribe to RTAS What's New, we keep your name and email in our newsletter service (Brevo) only to send you updates, and we send a confirmation email first. You can unsubscribe at any time using the link in any newsletter. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
+      <h3>How it is handled</h3><p>When you upload your Certificate of Registration for a fee estimate or a free compliance check, it is sent securely to Anthropic's Claude AI service only to identify the tax types, registration date and tax option listed on it. Our website does not store the file. Anthropic automatically deletes it within 30 days and does not use it to train its AI models. RTAS receives a copy of your COR only if you request a formal proposal; the compliance check never sends us your COR. If you ask us to email you your compliance check summary, we send it to you and keep a copy in the RTAS mailbox. If you subscribe to What's New, we keep your name and email in our newsletter service (Brevo) only to send you updates, and we send a confirmation email first. You can unsubscribe at any time using the link in any newsletter. It is not saved by our website. Quote requests and uploaded files are sent directly to the RTAS email account hosted on Microsoft 365. Our website does not store them. Meeting bookings are handled by Microsoft Bookings. Only RTAS personnel handling your request can access your information.</p>
       <h3>How long we keep it</h3><p>If you engage RTAS, your information becomes part of your client records and is kept for as long as the law requires. If you do not engage us, we delete your request and any uploaded file within six months.</p>
       <h3>Your rights</h3><p>You may ask to access, correct or delete your personal data, or withdraw your consent, at any time by emailing louie@rtas.ph.</p>
       <p class="note">Last updated: December 2026</p>
@@ -909,7 +988,7 @@ footer .subbox{background:#32353f;border-color:#4a4d57;color:#fff}footer .subbox
 
 <footer>
   <div class="wrap">
-    <div class="subbox"><div><h3>RTAS What's New</h3><p>Monthly compliance updates (BIR, SEC, LGU), new free tools and guides. Get a <b>5% welcome code</b> and your own <b>referral code</b> when you subscribe.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subFN">Name</label><input id="subFN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subFE">Email</label><input id="subFE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me RTAS What's New. I can unsubscribe anytime. See the <a href="/privacy/">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div>
+    <div class="subbox"><div><h3>What's New</h3><p>Upcoming BIR deadlines, practical tax tips, and new tools from RTAS. Subscribers get a <b>5% welcome code</b> and a personal <b>referral code</b>.</p></div><form class="subform" novalidate><div class="subrow"><label class="sr" for="subFN">Name</label><input id="subFN" name="name" placeholder="Your name (optional)" autocomplete="name"><label class="sr" for="subFE">Email</label><input id="subFE" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free</button></div><label class="consent"><input type="checkbox" name="consent" value="yes"><span>Send me What's New emails from RTAS. I can unsubscribe anytime. See the <a href="/privacy/">privacy notice</a>.</span></label><div class="ts"></div><p class="err" role="alert"></p><p class="tip hide" role="status"></p></form></div>
     <div class="fgrid">
       <div><b>Robledo Tax and Accounting Services</b>Accounting, tax and compliance services for Philippine businesses and individual taxpayers.<div class="slogan">GO LEGIT. FILE TAXES. STAY COMPLIANT.</div><a class="birbox" href="/about/" style="padding:10px 12px"><img src="/bir-badge.png" alt="BIR Registration Seal Badge 2026 of Robledo Tax and Accounting Services, with QR code for verification" width="900" height="321" loading="lazy"></a><span class="birnote">BIR Registered. Scan the QR code to verify, or tap for a larger badge.</span></div>
       <div><b>Services</b><div id="footSvc"></div></div>
@@ -936,36 +1015,51 @@ const S=[
  {id:'bir-tax-filing',ic:'tax',t:'BIR Tax Filing and Compliance',s:'Monthly, quarterly and annual returns filed on time, based on the tax types in your COR.',
   o:['RTAS prepares and files your regular BIR returns based on the tax types registered in your Certificate of Registration. We work remotely: you send your sales, purchases and payroll data each month, we compute, file and send you the returns with payment details.','Retainers are priced per taxpayer. A sole proprietor and the corporation they own are separate taxpayers with separate filings.'],
   inc:['Income tax: 1701Q and 1701 for individuals, 1702Q and 1702 for corporations','VAT and percentage tax: 2550Q, 2551Q and the Summary List of Sales and Purchases','Expanded withholding: 0619E, 1601EQ, QAP and 2307 certificates','Withholding on compensation: 1601C, 1604C and 2316','Annual information returns: 1604E','Filing calendar and reminders so nothing is missed'],
+  q:'filing',qt:'Get a fee estimate for tax filing',
+  more:`<h2>What you receive after each filing</h2><ul class="ticks"><li><b>A copy of every return we file</b>, with the BIR's filing confirmation</li><li><b>Payment details:</b> the amount due, the deadline and the payment reference, so you can pay on time through your bank or another accredited channel</li><li><b>What's due next:</b> a short note listing your next returns and their deadlines</li><li><b>2307 certificates and supporting schedules</b> where your returns need them</li></ul><p class="note" style="margin-top:10px">Billing follows your returns: quarterly-only filers are billed per quarter, and clients with monthly returns or bookkeeping are billed per month.</p>`,
   who:'Sole proprietors, professionals, OPCs and corporations that want a CPA handling their filings every month.',
   x:'Bookkeeping, payroll computation and BIR audit representation are quoted separately unless included in your engagement letter.'},
  {id:'bookkeeping',ic:'books',t:'Bookkeeping and Books of Accounts',s:'BIR-compliant books kept from your sales, purchases and expenses, ready for filing and audit.',
   o:['Good books make every return easier and every BIR letter less stressful. RTAS keeps your books of accounts from your source documents, or sets you up to keep them yourself with Excel worksheets built for BIR requirements.'],
+  q:'books',qt:'Get a fee estimate for bookkeeping',
   inc:['General journal, cash receipts and disbursements, general ledger','Excel-based books of accounts and monthly summaries','Bank reconciliations','Bookkeeping coaching session for you or your staff','Catch-up and clean-up of prior periods'],
   who:'Small businesses without an in-house bookkeeper, and owners who want to keep their own books correctly.',
   x:'Reconstruction of missing records is scoped and quoted after we see what is available.'},
  {id:'financial-statements',ic:'fs',t:'Financial Statement Preparation',s:'Financial statements under PFRS, PFRS for SMEs or PFRS for Small Entities, ready for the SEC and BIR.',
   o:['RTAS prepares annual financial statements with notes, schedules and the supporting documents the SEC and BIR expect, and reconciles them to the returns you have filed during the year.'],
+  q:'fs',qt:'Get a fee estimate for financial statements',
   inc:['Statement of financial position, income statement, changes in equity and cash flows','Notes to financial statements under the applicable framework','Statement of management\'s responsibility and SEC cover sheet','Reconciliation of books to tax returns','Coordination with your external auditor'],
   who:'Corporations, OPCs and partnerships filing annual reports with the SEC, and individuals required to attach financial statements to their ITR.',
   x:'Where an audit is required, the audit itself is a separate engagement.'},
  {id:'audit-and-assurance',ic:'audit',t:'Audit and Assurance',s:'Independent audits and special engagements led by a former Big 4 audit senior manager.',
   o:['RTAS performs audits and related engagements with the planning, risk assessment and documentation standards of a Big 4 firm, sized for small and medium entities.'],
+  q:'audit',qt:'Get a fee estimate for an audit',
   inc:['Annual financial statement audits','Agreed-upon procedures, such as reviews of cash and bank movements','Independent review of accounting, tax and audit matters','Audits of homeowners\' associations and non-stock entities','Audit support for other CPA firms'],
   who:'Corporations, associations and firms that need an independent CPA, or management that wants an objective look at specific accounts.',
   x:'Each engagement starts with a proposal and engagement letter that set out scope, timeline and fees.'},
  {id:'business-registration',ic:'reg',t:'Business Registration and Corporate Set Up',s:'Registered correctly from day one, or updated when things change.',
   o:['Most compliance problems start at registration: the wrong line of business, a missing tax type, an old address. RTAS handles new registrations and the updates that come later.'],
-  inc:['DTI, SEC, BIR and LGU registration','OPC and corporation set up','COR updates: address, line of business, VAT to non-VAT','Authority to print and invoice set up','Branch closure and business closure with the BIR'],
+  inc:['DTI or SEC registration, then BIR registration and your Certificate of Registration (BIR Form 2303)','Authority to Print for your service invoices, coordinated with a BIR-accredited printer','Registration of your manual books of accounts','OPC and corporation set up','COR updates: address, line of business, VAT to non-VAT','Branch closure and business closure with the BIR','LGU permits, as a separate service where your city requires them'],
+  q:'register',qt:'Get a fee estimate for registration',
+  more:`<h2>New registration: what you get</h2><p>Every new registration package ends with the documents you need to operate legally with the BIR.</p>
+  <div class="pkg"><div><h4>Freelancer or professional</h4><ul class="ticks"><li>BIR Certificate of Registration (Form 2303)</li><li>Authority to Print for your service invoices</li><li>Registered manual books of accounts</li><li>Your 8% or graduated rate choice set up</li></ul><p class="note" style="margin-top:8px">No DTI needed if you work under your own name.</p></div>
+  <div><h4>Sole proprietor</h4><ul class="ticks"><li>DTI business name certificate</li><li>BIR Certificate of Registration (Form 2303)</li><li>Authority to Print for your service invoices</li><li>Registered manual books of accounts</li></ul></div>
+  <div><h4>OPC or corporation</h4><ul class="ticks"><li>SEC Certificate of Incorporation</li><li>BIR Certificate of Registration (Form 2303)</li><li>Authority to Print for your service invoices</li><li>Registered manual books of accounts</li></ul></div></div>
+  <h3>LGU permits, quoted separately</h3><p>Barangay clearance, mayor's or business permit, and the professional tax receipt (PTR) for professionals. Requirements and fees differ by city, so we quote this after we confirm where you operate. Online-only sellers may not need a mayor's permit, depending on the LGU.</p>
+  <h3>Government fees</h3><p>Our fee covers our professional services only. You pay government fees directly: the DTI business name fee, SEC filing fees, the ₱30 documentary stamp tax on your BIR registration, LGU fees, and invoice printing costs to the printer.</p>
+  <p class="note">Already registered and need a change? <a href="/get-a-quote/?service=update">Estimate a COR update</a> or <a href="/get-a-quote/?service=closure">a closure</a>.</p>`,
   who:'New business owners, and existing businesses whose registration no longer matches how they operate.',
   x:'Approval of registration changes rests with the BIR, SEC or LGU office concerned.'},
  {id:'advisory-and-training',ic:'adv',t:'Advisory, Training and Consultation',s:'A CPA to call when a transaction, notice or rule needs a second look.',
   o:['For owners and finance teams who handle their own work but want a CPA on call, RTAS offers consultation retainers, one-off advisory and practical trainings.'],
+  q:'training',qt:'Get a fee estimate for coaching',
   inc:['Accounting and tax consultation retainers','VAT and PEZA compliance advisory','Payroll, banking and government remittance support','Trainings on financial statements and practical tax compliance','Free webinars on VAT, percentage tax and EWT, announced on Facebook'],
   who:'Business owners, accounting staff and PEZA-registered companies that want a reliable second opinion.',
   x:'Representation in BIR audits or disputes is scoped separately.'}
 ];
+const BOOKURL='https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const META={"/": {"t": "Small Business Accountant in Cavite and Online | RTAS", "d": "BIR registration, tax filing, bookkeeping and audit for small businesses and freelancers in General Trias, Cavite, Metro Manila and Luzon. Free 30-minute consultation with a CPA."}, "/services/": {"t": "Accounting, Tax and BIR Compliance Services | RTAS", "d": "BIR tax filing, bookkeeping, financial statements, audit, business registration and advisory for small businesses and corporations in Cavite, Metro Manila, Luzon and online."}, "/about/": {"t": "About RTAS | Louie Martin H. Robledo, CPA, 15+ Years", "d": "Founded by Louie Martin H. Robledo, CPA, with 15+ years at SGV & Co. (EY), Deloitte Qatar, Isla Lipana & Co. (PwC) and US CPA firms, across 24 industries."}, "/tax-calculator/": {"t": "8% vs Graduated Income Tax Calculator (Philippines) | RTAS", "d": "Free calculator for freelancers, professionals and sole proprietors: compare the 8% income tax option against graduated rates with OSD or itemized deductions."}, "/tax-calendar/": {"t": "BIR Tax Calendar 2027: Filing Deadlines | RTAS", "d": "BIR, SEC, LGU, SSS, PhilHealth and Pag-IBIG deadlines from December 2026 to December 2027, adjusted for weekends and holidays."}, "/get-a-quote/": {"t": "Get a Fee Quote for Accounting and Tax Services | RTAS", "d": "Upload your COR and get an estimated fee range for BIR tax filing, bookkeeping, payroll, financial statements and registration in about a minute."}, "/compliance-check/": {"t": "BIR Penalty Calculator and Free Compliance Check | RTAS", "d": "Upload your COR to see your BIR filing deadlines and estimate surcharge, interest and compromise penalties for late returns, including EOPT rates for micro and small taxpayers."}, "/registration-guide/": {"t": "How to Register a Small Business: DTI, LGU and BIR (2026 Guide)", "d": "Step-by-step guide for freelancers, sole proprietors and online sellers: DTI business name, barangay and mayor's permit, BIR ORUS registration, invoices and books. English and Taglish."}, "/free-consultation/": {"t": "Free 30-Minute Consultation with a CPA | RTAS", "d": "Book a free 30-minute online consultation with a CPA about business registration, BIR filings, penalties, bookkeeping, and 8% or graduated tax rates."}, "/contact/": {"t": "Contact RTAS | Accountant in General Trias, Cavite", "d": "Email, call or message Robledo Tax and Accounting Services in General Trias, Cavite. Serving Cavite, Metro Manila and Luzon, and clients online nationwide."}, "/privacy/": {"t": "Privacy Notice | RTAS", "d": "How Robledo Tax and Accounting Services collects, uses and protects your personal data under the Data Privacy Act of 2012."}, "/subscribed/": {"t": "You're subscribed | RTAS", "d": "Thank you for subscribing to RTAS What's New."}, "/subscribe-error/": {"t": "Subscription link | RTAS", "d": "The subscription link did not work."}, "/services/bir-tax-filing/": {"t": "BIR Tax Filing and Compliance | RTAS Cavite and Online", "d": "Monthly, quarterly and annual returns filed on time, based on the tax types in your COR. Free 30-minute consultation."}, "/services/bookkeeping/": {"t": "Bookkeeping and Books of Accounts | RTAS Cavite and Online", "d": "BIR-compliant books kept from your sales, purchases and expenses, ready for filing and audit. Free 30-minute consultation."}, "/services/financial-statements/": {"t": "Financial Statement Preparation | RTAS Cavite and Online", "d": "Financial statements under PFRS, PFRS for SMEs or PFRS for Small Entities, ready for the SEC and BIR. Free 30-minute consultation."}, "/services/audit-and-assurance/": {"t": "Audit and Assurance | RTAS Cavite and Online", "d": "Independent audits and special engagements led by a former Big 4 audit senior manager. Free 30-minute consultation."}, "/services/business-registration/": {"t": "Business Registration and Corporate Set Up | RTAS Cavite and Online", "d": "Registered correctly from day one, or updated when things change. Free 30-minute consultation."}, "/services/advisory-and-training/": {"t": "Advisory, Training and Consultation | RTAS Cavite and Online", "d": "A CPA to call when a transaction, notice or rule needs a second look. Free 30-minute consultation."}, "/404/": {"t": "Page not found | RTAS", "d": "The page you are looking for could not be found."}};
+const META={"/": {"t": "Small Business Accountant in Cavite and Online | RTAS", "d": "BIR registration, tax filing, bookkeeping and audit for small businesses and freelancers in General Trias, Cavite, Metro Manila and Luzon. Free 30-minute consultation with a CPA."}, "/services/": {"t": "Accounting, Tax and BIR Compliance Services | RTAS", "d": "BIR tax filing, bookkeeping, financial statements, audit, business registration and advisory for small businesses and corporations in Cavite, Metro Manila, Luzon and online."}, "/about/": {"t": "About RTAS | Louie Martin H. Robledo, CPA, 15+ Years", "d": "Founded by Louie Martin H. Robledo, CPA, with 15+ years at SGV & Co. (EY), Deloitte Qatar, Isla Lipana & Co. (PwC) and US CPA firms, across 24 industries."}, "/tax-calculator/": {"t": "8% vs Graduated Income Tax Calculator (Philippines) | RTAS", "d": "Free calculator for freelancers, professionals and sole proprietors: compare the 8% income tax option against graduated rates with OSD or itemized deductions."}, "/tax-calendar/": {"t": "BIR Tax Calendar 2027: Filing Deadlines | RTAS", "d": "BIR, SEC, LGU, SSS, PhilHealth and Pag-IBIG deadlines from December 2026 to December 2027, adjusted for weekends and holidays."}, "/get-a-quote/": {"t": "Get a Fee Quote for Accounting and Tax Services | RTAS", "d": "Upload your COR and get an estimated fee range for BIR tax filing, bookkeeping, payroll, financial statements and registration in about a minute."}, "/compliance-check/": {"t": "BIR Penalty Calculator and Free Compliance Check | RTAS", "d": "Upload your COR to see your BIR filing deadlines and estimate surcharge, interest and compromise penalties for late returns, including EOPT rates for micro and small taxpayers."}, "/registration-guide/": {"t": "How to Register a Small Business: DTI, LGU and BIR (2026 Guide)", "d": "Step-by-step guide for freelancers, sole proprietors and online sellers: DTI business name, barangay and mayor's permit, BIR ORUS registration, invoices and books. English and Taglish."}, "/free-consultation/": {"t": "Free 30-Minute Consultation with a CPA | RTAS", "d": "Book a free 30-minute online consultation with a CPA about business registration, BIR filings, penalties, bookkeeping, and 8% or graduated tax rates."}, "/contact/": {"t": "Contact RTAS | Accountant in General Trias, Cavite", "d": "Email, call or message Robledo Tax and Accounting Services in General Trias, Cavite. Serving Cavite, Metro Manila and Luzon, and clients online nationwide."}, "/privacy/": {"t": "Privacy Notice | RTAS", "d": "How Robledo Tax and Accounting Services collects, uses and protects your personal data under the Data Privacy Act of 2012."}, "/subscribed/": {"t": "You're subscribed | RTAS", "d": "Thank you for subscribing to What's New from RTAS."}, "/subscribe-error/": {"t": "Subscription link | RTAS", "d": "The subscription link did not work."}, "/services/bir-tax-filing/": {"t": "BIR Tax Filing and Compliance | RTAS Cavite and Online", "d": "Monthly, quarterly and annual returns filed on time, based on the tax types in your COR. Free 30-minute consultation."}, "/services/bookkeeping/": {"t": "Bookkeeping and Books of Accounts | RTAS Cavite and Online", "d": "BIR-compliant books kept from your sales, purchases and expenses, ready for filing and audit. Free 30-minute consultation."}, "/services/financial-statements/": {"t": "Financial Statement Preparation | RTAS Cavite and Online", "d": "Financial statements under PFRS, PFRS for SMEs or PFRS for Small Entities, ready for the SEC and BIR. Free 30-minute consultation."}, "/services/audit-and-assurance/": {"t": "Audit and Assurance | RTAS Cavite and Online", "d": "Independent audits and special engagements led by a former Big 4 audit senior manager. Free 30-minute consultation."}, "/services/business-registration/": {"t": "Business Registration and Corporate Set Up | RTAS Cavite and Online", "d": "Registered correctly from day one, or updated when things change. Free 30-minute consultation."}, "/services/advisory-and-training/": {"t": "Advisory, Training and Consultation | RTAS Cavite and Online", "d": "A CPA to call when a transaction, notice or rule needs a second look. Free 30-minute consultation."}, "/404/": {"t": "Page not found | RTAS", "d": "The page you are looking for could not be found."}};
 const RT={"home": "/", "services": "/services/", "about": "/about/", "calculator": "/tax-calculator/", "tax-calendar": "/tax-calendar/", "quote": "/get-a-quote/", "compliance-check": "/compliance-check/", "guide-registration": "/registration-guide/", "privacy": "/privacy/", "contact": "/contact/", "free-consultation": "/free-consultation/", "subscribed": "/subscribed/", "subscribe-error": "/subscribe-error/"};
 const P2R={};Object.entries(RT).forEach(([k,v])=>P2R[v]=k);
 const SP=id=>'/services/'+id+'/';
@@ -980,7 +1074,7 @@ const chev='<svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="
 const crumbs=(...p)=>p.map((x,i)=>i<p.length-1?`<a href="${x[1]}">${x[0]}</a>${chev}`:`<span>${x[0]}</span>`).join('');
 document.querySelectorAll('[data-crumbs]').forEach(c=>c.innerHTML=crumbs(['Home','/'],[c.dataset.crumbs]));
 const quick=`<a href="https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8"/></svg>Book a meeting</a><a href="/contact/"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>E-mail us</a><a href="tel:+639954185506"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Call 0995 418 5506</a>`;
-document.querySelectorAll('[data-quick]').forEach(q=>q.innerHTML=quick);
+document.querySelectorAll('[data-quick]').forEach(q=>q.innerHTML=q.dataset.quick==='nobook'?quick.replace(/^<a [^>]*bookings[^]*?<\/a>/,''):quick);
 
 const scene=`<svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe6dc"/><stop offset="1" stop-color="#d6cebf"/></linearGradient>
@@ -1035,18 +1129,23 @@ const route=()=>{
     document.getElementById('svcCrumbs').innerHTML=crumbs(['Home','/'],['Services','/services/'],[svc.t]);
     document.getElementById('svcTitle').textContent=svc.t;
     document.getElementById('svcLead').textContent=svc.s;
-    document.getElementById('svcBody').innerHTML=`<h2>Overview</h2>${svc.o.map(p=>`<p>${p}</p>`).join('')}<h3>What is included</h3><ul class="ticks">${svc.inc.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Who it is for</h3><p>${svc.who}</p><p class="note">${svc.x}</p>`;
+    document.getElementById('svcBody').innerHTML=`<h2>Overview</h2>${svc.o.map(p=>`<p>${p}</p>`).join('')}<h3>What is included</h3><ul class="ticks">${svc.inc.map(x=>`<li>${x}</li>`).join('')}</ul>${svc.more?`<div class="svcx">${svc.more}</div>`:''}<h3>Who it is for</h3><p>${svc.who}</p><p class="note">${svc.x}</p>${svc.q?`<div class="btns svcq"><a class="btn" href="/get-a-quote/?service=${svc.q}">${svc.qt}</a><a class="btn line" data-book href="${BOOKURL}" target="_blank" rel="noopener">Book a free 30-minute call</a></div>`:''}`;
+    const sq=document.getElementById('svcQuote');if(sq){sq.href='/get-a-quote/?service='+(svc.q||'filing');sq.textContent=svc.qt||'Get a fee estimate'}
     document.getElementById('svcOthers').innerHTML=S.map(s=>`<a class="lnk${s===svc?' cur':''}" href="${SP(s.id)}">${s.t}</a>`).join('');
     document.getElementById('fSvc').value=svc.t;
   }
   const mk=svc?SP(svc.id):p,mt=META[mk]||META['/404/']||{t:'RTAS',d:''};document.title=mt.t;const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',mt.d);const cn=document.querySelector('link[rel=canonical]');if(cn&&META[mk])cn.setAttribute('href','https://rtas.ph'+mk);
   closeMenus();
   window.scrollTo(0,0);
+  const anc=location.hash.slice(1)&&!RT[location.hash.slice(1)]?document.getElementById(location.hash.slice(1)):null;
+  if(anc)setTimeout(()=>anc.scrollIntoView({block:'start'}),60);
+  if(name==='quote'&&window.qFromUrl)window.qFromUrl();
+  if(window.fabUpd)setTimeout(window.fabUpd,80);
 };
 window.addEventListener('hashchange',route);
 window.addEventListener('popstate',route);
 const go=u=>{history.pushState(null,'',u);route()};
-document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;const u=a.getAttribute('href');const p=u.split('#')[0];if(!(P2R[p]||/^\/services\/[a-z0-9-]+\/$/.test(p)))return;e.preventDefault();go(u)});
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;const u=a.getAttribute('href');const p=u.split(/[?#]/)[0];if(!(P2R[p]||/^\/services\/[a-z0-9-]+\/$/.test(p)))return;e.preventDefault();go(u)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(!t)return;e.preventDefault();const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 dds.forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
@@ -1164,16 +1263,27 @@ renderTC();
 
 const QUOTE_API='https://rtas-quote.louie-3f6.workers.dev';
 const TS_KEY='0x4AAAAAAGhL2_jlwZxnGbO8';
+const fab=document.querySelector('.fab');
+window.fabUpd=()=>{
+  if(!fab)return;
+  const sec=document.querySelector('[data-page].show'),vh=innerHeight;
+  const main=sec&&(sec.querySelector('#heroCta')||sec.querySelector('.hero'));
+  let on=!main||main.getBoundingClientRect().bottom<0;
+  const ft=document.querySelector('footer');if(on&&ft&&ft.getBoundingClientRect().top<vh)on=false;
+  if(on){const fr={l:innerWidth-260,t:vh-80};on=![...document.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]')].some(a=>{const r=a.getBoundingClientRect();return r.width&&r.bottom>fr.t&&r.top<vh&&r.right>fr.l})}
+  fab.classList.toggle('on',on);
+};
+let fabRaf=0;addEventListener('scroll',()=>{if(!fabRaf)fabRaf=requestAnimationFrame(()=>{fabRaf=0;fabUpd()})},{passive:true});addEventListener('resize',()=>fabUpd());
 const BOOK='https://bookings.cloud.microsoft/bookwithme/user/24bc5a58237544dfb0e3f15b4ac4b276@rtas.ph?anonymous&ismsaljsauthenabled&ep=pcard';
 document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOK;a.target='_blank';a.rel='noopener'});
-const QS=[['filing','Tax filing','The tax returns you ticked',1],['books','Bookkeeping','Books of accounts kept for you',1],['payroll','Payroll and statutory contributions','Payroll, SSS, PhilHealth, Pag-IBIG, 1601C, 1604C and 2316',1],['fs','Annual financial statements','Prepared for your annual income tax return',1],['audit','Audit of financial statements','When the BIR or SEC requires audited statements',1],['catchup','Review or catch-up','Unfiled or doubtful past years',1],['update','COR update','Address, line of business or VAT status',1],['closure','Business or branch closure','Retirement or closure with the BIR',1],['register','New business registration','DTI or SEC, BIR and LGU',0],['training','Private one-on-one coaching','Tax compliance coaching, per session',2]];
+const QS=[['filing','Tax filing','The tax returns you ticked',1],['books','Bookkeeping','Books of accounts kept for you',1],['payroll','Payroll and statutory contributions','Payroll, SSS, PhilHealth, Pag-IBIG, 1601C, 1604C and 2316',1],['fs','Annual financial statements','Prepared for your annual income tax return',1],['audit','Audit of financial statements','When the BIR or SEC requires audited statements',1],['catchup','Review or catch-up','Unfiled or doubtful past years',1],['update','COR update','Address, line of business or VAT status',1],['closure','Business or branch closure','Retirement or closure with the BIR',1],['register','New business registration','DTI or SEC, then BIR: COR, Authority to Print and books',0],['lgu','LGU permits (optional)','Barangay clearance, mayor\'s permit or PTR. Quoted after we confirm your city',0],['training','Private one-on-one coaching','Tax compliance coaching, per session',2]];
 const QF=ent=>[['ITQ',ent?'1702Q quarterly income tax':'1701Q quarterly income tax','Every quarter'],['2551Q','2551Q percentage tax','Every quarter, if you are non-VAT'],['2550Q','2550Q VAT return','Every quarter, with the SLSP'],['0619E','0619E / 1601EQ expanded withholding','Monthly, when you withhold tax from suppliers or rent'],['1601C','1601C withholding on compensation','Monthly, when you have employees'],['0619F','0619F / 1601FQ final withholding','Monthly, e.g. on dividends or payments to non-residents']];
 const qF=document.getElementById('qForm'),qSvc=document.getElementById('qSvc'),qFm=document.getElementById('qForms'),qErr=document.getElementById('qErr');
-let qPre=null,qStep=1,qCorFile=null,qCorRead=false,qOther=[],qReadFor=null,corWid=null,reqWid=null,tsP=null;
+let qPre=null,qPreSvc=null,qStep=1,qCorFile=null,qCorRead=false,qOther=[],qReadFor=null,corWid=null,reqWid=null,tsP=null;
 const $=id=>document.getElementById(id);
 const qVal=n=>(qF.querySelector(`input[name=${n}]:checked`)||{}).value;
 const qChecked=el=>[...el.querySelectorAll('input:checked')].map(i=>i.value);
-const qAns=()=>({type:qVal('type'),plan:qVal('plan'),forms:qChecked(qFm),volume:+$('qVol').value,staff:+$('qStaff').value,years:+$('qYears').value||1,promo:$('qPromo').value.trim(),services:qChecked(qSvc),other:qOther,corRead:qCorRead});
+const qAns=()=>({type:qVal('type'),plan:qVal('plan')||'',forms:qChecked(qFm),volume:+$('qVol').value,staff:+$('qStaff').value,years:+$('qYears').value||1,promo:$('qPromo').value.trim(),services:qChecked(qSvc),other:qOther,corRead:qCorRead});
 const qRenderForms=(sel)=>{
   const t=qVal('type'),ent=t==='opc'||t==='corp',keep=new Set(sel||qChecked(qFm));
   qFm.innerHTML=QF(ent).map(x=>`<label><input type="checkbox" value="${x[0]}"${keep.has(x[0])?' checked':''}><span><b>${x[1]}</b><i>${x[2]}</i></span></label>`).join('');
@@ -1182,6 +1292,7 @@ const qRenderSvc=()=>{
   const t=qVal('type'),isNew=t==='new',keep=new Set(qChecked(qSvc));
   const list=QS.filter(x=>isNew?x[3]!==1:x[3]!==0);
   if(!keep.size)(qPre&&!isNew?qPre:[isNew?'register':'filing']).forEach(k=>keep.add(k));
+  if(isNew&&qPreSvc==='lgu')keep.add('lgu');
   if(qChecked(qFm).includes('1601C')&&!qSvc.dataset.seen)keep.add('payroll');
   qSvc.innerHTML=list.map(x=>`<label><input type="checkbox" value="${x[0]}"${keep.has(x[0])?' checked':''}><span><b>${x[1]}</b><i>${x[2]}</i></span></label>`).join('');
   qSvc.dataset.seen='1';qToggles();
@@ -1189,7 +1300,7 @@ const qRenderSvc=()=>{
 const qToggles=()=>{const s=new Set(qChecked(qSvc)),isNew=qVal('type')==='new';$('qYearsBox').classList.toggle('hide',!s.has('catchup')||isNew);$('qStaffBox').classList.toggle('hide',!s.has('payroll')||isNew)};
 const qShowType=()=>{
   const isNew=qVal('type')==='new';
-  $('qPlanBox').classList.toggle('hide',!isNew);$('qFormsBox').classList.toggle('hide',isNew);
+  $('qPlanBox').classList.toggle('hide',!isNew);$('qFormsBox').classList.toggle('hide',isNew);$('qErr2').textContent='';
   qRenderForms();qSvc.innerHTML='';delete qSvc.dataset.seen;
 };
 const qGo=n=>{
@@ -1256,20 +1367,47 @@ async function qReadCor(tok){
 const pesoR=(a,b)=>a===b?peso(a):`${peso(a)} to ${peso(b)}`;
 let qLast=null;
 const disc=(e,scope)=>(e.discounts||[]).filter(d=>d.appliesTo===scope||d.appliesTo==='all').map(d=>`<tr class="dsc"><td>${esc(d.label)}</td><td>${d.percent?'−'+d.percent+'%':'−'+peso(d.amount)}</td></tr>`).join('');
-const qShowEst=e=>{
+const REGS={
+  freelancer:{n:'Freelancer or professional (BIR registration)',
+    cov:['Review of your documents and registration details','BIR registration in ORUS (Form 1901) and your Certificate of Registration (BIR Form 2303)','Tax types set up, including your choice between the 8% income tax option and graduated rates','Authority to Print for your service invoices, coordinated with a BIR-accredited printer','Registration of your manual books of accounts'],
+    opt:['LGU permits, if your city requires them: professional tax receipt (PTR) or mayor\'s permit','Monthly or quarterly tax filing and bookkeeping after you register'],
+    gov:'BIR registration: no fee, plus ₱30 documentary stamp tax. Invoice printing is paid to the printer. LGU fees, if any, vary by city.'},
+  sole:{n:'Sole proprietorship (DTI and BIR registration)',
+    cov:['Review of your documents and registration details','DTI business name registration and your DTI certificate','BIR registration in ORUS and your Certificate of Registration (BIR Form 2303)','Tax types set up, including your choice between the 8% income tax option and graduated rates','Authority to Print for your service invoices, coordinated with a BIR-accredited printer','Registration of your manual books of accounts'],
+    opt:['LGU permits: barangay clearance and mayor\'s or business permit','Monthly or quarterly tax filing and bookkeeping after you register'],
+    gov:'DTI business name: ₱230 to ₱2,030, depending on its scope. BIR registration: no fee, plus ₱30 documentary stamp tax. Invoice printing is paid to the printer. LGU fees vary by city.'},
+  opc:{n:'One Person Corporation (SEC and BIR registration)',
+    cov:['Review of your documents and registration details','SEC registration of your OPC and its Certificate of Incorporation','BIR registration in ORUS and your Certificate of Registration (BIR Form 2303)','Tax types set up for your corporation','Authority to Print for your service invoices, coordinated with a BIR-accredited printer','Registration of your manual books of accounts'],
+    opt:['LGU permits: barangay clearance and mayor\'s or business permit','Monthly or quarterly tax filing, bookkeeping and annual financial statements after you register'],
+    gov:'SEC filing fees, notarial fees and documentary stamp tax are paid to the SEC, notary and BIR. BIR registration has no fee. Invoice printing is paid to the printer. LGU fees vary by city.'},
+  corp:{n:'Corporation or partnership (SEC and BIR registration)',
+    cov:['Review of your documents and registration details','SEC registration and the Certificate of Incorporation or Registration','BIR registration in ORUS and your Certificate of Registration (BIR Form 2303)','Tax types set up for your company','Authority to Print for your service invoices, coordinated with a BIR-accredited printer','Registration of your manual books of accounts'],
+    opt:['LGU permits: barangay clearance and mayor\'s or business permit','Monthly or quarterly tax filing, bookkeeping and annual financial statements after you register'],
+    gov:'SEC filing fees, notarial fees and documentary stamp tax are paid to the SEC, notary and BIR. BIR registration has no fee. Invoice printing is paid to the printer. LGU fees vary by city.'}
+};
+const qScope=a=>{
+  const g=REGS[a.plan];if(!g||a.type!=='new')return'';
+  const lgu=a.services.includes('lgu');
+  return `<div class="scope"><div><h3>What this estimate covers</h3><ul class="ticks">${g.cov.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div><h3>Optional, quoted separately</h3><ul class="plain">${g.opt.map((x,i)=>`<li>${x}${i===0?(lgu?' <b>(you asked for this; we\'ll quote it after we confirm your city)</b>':''):''}</li>`).join('')}</ul></div>
+  <div><h3>Government fees</h3><p class="note" style="color:var(--ink)">Not part of our fee. You pay them directly to the agency, and invoice printing to the printer. ${g.gov}</p></div></div>`;
+};
+const qShowEst=(e,a)=>{a=a||qLast||qAns();const g=a.type==='new'?REGS[a.plan]:null;
+  if(g)e.once.forEach(x=>{if(/^New business registration/.test(x.label))x.label='New business registration: '+g.n});
   const per=e.period==='quarter'?'quarter':'month';
   const tbl=(s,lab)=>{const l=e[s];if(!l.length)return'';const t=e.total[s],b=e.before[s],ds=disc(e,s);return `<table><tbody>${l.map(x=>`<tr><td>${esc(x.label)}</td><td>${pesoR(x.low,x.high)}</td></tr>`).join('')}${ds?`<tr><td>Subtotal</td><td>${pesoR(b.low,b.high)}</td></tr>${ds}`:''}<tr class="tot"><td>${lab}</td><td>${pesoR(t.low,t.high)}</td></tr></tbody></table>`};
   const tile=(s,small,unit)=>e[s].length?`<div><small>${small}</small><b>${pesoR(e.total[s].low,e.total[s].high)}</b><span>${unit}</span></div>`:'';
   const big=[tile('recurring',per==='quarter'?'Per quarter':'Per month',per==='quarter'?'billed every quarter':'billed monthly'),tile('yearly','Yearly','annual returns and statements'),tile('once','One-time','billed per engagement')].join('');
   const r=$('qResult');
-  r.innerHTML=`<div class="panel est"><h2>Your estimated fees</h2><p class="note">${esc(e.profile.type)} · ${esc(e.profile.vat)}${e.profile.forms.length?' · '+e.profile.forms.map(esc).join(', '):''}</p>${big?`<div class="big2">${big}</div>`:''}
+  r.innerHTML=`<div class="panel est"><h2>Your estimated fees</h2><p class="note">${g?esc(g.n):`${esc(e.profile.type)} · ${esc(e.profile.vat)}`}${e.profile.forms.length?' · '+e.profile.forms.map(esc).join(', '):''}</p>${big?`<div class="big2">${big}</div>`:''}
   ${e.recurring.length?`<h3 style="margin-top:16px">${per==='quarter'?'Every quarter':'Every month'}</h3>${tbl('recurring','Total per '+per)}`:''}
   ${e.yearly.length?`<h3>Every year</h3>${tbl('yearly','Total per year')}`:''}
   ${e.once.length?`<h3>One-time</h3>${tbl('once','Total')}`:''}
   ${(e.discounts||[]).length?`<p class="tip">Discount applied: ${e.discounts.map(d=>esc(d.label)).join(', ')}.</p>`:''}${(e.promos||[]).filter(x=>!x.valid).map(x=>`<p class="err">The code ${esc(x.code)} was not applied. ${esc(x.reason||'It is not valid or has expired.')}</p>`).join('')}${e.custom.length?`<p class="tip">We'll quote these after a quick look at your records: ${e.custom.map(esc).join('; ')}.</p>`:''}
+  ${qScope(a)}
   ${e.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('')}
   <p class="note" style="margin-top:12px">This is an estimate based on your answers. The final fee is confirmed in our formal proposal after we see your documents. Government fees, taxes and penalties are not included.</p>
-  <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="qWant">Request a formal proposal</button><a class="btn line" href="${BOOK}" target="_blank" rel="noopener">Book a meeting</a><button type="button" class="btn line" id="qEdit">Change my answers</button></div></div>`;
+  <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="qWant">Request a formal proposal</button><a class="btn line" href="${BOOK}" target="_blank" rel="noopener">Book a free 30-minute call</a><button type="button" class="btn line" id="qEdit">Change my answers</button></div></div>`;
   r.classList.remove('hide');qF.classList.add('hide');
   [...$('qProg').children].forEach(li=>li.classList.add('on'));
   $('qEdit').addEventListener('click',()=>{r.classList.add('hide');$('qReq').classList.add('hide');qF.classList.remove('hide');qGo(3)});
@@ -1278,13 +1416,14 @@ const qShowEst=e=>{
 };
 $('qNext').addEventListener('click',async()=>{
   if(qStep===2){
+    if(qVal('type')==='new'&&!qVal('plan')){$('qErr2').textContent='Please choose what you will register as.';$('qPlan').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(qVal('type')!=='new'&&!qChecked(qFm).length){$('qErr2').textContent='Please tick at least one tax return. Not sure? Upload your COR or book a meeting.';return}
     qGo(3);return;
   }
   const a=qAns();
-  if(!a.services.length){qErr.textContent='Please choose at least one service.';return}
+  if(!a.services.filter(x=>x!=='lgu').length){qErr.textContent=a.services.length?'Please also choose the registration or coaching service you need.':'Please choose at least one service.';return}
   const b=$('qNext');b.disabled=true;b.textContent='Computing...';
-  try{const r=await fetch(QUOTE_API+'/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');qLast=a;qShowEst(j)}
+  try{const r=await fetch(QUOTE_API+'/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');qLast=a;qShowEst(j,a)}
   catch(err){qErr.textContent='Sorry, we could not compute your estimate right now. Please try again, or book a meeting instead.'}
   finally{b.disabled=false;b.textContent='See my estimate'}
 });
@@ -1298,7 +1437,8 @@ $('qReq').addEventListener('submit',async e=>{
   if(!$('rOk').checked){er.textContent='Please tick the privacy consent box.';return}
   const file=qCorFile||$('rCor').files[0];
   if(file&&file.size>10*1024*1024){er.textContent='Your COR file is larger than 10 MB. Please upload a smaller PDF or photo.';return}
-  const fd=new FormData(f);fd.set('answers',JSON.stringify(qLast||qAns()));fd.set('consent','yes');
+  const fd=new FormData(f);const qa=qLast||qAns();fd.set('answers',JSON.stringify(qa));fd.set('consent','yes');
+  if(qa.type==='new'){const extra=[`Registering as: ${(REGS[qa.plan]||{}).n||qa.plan}`].concat(qa.services.includes('lgu')?['Also wants help with LGU permits']:[]);fd.set('message',extra.join('. ')+'.'+(fd.get('message')?'\n\n'+fd.get('message'):''))}
   if(file)fd.set('cor',file);else fd.delete('cor');
   const b=$('rSend');b.disabled=true;b.textContent='Sending...';
   try{
@@ -1311,7 +1451,22 @@ $('qReq').addEventListener('submit',async e=>{
   }catch(err){er.textContent=err.message&&err.message!=='Error'?err.message:'Sorry, your request could not be sent. Please email louie@rtas.ph.';if(window.turnstile&&reqWid!==null)window.turnstile.reset(reqWid)}
   finally{b.disabled=false;b.textContent='Send my request'}
 });
-qShowType();qGo(1);
+const QPRE={filing:'BIR tax filing',books:'Bookkeeping',payroll:'Payroll',fs:'Annual financial statements',audit:'Audit of financial statements',catchup:'Review or catch-up',update:'COR update',closure:'Business or branch closure',register:'New business registration',lgu:'LGU permits',training:'One-on-one coaching'};
+window.qFromUrl=()=>{
+  const q=new URLSearchParams(location.search),sv=q.get('service'),pl=q.get('plan');
+  if(!sv||!QPRE[sv]||qFromUrl.done===location.search)return;qFromUrl.done=location.search;
+  $('qResult').classList.add('hide');$('qReq').classList.add('hide');$('qDone').classList.add('hide');qF.classList.remove('hide');
+  qPreSvc=sv;
+  if(sv==='register'||sv==='lgu'){
+    qF.querySelector('input[name=type][value=new]').checked=true;qShowType();
+    if(pl&&REGS[pl])qF.querySelector(`input[name=plan][value=${pl}]`).checked=true;
+    qCorFile=null;qCorRead=false;qOther=[];$('qReadTip').classList.add('hide');qGo(2);
+  }else{
+    qPre=[sv];qSvc.innerHTML='';delete qSvc.dataset.seen;
+    const t=$('qPreTip');t.innerHTML=`<b>${QPRE[sv]}</b> will be ticked for you. Start with a few questions or your COR.`;t.classList.remove('hide');qGo(1);
+  }
+};
+qShowType();qGo(1);if(document.body.dataset.view==='quote'||location.pathname.startsWith('/get-a-quote'))qFromUrl();
 
 const form=document.getElementById('form'),done=document.getElementById('done');
 form.addEventListener('submit',e=>{
@@ -1482,7 +1637,7 @@ function ccRender(){
   <div class="panel" id="chkPen"></div>
   <div class="panel gold"><div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between"><div><h3 style="margin-bottom:4px">Talk it through with a CPA, free</h3><p class="note">30 minutes online. We'll go through your COR, your deadlines, any late returns and the best tax option for you.</p></div><div class="btns"><a class="btn dark" href="${BOOK}" target="_blank" rel="noopener">Book my free 30 minutes</a><button type="button" class="btn line" id="ccQuote">Get a quote</button></div></div>
     <details class="emsum" id="ccEm"><summary>Email me this summary</summary>
-      <form id="ccEmForm" novalidate><div class="row"><label for="emName">Full name<input id="emName" name="name" autocomplete="name"></label><label for="emEmail">Email<input id="emEmail" name="email" type="email" autocomplete="email"></label></div><label for="emMobile" style="max-width:320px">Mobile (optional)<input id="emMobile" name="mobile" type="tel" autocomplete="tel"></label><label class="consent"><input type="checkbox" id="emOk"><span>Send me this summary. I agree that RTAS may receive a copy and contact me about it, as described in the <a href="/privacy/">privacy notice</a>.</span></label><label class="consent"><input type="checkbox" id="emNews"><span>Also send me RTAS What's New, with a 5% welcome code.</span></label><div id="tsEm" class="ts"></div><p class="err" id="emErr" role="alert"></p><div class="btns"><button class="btn" type="submit" id="emSend">Email my summary</button></div></form>
+      <form id="ccEmForm" novalidate><div class="row"><label for="emName">Full name<input id="emName" name="name" autocomplete="name"></label><label for="emEmail">Email<input id="emEmail" name="email" type="email" autocomplete="email"></label></div><label for="emMobile" style="max-width:320px">Mobile (optional)<input id="emMobile" name="mobile" type="tel" autocomplete="tel"></label><label class="consent"><input type="checkbox" id="emOk"><span>Send me this summary. I agree that RTAS may receive a copy and contact me about it, as described in the <a href="/privacy/">privacy notice</a>.</span></label><label class="consent"><input type="checkbox" id="emNews"><span>Also send me What's New, with a 5% welcome code.</span></label><div id="tsEm" class="ts"></div><p class="err" id="emErr" role="alert"></p><div class="btns"><button class="btn" type="submit" id="emSend">Email my summary</button></div></form>
       <p class="tip hide" id="emDone" role="status"></p>
     </details>
   </div>`;

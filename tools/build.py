@@ -40,7 +40,7 @@ PAGES = {
     '/contact/': ('contact', 'Contact RTAS | Accountant in General Trias, Cavite',
                   'Email, call or message Robledo Tax and Accounting Services in General Trias, Cavite. Serving Cavite, Metro Manila and Luzon, and clients online nationwide.'),
     '/privacy/': ('privacy', 'Privacy Notice | RTAS', 'How Robledo Tax and Accounting Services collects, uses and protects your personal data under the Data Privacy Act of 2012.'),
-    '/subscribed/': ('subscribed', "You're subscribed | RTAS", 'Thank you for subscribing to RTAS What\'s New.'),
+    '/subscribed/': ('subscribed', "You're subscribed | RTAS", 'Thank you for subscribing to What\'s New from RTAS.'),
     '/subscribe-error/': ('subscribe-error', 'Subscription link | RTAS', 'The subscription link did not work.'),
 }
 for sid, t, s in SVC:
