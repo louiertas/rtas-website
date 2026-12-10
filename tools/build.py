@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Builds rtas.ph from src/site.html.
 
@@ -35,6 +36,8 @@ PAGES = {
                            'Upload your COR to see your BIR filing deadlines and estimate surcharge, interest and compromise penalties for late returns, including EOPT rates for micro and small taxpayers.'),
     '/registration-guide/': ('guide-registration', 'How to Register a Small Business: DTI, LGU and BIR (2026 Guide)',
                              'Step-by-step guide for freelancers, sole proprietors and online sellers: DTI business name, barangay and mayor\'s permit, BIR ORUS registration, invoices and books. English and Taglish.'),
+    '/bmbe-guide/': ('guide-bmbe', 'BMBE Registration Guide: Income Tax Exemption for Micro Businesses (2026)',
+                     'What a Barangay Micro Business Enterprise is, who qualifies under the ₱3 million asset cap, how to apply online for free, the BIR update, what stays taxable, and BMBE vs the 8% option. English and Taglish.'),
     '/free-consultation/': ('free-consultation', 'Free 30-Minute Consultation with a CPA | RTAS',
                             'Book a free 30-minute online consultation with a CPA about business registration, BIR filings, penalties, bookkeeping, and 8% or graduated tax rates.'),
     '/contact/': ('contact', 'Contact RTAS | Accountant in General Trias, Cavite',
@@ -93,9 +96,9 @@ def head(path, title, desc):
             crumbs.append({'@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': SITE + '/services/'})
         crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': title.split(' | ')[0], 'item': url})
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumbs})
-    if path == '/registration-guide/':
-        ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to register your business: DTI, LGU and BIR',
-                   'inLanguage': ['en', 'fil'], 'datePublished': '2026-12-06', 'dateModified': TODAY,
+    if path in ('/registration-guide/', '/bmbe-guide/'):
+        ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to register your business: DTI, LGU and BIR' if path == '/registration-guide/' else 'BMBE: what it is and how to apply',
+                   'inLanguage': ['en', 'fil'], 'datePublished': '2026-12-06' if path == '/registration-guide/' else '2026-12-10', 'dateModified': TODAY,
                    'author': {'@type': 'Person', 'name': 'Louie Martin H. Robledo, CPA'}, 'publisher': {'@id': SITE + '/#business'},
                    'mainEntityOfPage': url, 'image': SITE + '/og-image.png'})
     if path in ('/tax-calculator/', '/compliance-check/', '/get-a-quote/'):
@@ -111,7 +114,7 @@ base = src.replace('/*META*/{}', meta_js)
 def build(path):
     name, title, desc = PAGES[path]
     page = base.replace('<!--HEAD-->', head(path, title, desc))
-    page = page.replace(f'<section data-page="{name}">', f'<section data-page="{name}" class="show">', 1)
+    page = re.sub(rf'<section data-page="{name}"( class="([^"]*)")?', lambda m: f'<section data-page="{name}" class="{((m.group(2) or "") + " show").strip()}"', page, count=1)
     return page
 
 written = []
@@ -122,7 +125,7 @@ for path in PAGES:
     written.append(out)
 
 urls = [p for p in PAGES if p not in NOINDEX]
-prio = lambda p: '1.0' if p == '/' else '0.9' if p in ('/free-consultation/', '/compliance-check/', '/registration-guide/', '/get-a-quote/') else '0.7'
+prio = lambda p: '1.0' if p == '/' else '0.9' if p in ('/free-consultation/', '/compliance-check/', '/registration-guide/', '/bmbe-guide/', '/get-a-quote/') else '0.7'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{prio(p)}</priority></url>\n' for p in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
