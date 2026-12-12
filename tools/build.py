@@ -26,6 +26,8 @@ PAGES = {
                    'BIR tax filing, bookkeeping, financial statements, audit, business registration and advisory for small businesses and corporations in Cavite, Metro Manila, Luzon and online.'),
     '/about/': ('about', 'About RTAS | Louie Martin H. Robledo, CPA, 15+ Years',
                 'Founded by Louie Martin H. Robledo, CPA, with 15+ years at SGV & Co. (EY), Deloitte Qatar, Isla Lipana & Co. (PwC) and US CPA firms, across 24 industries.'),
+    '/payroll-calculator/': ('payroll', 'Payroll Calculator Philippines 2026: SSS, PhilHealth, Pag-IBIG & Tax | RTAS',
+                             'Free 2026 payroll and salary calculator for the Philippines. Take-home pay, SSS, PhilHealth, Pag-IBIG and BIR withholding tax, overtime, holiday pay, 13th month, minimum wage and kasambahay, plus employer cost and payslip.'),
     '/tax-calculator/': ('calculator', '8% vs Graduated Income Tax Calculator (Philippines) | RTAS',
                          'Free calculator for freelancers, professionals and sole proprietors: compare the 8% income tax option against graduated rates with OSD or itemized deductions.'),
     '/tax-calendar/': ('tax-calendar', 'BIR Tax Calendar 2027: Filing Deadlines | RTAS',
@@ -101,13 +103,16 @@ def head(path, title, desc):
                    'inLanguage': ['en', 'fil'], 'datePublished': '2026-12-06' if path == '/registration-guide/' else '2026-12-10', 'dateModified': TODAY,
                    'author': {'@type': 'Person', 'name': 'Louie Martin H. Robledo, CPA'}, 'publisher': {'@id': SITE + '/#business'},
                    'mainEntityOfPage': url, 'image': SITE + '/og-image.png'})
-    if path in ('/tax-calculator/', '/compliance-check/', '/get-a-quote/'):
+    if path in ('/tax-calculator/', '/payroll-calculator/', '/compliance-check/', '/get-a-quote/'):
         ld.append({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': title.split(' | ')[0], 'url': url,
                    'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
                    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'PHP'}, 'provider': {'@id': SITE + '/#business'}})
+    if path == '/payroll-calculator/':
+        ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': json.loads(PAYROLL_FAQ)})
     out += [f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld]
     return '\n'.join(o for o in out if o)
 
+PAYROLL_FAQ = open(os.path.join(ROOT, 'tools', 'payroll-faq.json'), encoding='utf-8').read()
 meta_js = json.dumps({p: {'t': v[1], 'd': v[2]} for p, v in PAGES.items()}, ensure_ascii=False)
 base = src.replace('/*META*/{}', meta_js)
 
@@ -125,7 +130,7 @@ for path in PAGES:
     written.append(out)
 
 urls = [p for p in PAGES if p not in NOINDEX]
-prio = lambda p: '1.0' if p == '/' else '0.9' if p in ('/free-consultation/', '/compliance-check/', '/registration-guide/', '/bmbe-guide/', '/get-a-quote/') else '0.7'
+prio = lambda p: '1.0' if p == '/' else '0.9' if p in ('/free-consultation/', '/compliance-check/', '/registration-guide/', '/bmbe-guide/', '/payroll-calculator/', '/get-a-quote/') else '0.7'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{prio(p)}</priority></url>\n' for p in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
