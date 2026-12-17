@@ -40,6 +40,8 @@ PAGES = {
                              'Step-by-step guide for freelancers, sole proprietors and online sellers: DTI business name, barangay and mayor\'s permit, BIR ORUS registration, invoices and books. English and Taglish.'),
     '/bmbe-guide/': ('guide-bmbe', 'BMBE Registration Guide: Income Tax Exemption for Micro Businesses (2026)',
                      'What a Barangay Micro Business Enterprise is, who qualifies under the ₱3 million asset cap, how to apply online for free, the BIR update, what stays taxable, and BMBE vs the 8% option. English and Taglish.'),
+    '/va-registration-guide/': ('guide-va', 'How to Register as a Virtual Assistant with the BIR (2026 VA Tax Guide)',
+                                'Step-by-step BIR registration for Filipino VAs and online freelancers: TIN check, ORUS email update, RDO transfer, 8% or graduated, invoices for foreign clients, and back taxes. English and Taglish.'),
     '/free-consultation/': ('free-consultation', 'Free 30-Minute Consultation with a CPA | RTAS',
                             'Book a free 30-minute online consultation with a CPA about business registration, BIR filings, penalties, bookkeeping, and 8% or graduated tax rates.'),
     '/contact/': ('contact', 'Contact RTAS | Accountant in General Trias, Cavite',
@@ -98,9 +100,9 @@ def head(path, title, desc):
             crumbs.append({'@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': SITE + '/services/'})
         crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': title.split(' | ')[0], 'item': url})
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumbs})
-    if path in ('/registration-guide/', '/bmbe-guide/'):
-        ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to register your business: DTI, LGU and BIR' if path == '/registration-guide/' else 'BMBE: what it is and how to apply',
-                   'inLanguage': ['en', 'fil'], 'datePublished': '2026-12-06' if path == '/registration-guide/' else '2026-12-10', 'dateModified': TODAY,
+    if path in ('/registration-guide/', '/bmbe-guide/', '/va-registration-guide/'):
+        ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': {'/registration-guide/': 'How to register your business: DTI, LGU and BIR', '/bmbe-guide/': 'BMBE: what it is and how to apply'}.get(path, 'How to register as a virtual assistant with the BIR'),
+                   'inLanguage': ['en', 'fil'], 'datePublished': {'/registration-guide/': '2026-12-06', '/bmbe-guide/': '2026-12-10'}.get(path, '2026-12-17'), 'dateModified': TODAY,
                    'author': {'@type': 'Person', 'name': 'Louie Martin H. Robledo, CPA'}, 'publisher': {'@id': SITE + '/#business'},
                    'mainEntityOfPage': url, 'image': SITE + '/og-image.png'})
     if path in ('/tax-calculator/', '/payroll-calculator/', '/compliance-check/', '/get-a-quote/'):
@@ -109,10 +111,13 @@ def head(path, title, desc):
                    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'PHP'}, 'provider': {'@id': SITE + '/#business'}})
     if path == '/payroll-calculator/':
         ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': json.loads(PAYROLL_FAQ)})
+    if path == '/va-registration-guide/':
+        ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': json.loads(VA_FAQ)})
     out += [f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld]
     return '\n'.join(o for o in out if o)
 
 PAYROLL_FAQ = open(os.path.join(ROOT, 'tools', 'payroll-faq.json'), encoding='utf-8').read()
+VA_FAQ = open(os.path.join(ROOT, 'tools', 'va-faq.json'), encoding='utf-8').read()
 meta_js = json.dumps({p: {'t': v[1], 'd': v[2]} for p, v in PAGES.items()}, ensure_ascii=False)
 base = src.replace('/*META*/{}', meta_js)
 
@@ -130,7 +135,7 @@ for path in PAGES:
     written.append(out)
 
 urls = [p for p in PAGES if p not in NOINDEX]
-prio = lambda p: '1.0' if p == '/' else '0.9' if p in ('/free-consultation/', '/compliance-check/', '/registration-guide/', '/bmbe-guide/', '/payroll-calculator/', '/get-a-quote/') else '0.7'
+prio = lambda p: '1.0' if p == '/' else '0.9' if p in ('/free-consultation/', '/compliance-check/', '/registration-guide/', '/bmbe-guide/', '/va-registration-guide/', '/payroll-calculator/', '/get-a-quote/') else '0.7'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{prio(p)}</priority></url>\n' for p in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
