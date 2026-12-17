@@ -415,6 +415,40 @@ table.ledger th,table.ledger td{white-space:nowrap;font-size:13px}
   body.pva .vt-print-only{display:block}
   body.pva .vt-see .linkbtn{color:#000;text-decoration:none}
 }
+
+/* homepage: product visual, CTA strip, latest cards, FAQ */
+.herowrap{position:relative}
+.heroshot{position:absolute;z-index:2;right:clamp(20px,3.5vw,44px);bottom:clamp(22px,3vw,36px);width:min(380px,36%);display:block;background:#fff;color:#1f2230;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;text-decoration:none;font-size:14px;transition:transform .2s}
+@media(min-width:901px){.hero.home .txt{max-width:calc(100% - min(380px,36%) - 60px)}}
+.heroshot:hover{transform:translateY(-3px)}
+.hs-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eceae5;border-bottom:1px solid #ddd8cf}
+.hs-bar i{width:9px;height:9px;border-radius:50%;background:#cfc8bb}
+.hs-bar span{margin-left:8px;font-size:11.5px;color:#6b6f7b;background:#fff;border-radius:20px;padding:2px 10px}
+.hs-body{display:block;padding:14px 16px 4px}
+.hs-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a6a2e;background:#f6efe2;border-radius:20px;padding:3px 9px}
+.hs-h{display:block;font-weight:800;font-size:17px;margin:10px 0 4px}
+.hs-row{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ece8e0}
+.hs-row b{color:#8a6a2e}.hs-row.late b{color:#b23a2c}
+.hs-row em{font-style:normal;font-size:11px;font-weight:800;color:#b23a2c;background:#fbe9e6;border-radius:20px;padding:2px 8px}
+.hs-pen{display:flex;flex-direction:column;gap:2px;margin:12px 0 6px;padding:10px 12px;background:#faf7f1;border:1px solid #ece3d2;border-radius:8px}
+.hs-pen>span:first-child{font-size:12px;color:#6b6f7b}
+.hs-note{display:block;font-size:12.5px;color:#6b6f7b;margin:6px 0 10px}
+.hs-cta{display:block;padding:11px 16px;background:#272a33;color:#e3c27f;font-weight:700}
+@media(max-width:900px){.heroshot{position:static;width:auto;max-width:480px;margin:14px 0 0;box-shadow:0 6px 24px rgba(0,0,0,.12);border:1px solid var(--line)}}
+.ctastrip{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:26px 0;padding:clamp(20px,3vw,32px);background:#272a33;color:#fff;border-radius:6px;border-left:5px solid var(--gold)}
+.ctastrip h2{color:#fff;margin:0 0 6px;font-size:clamp(22px,2.6vw,28px)}.ctastrip p{margin:0;color:#d8d5cf}
+.ctastrip .btn.line{color:#fff;border-color:rgba(255,255,255,.45)}
+.latest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+
+.lcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--ink);padding-bottom:16px;transition:border-color .2s}
+.lcard:hover{border-color:var(--gold)}
+.lban{display:flex;align-items:center;gap:10px;height:92px;padding:0 18px;background:linear-gradient(135deg,#272a33,#3a3d48);color:#e3c27f;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.lban svg{width:34px;height:34px;fill:none;stroke:#c8a05a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lmeta{font-size:12.5px;color:var(--soft);padding:0 16px}.lcard b{font-size:17px;line-height:1.3;padding:0 16px}
+.lex{font-size:14.5px;color:var(--soft);padding:0 16px}.lmore{margin-top:auto;padding:6px 16px 0;font-weight:700;color:var(--goldink)}
+.homefaq{max-width:860px;margin-bottom:30px}
+.steps+.sechead{margin-top:34px}
+@media(max-width:860px){.latest{grid-template-columns:minmax(0,1fr)}.lban{height:54px}.lban svg{width:26px;height:26px}}
 @media print{
   body *{visibility:hidden!important}
   #payslip,#payslip *{visibility:visible!important}
@@ -539,8 +573,23 @@ body[data-view=guide-registration] footer .subbox{display:none}
 
 <section data-page="home">
   <div class="crumbs"><span>Home</span></div>
+  <div class="herowrap">
   <div class="hero home" data-scene>
     <div class="txt"><p class="brandline">Go legit. File taxes. <em>Stay compliant.</em></p><h1>CPA-led tax and accounting for small businesses and freelancers</h1><p>BIR registration, tax filing, bookkeeping and audit for clients in General Trias, Cavite, Metro Manila, Luzon and online nationwide.</p><div class="herocta" id="heroCta"><a class="btn" data-book>Book a free 30-minute call</a></div><p class="herofine">Online, free and with no obligation.</p><div class="cred"><a class="who" href="/about/"><img src="/louie.jpg" alt="" width="40" height="40"><span>Louie Martin H. Robledo, CPA · General Trias, Cavite</span></a><a class="birchip" href="/about/#bir" aria-label="BIR registered: see RTAS's BIR registration badge"><img src="/bir-badge.png" alt="BIR Registration Seal Badge 2026" width="900" height="321"></a></div><div class="quick" data-quick="nobook"></div></div>
+  </div>
+  <a class="heroshot" href="/compliance-check/" aria-label="Free compliance check: see what your result looks like">
+    <span class="hs-bar" aria-hidden="true"><i></i><i></i><i></i><span>rtas.ph/compliance-check</span></span>
+    <span class="hs-body">
+      <span class="hs-tag">Sample result · free compliance check</span>
+      <span class="hs-h">Your BIR filings</span>
+      <span class="hs-row late"><b>Nov 16</b><span>1701Q quarterly income tax, Q3</span><em>Late</em></span>
+      <span class="hs-row"><b>Apr 15</b><span>1701A annual income tax return</span></span>
+      <span class="hs-row"><b>May 17</b><span>1701Q quarterly income tax, Q1</span></span>
+      <span class="hs-pen"><span>Penalty estimate on the late return</span><span><b>₱600.00</b> surcharge · <b>₱28.60</b> interest</span></span>
+      <span class="hs-note">8% option on the COR, so no 2551Q is due.</span>
+    </span>
+    <span class="hs-cta">Try it with your own COR →</span>
+  </a>
   </div>
   <nav class="toolrow" aria-label="Free tools">
     <a href="/get-a-quote/"><b>Get a fee estimate</b><span>See what RTAS would charge, in about a minute</span></a>
@@ -582,6 +631,11 @@ body[data-view=guide-registration] footer .subbox{display:none}
     <div><b>20+</b><span>Industries</span><small>Manufacturing, energy, construction, property, logistics, services and more</small></div>
   </div>
 
+  <div class="ctastrip">
+    <div><h2>Worried you missed a BIR deadline?</h2><p>Check your filings and penalties in about a minute, or talk it through with a CPA. Both are free.</p></div>
+    <div class="btns"><a class="btn" href="/compliance-check/">Check my deadlines</a><a class="btn line" data-book>Book a free 30-minute call</a></div>
+  </div>
+
   <div class="sec split">
     <div class="panel gold">
       <h2 style="font-size:clamp(24px,2.8vw,30px);margin-bottom:12px">8% or graduated rates?</h2>
@@ -607,6 +661,13 @@ body[data-view=guide-registration] footer .subbox{display:none}
     </div>
   </div>
 
+  <div class="sechead"><div><h2>Latest from RTAS</h2><p>New free guides and tools, written by a CPA for Philippine small businesses and freelancers.</p></div></div>
+  <div class="latest">
+    <a class="lcard" href="/va-registration-guide/"><span class="lban"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span>Guide + free checklist</span></span><span class="lmeta">December 17, 2026 · Louie Robledo, CPA</span><b>BIR registration for VAs and freelancers</b><span class="lex">Find your own registration steps, fix ORUS email and RDO problems, and invoice foreign clients the right way.</span><span class="lmore">Read the guide →</span></a>
+    <a class="lcard" href="/payroll-calculator/"><span class="lban"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg><span>Free tool</span></span><span class="lmeta">December 12, 2026 · Louie Robledo, CPA</span><b>2026 payroll calculator</b><span class="lex">SSS, PhilHealth, Pag-IBIG and BIR withholding for any pay period, with a payslip you can print.</span><span class="lmore">Open the calculator →</span></a>
+    <a class="lcard" href="/bmbe-guide/"><span class="lban"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Guide</span></span><span class="lmeta">December 10, 2026 · Louie Robledo, CPA</span><b>BMBE: income tax exemption for micro businesses</b><span class="lex">Who qualifies, how to apply, what stays taxable, and how BMBE compares with the 8% option.</span><span class="lmore">Read the guide →</span></a>
+  </div>
+
   <div class="sechead"><div><h2>How we work</h2></div></div>
   <ol class="steps">
     <li><b>Discovery call</b><span>We go through your COR, SEC or DTI papers and how the business actually runs.</span></li>
@@ -614,6 +675,16 @@ body[data-view=guide-registration] footer .subbox{display:none}
     <li><b>Organized document flow</b><span>A monthly checklist of what to send, plus Excel worksheets if you keep your own records.</span></li>
     <li><b>Filed, reconciled, explained</b><span>Returns filed on time, with copies and a short note on what is due next.</span></li>
   </ol>
+
+  <div class="sechead"><div><h2>Common questions</h2></div></div>
+  <div class="homefaq">
+    <details class="faq"><summary>Do you work with clients outside Cavite?</summary><p>Yes. We serve clients in General Trias, Cavite, Metro Manila and the rest of Luzon, and online nationwide. Consultations are online, and documents can be sent by email.</p></details>
+    <details class="faq"><summary>How much do your services cost?</summary><p>It depends on your registration and what you need done. <a href="/get-a-quote/">Get a fee estimate</a> in about a minute, then we confirm fixed fees in a written proposal before any work starts.</p></details>
+    <details class="faq"><summary>What happens in the free 30-minute call?</summary><p>We go through your situation online: registration, BIR filings, late returns, bookkeeping or 8% versus graduated rates. Afterwards we send a summary of next steps and, if you want, a formal proposal. There is no obligation. <a href="/free-consultation/">More about the free call</a>.</p></details>
+    <details class="faq"><summary>Can you help with late or missed BIR filings?</summary><p>Yes. The <a href="/compliance-check/">free compliance check</a> shows which returns may be late and estimates the penalties, including the lower rates for micro and small taxpayers. We can then file the returns and help you catch up.</p></details>
+    <details class="faq"><summary>I'm a freelancer or virtual assistant. Can you help me?</summary><p>Yes. Start with our free <a href="/va-registration-guide/">VA and freelancer guide</a> and its registration checklist. If you want a CPA beside you, we offer 1-on-1 coaching, and we can also do your BIR registration for you.</p></details>
+    <details class="faq"><summary>Do you keep books of accounts?</summary><p>Yes. We set up and keep manual, loose-leaf or computerized books, and we give you a monthly checklist of what to send. If you keep your own records, we can give you Excel worksheets to use.</p></details>
+  </div>
 </section>
 
 <section data-page="services" class="show">
