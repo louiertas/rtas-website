@@ -40,8 +40,8 @@ PAGES = {
                              'Step-by-step guide for freelancers, sole proprietors and online sellers: DTI business name, barangay and mayor\'s permit, BIR ORUS registration, invoices and books. English and Taglish.'),
     '/bmbe-guide/': ('guide-bmbe', 'BMBE Registration Guide: Income Tax Exemption for Micro Businesses (2026)',
                      'What a Barangay Micro Business Enterprise is, who qualifies under the ₱3 million asset cap, how to apply online for free, the BIR update, what stays taxable, and BMBE vs the 8% option. English and Taglish.'),
-    '/va-registration-guide/': ('guide-va', 'How to Register as a Virtual Assistant with the BIR (2026 VA Tax Guide)',
-                                'Step-by-step BIR registration for Filipino VAs and online freelancers: TIN check, ORUS email update, RDO transfer, 8% or graduated, invoices for foreign clients, and back taxes. English and Taglish.'),
+    '/va-registration-guide/': ('guide-va', 'VA and Freelancer BIR Registration Guide (2026) with Free Checklist',
+                                'Free step-by-step BIR registration guide for Filipino VAs and freelancers, with an interactive checklist: TIN check, ORUS email, RDO transfer, 8% or graduated, foreign-client invoices and back taxes. English and Taglish.'),
     '/free-consultation/': ('free-consultation', 'Free 30-Minute Consultation with a CPA | RTAS',
                             'Book a free 30-minute online consultation with a CPA about business registration, BIR filings, penalties, bookkeeping, and 8% or graduated tax rates.'),
     '/contact/': ('contact', 'Contact RTAS | Accountant in General Trias, Cavite',
@@ -101,7 +101,7 @@ def head(path, title, desc):
         crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': title.split(' | ')[0], 'item': url})
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumbs})
     if path in ('/registration-guide/', '/bmbe-guide/', '/va-registration-guide/'):
-        ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': {'/registration-guide/': 'How to register your business: DTI, LGU and BIR', '/bmbe-guide/': 'BMBE: what it is and how to apply'}.get(path, 'How to register as a virtual assistant with the BIR'),
+        ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': {'/registration-guide/': 'How to register your business: DTI, LGU and BIR', '/bmbe-guide/': 'BMBE: what it is and how to apply'}.get(path, 'How to register with the BIR as a virtual assistant or freelancer'),
                    'inLanguage': ['en', 'fil'], 'datePublished': {'/registration-guide/': '2026-12-06', '/bmbe-guide/': '2026-12-10'}.get(path, '2026-12-17'), 'dateModified': TODAY,
                    'author': {'@type': 'Person', 'name': 'Louie Martin H. Robledo, CPA'}, 'publisher': {'@id': SITE + '/#business'},
                    'mainEntityOfPage': url, 'image': SITE + '/og-image.png'})
